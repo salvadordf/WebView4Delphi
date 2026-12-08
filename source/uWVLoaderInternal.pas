@@ -281,15 +281,15 @@ begin
 
   if gShouldCheckPolicyOverride and aRedist then
     begin
-      if ReadOverrideFromRegistry(aKey, aRootKey, TempID, aResult, aRedist) or
+      if ReadOverrideFromRegistry(aKey, aRootKey, TempID,  aResult, aRedist) or
          ReadOverrideFromRegistry(aKey, aRootKey, TempExe, aResult, aRedist) or
-         ReadOverrideFromRegistry(aKey, aRootKey, '*', aResult, aRedist) then
+         ReadOverrideFromRegistry(aKey, aRootKey, '*',     aResult, aRedist) then
         Result := True;
     end
    else
-    if ReadOverrideFromRegistry(TempID, aRootKey, aKey, aResult, aRedist) or
+    if ReadOverrideFromRegistry(TempID,  aRootKey, aKey, aResult, aRedist) or
        ReadOverrideFromRegistry(TempExe, aRootKey, aKey, aResult, aRedist) or
-       ReadOverrideFromRegistry('*', aRootKey, aKey, aResult, aRedist) then
+       ReadOverrideFromRegistry('*',     aRootKey, aKey, aResult, aRedist) then
       Result := True;
 end;
 
@@ -310,15 +310,15 @@ begin
 
   if gShouldCheckPolicyOverride and aRedist then
     begin
-      if ReadOverrideFromRegistry(aKey, aRootKey, TempID, aResult, aRedist) or
+      if ReadOverrideFromRegistry(aKey, aRootKey, TempID,  aResult, aRedist) or
          ReadOverrideFromRegistry(aKey, aRootKey, TempExe, aResult, aRedist) or
-         ReadOverrideFromRegistry(aKey, aRootKey, '*', aResult, aRedist) then
+         ReadOverrideFromRegistry(aKey, aRootKey, '*',     aResult, aRedist) then
         Result := True;
     end
    else
-    if ReadOverrideFromRegistry(TempID, aRootKey, aKey, aResult, aRedist) or
+    if ReadOverrideFromRegistry(TempID,  aRootKey, aKey, aResult, aRedist) or
        ReadOverrideFromRegistry(TempExe, aRootKey, aKey, aResult, aRedist) or
-       ReadOverrideFromRegistry('*', aRootKey, aKey, aResult, aRedist) then
+       ReadOverrideFromRegistry('*',     aRootKey, aKey, aResult, aRedist) then
       Result := True;
 end;
 
@@ -532,7 +532,7 @@ begin
 end;
 
 type
-  TGetCurrentPackageInfoProc = function(flags: Cardinal; var bufferlength: Cardinal; buffer: pointer; var count: Cardinal): HRESULT;
+  TGetCurrentPackageInfoProc = function(flags: Cardinal; var bufferlength: Cardinal; buffer: pointer; var count: Cardinal): HRESULT; stdcall;
 
   TPACKAGE_VERSION = record
     case integer of
@@ -610,7 +610,7 @@ begin
       if FindInstalledClientDllForChannel(lpSubKey, True, versionStr, clientPath) then
         break;
 
-      if not assigned(GetCurrentPackageInfo) then
+      if not(assigned(GetCurrentPackageInfo)) then
         continue;
 
       len := 0;
@@ -844,7 +844,8 @@ begin
     end;
 end;
 
-function Internal_GetAvailableCoreWebView2BrowserVersionString(browserExecutableFolder: LPCWSTR; pVersionInfo: PLPWSTR): HRESULT; stdcall;
+function Internal_GetAvailableCoreWebView2BrowserVersionString(browserExecutableFolder : LPCWSTR;
+                                                               pVersionInfo            : PLPWSTR): HRESULT; stdcall;
 var
   TempParams : TWebView2EnvironmentParams;
   hr: HRESULT;
@@ -903,9 +904,11 @@ begin
     Result := E_FAIL;
 end;
 
-function Internal_GetAvailableCoreWebView2BrowserVersionStringWithOptions(browserExecutableFolder: LPCWSTR; const environmentOptions: ICoreWebView2EnvironmentOptions; pVersionInfo: PLPWSTR): HRESULT; stdcall;
+function Internal_GetAvailableCoreWebView2BrowserVersionStringWithOptions(      browserExecutableFolder : LPCWSTR;
+                                                                          const environmentOptions      : ICoreWebView2EnvironmentOptions;
+                                                                                pVersionInfo: PLPWSTR)  : HRESULT; stdcall;
 begin
-  // TO-DO: Implement GetAvailableCoreWebView2BrowserVersionStringWithOptions
+  // TODO: Implement GetAvailableCoreWebView2BrowserVersionStringWithOptions
   Result := E_NOTIMPL;
 end;
 
