@@ -132,7 +132,7 @@ type
       /// </remarks>
       property IsKeyReleased                  : boolean                                      read GetIsKeyReleased;
       /// <summary>
-      /// During 'AcceleratorKeyPressedEvent' handler invocation the WebView is
+      /// During 'AcceleratorKeyPressed' handler invocation the WebView is
       /// blocked waiting for the decision of if the accelerator is handled by the
       /// host (or not).  If the 'Handled' property is set to 'TRUE' then this
       /// prevents the WebView from performing the default action for this
@@ -164,22 +164,24 @@ type
       ///  - Ctrl-A for Select All
       ///  - Ctrl-Z for Undo
       /// </code>
-      /// <para>The 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' API is a convenient setting
+      ///
+      /// <para>The 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' API is a convenient setting
       /// for developers to disable all the browser accelerator keys together, and sets the default
-      /// value for the 'IsBrowserAcceleratorKeyEnabled' property.</para>
-      /// <para>By default, 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' is 'TRUE' and
-      /// 'IsBrowserAcceleratorKeyEnabled' is 'TRUE'.</para>
-      /// <para>When developers change 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE',
-      /// this will change default value for 'IsBrowserAcceleratorKeyEnabled' to 'FALSE'.</para>
-      /// <para>If developers want specific keys to be handled by the browser after changing the
-      /// 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', they need to enable
-      /// these keys by setting 'IsBrowserAcceleratorKeyEnabled' to 'TRUE'.</para>
-      /// <para>This API will give the event arg higher priority over the
-      /// 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting when we handle the keys.</para>
+      /// value for the 'IsBrowserAcceleratorKeyEnabled' property.
+      /// By default, 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' is 'TRUE' and
+      /// 'IsBrowserAcceleratorKeyEnabled' is 'TRUE'.
+      /// When developers change 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE',
+      /// this will change default value for 'IsBrowserAcceleratorKeyEnabled' to 'FALSE'.
+      /// If developers want specific keys to be handled by the browser after changing the
+      /// 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', they need to enable
+      /// these keys by setting 'IsBrowserAcceleratorKeyEnabled' to 'TRUE'.
+      /// This API will give the event arg higher priority over the
+      /// 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' setting when we handle the keys.</para>
+      ///
       /// <para>For browser accelerator keys, when an accelerator key is pressed, the propagation and
       /// processing order is:</para>
       /// <code>
-      /// 1. A ICoreWebView2Controller.AcceleratorKeyPressed event is raised
+      /// 1. An ICoreWebView2Controller.AcceleratorKeyPressed event is raised
       /// 2. WebView2 browser feature accelerator key handling
       /// 3. Web Content Handling: If the key combination isn't reserved for browser actions,
       /// the key event propagates to the web content, where JavaScript event listeners can
@@ -377,7 +379,7 @@ type
       /// additional scenarios such as 'window.stop()' run on navigated page.</para>
       /// <para>Note that WebView2 will report the navigation as 'unsuccessful' if the load
       /// for the navigation did not reach the expected completion for any reason. Such
-      /// reasons include potentially catastrophic issues such network and certificate
+      /// reasons include potentially catastrophic issues such as network and certificate
       /// issues, but can also be the result of intended actions such as the app canceling a navigation or
       /// navigating away before the original navigation completed. Applications should not
       /// just rely on this flag, but also consider the reported WebErrorStatus to
@@ -496,13 +498,13 @@ type
       property IsRedirected                      : boolean                                   read GetIsRedirected;
       /// <summary>
       /// The host may set this flag to cancel the navigation.  If set, the
-      /// navigation is not longer present and the content of the current page is
+      /// navigation is no longer present and the content of the current page is
       /// intact.  For performance reasons, 'GET' HTTP requests may happen, while
       /// the host is responding.  You may set cookies and use part of a request
       /// for the navigation.  Navigations to about schemes are cancellable, unless
       /// 'msWebView2CancellableAboutNavigations' feature flag is disabled.
       /// Cancellation of frame navigation to 'srcdoc' is not supported and
-      /// wil be ignored.  A cancelled navigation will fire a 'NavigationCompleted'
+      /// will be ignored.  A cancelled navigation will fire a 'NavigationCompleted'
       /// event with a 'WebErrorStatus' of
       /// 'COREWEBVIEW2_WEB_ERROR_STATUS_OPERATION_CANCELED'.
       /// </summary>
@@ -544,7 +546,7 @@ type
 
   /// <summary>
   /// Event args for the NewWindowRequested event.  The event is run when
-  /// content inside webview requested to a open a new window (through
+  /// content inside webview requested to open a new window (through
   /// window.open() and so on).
   /// </summary>
   /// <remarks>
@@ -591,14 +593,42 @@ type
       /// </remarks>
       property URI                     : wvstring                                  read GetURI;
       /// <summary>
-      /// Gets the new window.
+      /// <para>Gets or sets an 'ICoreWebView2' as a result of the 'NewWindowRequested' event.</para>
+      /// <para>Provides a WebView as the target for a 'window.open()' from inside the
+      /// requesting WebView. If this is set, the top-level window of this WebView
+      /// is returned as the opened
+      /// [WindowProxy](https://developer.mozilla.org/docs/glossary/windowproxy)
+      /// to the opener script. If this is not set, then 'Handled' is checked to
+      /// determine behavior for 'NewWindowRequested' event.</para>
+      /// <para>'ICoreWebView2' provided in the 'NewWindow' property must be on the same
+      /// 'ICoreWebView2Environment' as the opener WebView and should not have been navigated
+      /// previously. Don't use methods that cause navigation or interact with the
+      /// DOM on this 'ICoreWebView2' until the target content has loaded. Setting event
+      /// handlers, changing 'Settings' properties, or other methods are fine to call.</para>
+      /// <para>Changes to settings should be made before 'put_NewWindow' is called to
+      /// ensure that those settings take effect for the newly setup WebView. Once the
+      /// 'NewWindow' is set the underlying web contents of this 'ICoreWebView2' will be
+      /// replaced and navigated as appropriate for the new window. After setting
+      /// new window it cannot be changed and error will be returned otherwise.</para>
+      ///
+      /// <para>The methods which should affect the new web contents like
+      /// 'AddScriptToExecuteOnDocumentCreated' have to be called and completed before setting 'NewWindow'.
+      /// Other methods which should affect the new web contents like 'add_WebResourceRequested' have to be called after setting 'NewWindow'.
+      /// It is best not to use 'RemoveScriptToExecuteOnDocumentCreated' before setting 'NewWindow', otherwise it may not work for later added scripts.</para>
+      ///
+      /// <para>The new WebView must have the same profile as the opener WebView.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs#get_newwindow">See the ICoreWebView2NewWindowRequestedEventArgs article.</see></para>
       /// </remarks>
       property NewWindow               : ICoreWebView2                             read GetNewWindow         write SetNewWindow;
       /// <summary>
-      /// Gets whether the 'NewWindowRequested' event is handled by host.
+      /// Gets or sets whether the 'NewWindowRequested' event is handled by host.  If this
+      /// is 'FALSE' and no 'NewWindow' is set, the WebView opens a popup window
+      /// and it returns as opened 'WindowProxy'.  If set to 'TRUE' and no
+      /// 'NewWindow' is set for 'window.open', the opened 'WindowProxy' is for a
+      /// testing window object and no window loads.
+      /// The default value is 'FALSE'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs#get_handled">See the ICoreWebView2NewWindowRequestedEventArgs article.</see></para>
@@ -714,7 +744,7 @@ type
       /// </remarks>
       property URI              : wvstring                                   read GetURI;
       /// <summary>
-      /// The status of a permission request, (for example is the request is granted).
+      /// The status of a permission request, (for example, whether the request is granted).
       /// The default value is 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT'.
       /// </summary>
       /// <remarks>
@@ -750,14 +780,15 @@ type
       /// </remarks>
       property Deferral         : ICoreWebView2Deferral                      read GetDeferral;
       /// <summary>
-      /// <para>By default, both the 'OnPermissionRequested' event handlers on the
-      /// 'CoreWebView2Frame' and the 'CoreWebView2' will be invoked, with the
-      /// 'CoreWebView2Frame' event handlers invoked first. The host may
-      /// set this flag to 'TRUE' within the 'CoreWebView2Frame' event handlers
-      /// to prevent the remaining 'CoreWebView2' event handlers from being invoked.</para>
+      /// <para>By default, both the 'PermissionRequested' event handlers on the
+      /// 'ICoreWebView2Frame' and the 'ICoreWebView2' will be invoked, with the
+      /// 'ICoreWebView2Frame' event handlers invoked first. The host may
+      /// set this flag to 'TRUE' within the 'ICoreWebView2Frame' event handlers
+      /// to prevent the remaining 'ICoreWebView2' event handlers from being invoked.</para>
+      ///
       /// <para>If a deferral is taken on the event args, then you must synchronously
       /// set 'Handled' to TRUE prior to taking your deferral to prevent the
-      /// 'CoreWebView2's event handlers from being invoked.</para>
+      /// 'ICoreWebView2''s event handlers from being invoked.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2permissionrequestedeventargs2#get_handled">See the ICoreWebView2PermissionRequestedEventArgs2 article.</see></para>
@@ -819,9 +850,10 @@ type
       /// The kind of process failure that has occurred. This is a combination of
       /// process kind (for example, browser, renderer, gpu) and failure (exit,
       /// unresponsiveness). Renderer processes are further divided in _main frame_
-      /// renderer ('RenderProcessExited', 'RenderProcessUnresponsive') and
-      /// _subframe_ renderer ('FrameRenderProcessExited'). To learn about the
-      /// conditions under which each failure kind occurs, see
+      /// renderer ('COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED',
+      /// 'COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE') and
+      /// _subframe_ renderer ('COREWEBVIEW2_PROCESS_FAILED_KIND_FRAME_RENDER_PROCESS_EXITED').
+      /// To learn about the conditions under which each failure kind occurs, see
       /// 'COREWEBVIEW2_PROCESS_FAILED_KIND'.
       /// </summary>
       /// <remarks>
@@ -870,7 +902,7 @@ type
       /// </remarks>
       property ProcessDescription         : wvstring                             read GetProcessDescription;
       /// <summary>
-      /// <para>The collection of 'FrameInfo's for frames in the 'ICoreWebView2' that were
+      /// <para>The collection of 'ICoreWebView2FrameInfo's for frames in the 'ICoreWebView2' that were
       /// being rendered by the failed process. The content in these frames is
       /// replaced with an error page.</para>
       /// <para>This is only available when 'ProcessFailedKind' is
@@ -896,8 +928,8 @@ type
       /// <para>When ProcessFailed occurred due to a failed Code Integrity check,
       /// this property returns the full path of the file that was prevented from
       /// loading on the system.</para>
-      /// <para>The webview2 process which tried to load the DLL will fail with
-      /// exit code STATUS_INVALID_IMAGE_HASH(-1073740760).</para>
+      /// <para>The WebView2 process which tried to load the DLL will fail with
+      /// exit code 'STATUS_INVALID_IMAGE_HASH' (-1073740760).</para>
       /// <para>A file can fail integrity check for various
       /// reasons, such as:</para>
       /// <code>
@@ -907,7 +939,7 @@ type
       /// - It has been blocked by an administrator or a security policy.
       /// </code>
       /// <para>This property always will be the empty string if failure is not caused by
-      /// STATUS_INVALID_IMAGE_HASH.</para>
+      /// 'STATUS_INVALID_IMAGE_HASH'.</para>
       /// </summary>
       property FailureSourceModulePath    : wvstring                             read GetFailureSourceModulePath;
       /// <summary>
@@ -950,7 +982,7 @@ type
       /// From JavaScript, this means that the 'confirm' and 'beforeunload' function
       /// returns 'TRUE' if 'Accept' is run.  And for the prompt function it returns
       /// the value of 'ResultText' if 'Accept' is run and otherwise returns
-      /// 'FALSE'.
+      /// 'null'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2scriptdialogopeningeventargs#accept">See the ICoreWebView2ScriptDialogOpeningEventArgs article.</see></para>
@@ -1001,7 +1033,7 @@ type
       /// <summary>
       /// The return value from the JavaScript prompt function if 'Accept' is run.
       ///  This value is ignored for dialog kinds other than prompt.  If 'Accept'
-      /// is not run, this value is ignored and 'FALSE' is returned from prompt.
+      /// is not run, this value is ignored and 'null' is returned from prompt.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2scriptdialogopeningeventargs#get_resulttext">See the ICoreWebView2ScriptDialogOpeningEventArgs article.</see></para>
@@ -1268,7 +1300,7 @@ type
       property BaseIntf    : ICoreWebView2WebResourceResponseReceivedEventArgs  read FBaseIntf;
       /// <summary>
       /// The request object for the web resource, as committed. This includes
-      /// headers added by the network stack that were not be included during the
+      /// headers added by the network stack that were not included during the
       /// associated WebResourceRequested event, such as Authentication headers.
       /// Modifications to this object have no effect on how the request is
       /// processed as it has already been sent.
@@ -1287,7 +1319,7 @@ type
   end;
 
   /// <summary>
-  /// Event args for the DOMContentLoaded event.
+  /// Event args for the 'DOMContentLoaded' event.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2domcontentloadedeventargs">See the ICoreWebView2DOMContentLoadedEventArgs article.</see></para>
@@ -1667,7 +1699,7 @@ type
       /// </summary>
       property BaseIntf                      : ICoreWebView2ContextMenuRequestedEventArgs          read FBaseIntf;
       /// <summary>
-      /// Gets the collection of 'ContextMenuItem' objects.
+      /// Gets the collection of 'ICoreWebView2ContextMenuItem' objects.
       /// See 'ICoreWebView2ContextMenuItemCollection' for more details.
       /// </summary>
       /// <remarks>
@@ -1691,7 +1723,16 @@ type
       /// </remarks>
       property Location                      : TPoint                                              read GetLocation;
       /// <summary>
-      /// Gets the selected CommandId.
+      /// Gets or sets the selected context menu item's command ID. When this is set,
+      /// WebView will execute the selected command. This
+      /// value should always be obtained via the selected 'ICoreWebView2ContextMenuItem''s 'CommandId' property.
+      /// The default value is -1 which means that no selection occurred. The app can
+      /// also report the selected command ID for a custom context menu item, which
+      /// will cause the 'CustomItemSelected' event to be fired for the custom item, however
+      /// while command IDs for each custom context menu item are unique
+      /// during a 'ContextMenuRequested' event, WebView may reassign command ID
+      /// values of deleted custom 'ICoreWebView2ContextMenuItem' objects to new objects and the command
+      /// ID assigned to the same custom item can be different between each app runtime.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenurequestedeventargs#get_selectedcommandid">See the ICoreWebView2ContextMenuRequestedEventArgs article.</see></para>
@@ -1825,15 +1866,14 @@ type
       /// <summary>
       /// <para>The origin initiating the external URI scheme launch.</para>
       /// <para>The origin will be an empty string if the request is initiated by calling
-      /// 'CoreWebView2.Navigate' on the external URI scheme. If a script initiates
+      /// 'ICoreWebView2.Navigate' on the external URI scheme. If a script initiates
       /// the navigation, the 'InitiatingOrigin' will be the top-level document's
-      /// 'Source', for example, if 'window.location' is set to '"calculator://"', the
-      /// 'InitiatingOrigin' will be set to 'calculator://'. If the request is initiated
-      ///  from a child frame, the 'InitiatingOrigin' will be the source of that child frame.</para>
+      /// 'Source'. If the request is initiated
+      /// from a child frame, the 'InitiatingOrigin' will be the source of that child frame.</para>
       /// <para>If the 'InitiatingOrigin' is
       /// [opaque](https://html.spec.whatwg.org/multipage/origin.html#concept-origin-opaque),
-      /// the 'InitiatingOrigin' reported in the event args will be its precursor origin.
-      /// The precursor origin is the origin that created the opaque origin. For example, if
+      /// the 'InitiatingOrigin' reported in the event args will be its precursor origin.</para>
+      /// <para>The precursor origin is the origin that created the opaque origin. For example, if
       /// a frame on example.com opens a subframe with a different opaque origin, the subframe's
       /// precursor origin is example.com.</para>
       /// </summary>
@@ -1945,7 +1985,7 @@ type
       property SenderOrigin                  : wvstring                                          read GetSenderOrigin;
       /// <summary>
       /// The notification that was received. You can access the
-      /// properties on the Notification object to show your own notification.
+      /// properties on the 'ICoreWebView2Notification' object to show your own notification.
       /// </summary>
       property Notification                  : ICoreWebView2Notification                         read GetNotification;
       /// <summary>
@@ -1957,13 +1997,12 @@ type
       /// with the default UI, and the host will be responsible for handling the
       /// notification and for letting the web content know that the notification
       /// has been displayed, clicked, or closed. You must set 'Handled' to 'TRUE'
-      /// before you call 'ReportShown', 'ReportClicked',
-      /// 'ReportClickedWithActionIndex' and 'ReportClosed', otherwise they will
-      /// fail with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'. If after the event
-      /// handler or deferral completes 'Handled' is set to FALSE then WebView will
-      /// display the default notification UI. Note that you cannot un-handle this
-      /// event once you have set 'Handled' to be 'TRUE'. The initial value is
-      /// FALSE.</para>
+      /// before you call 'ReportShown', 'ReportClicked' and 'ReportClosed',
+      /// otherwise they will fail with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
+      /// If after the event handler or deferral completes 'Handled' is set to FALSE
+      /// then WebView will display the default notification UI. Note that you cannot
+      /// un-handle this event once you have set 'Handled' to be 'TRUE'. The initial
+      /// value is FALSE.</para>
       /// </summary>
       property Handled                       : boolean                                           read GetHandled              write SetHandled;
       /// <summary>
@@ -2024,7 +2063,7 @@ type
       /// <para>Sets the 'SuppressDefaultDialog' property, which indicates whether the system
       /// default dialog is suppressed. When 'SuppressDefaultDialog' is 'FALSE', the default
       /// Save As dialog is shown and the values assigned through 'SaveAsFilePath', 'AllowReplace'
-      /// and 'Kind' are ignored when the event args invoke completed.</para>
+      /// and 'Kind' are ignored when the event handler completes.</para>
       ///
       /// <para>Set 'SuppressDefaultDialog' to 'TRUE' to perform a silent Save As. When
       /// 'SuppressDefaultDialog' is 'TRUE', the system dialog is skipped and the
@@ -2042,11 +2081,11 @@ type
       /// <para>Set the 'SaveAsFilePath' property for Save As. 'SaveAsFilePath' is an absolute path
       /// of the location. It includes the file name and extension. If 'SaveAsFilePath' is not
       /// valid (for example, the root drive does not exist), Save As is denied and
-      /// 'COREWEBVIEW2_SAVE_AS_INVALID_PATH' is returned.</para>
+      /// 'COREWEBVIEW2_SAVE_AS_UI_RESULT_INVALID_PATH' is returned.</para>
       ///
       /// <para>If the associated download completes successfully, a target file is saved at
       /// this location. If the Kind property is 'COREWEBVIEW2_SAVE_AS_KIND_COMPLETE',
-      /// there will be an additional directory with resources files.</para>
+      /// there will be an additional directory with resource files.</para>
       ///
       /// <para>The default value is a system suggested path, based on users' local environment.</para>
       /// </summary>
@@ -2106,7 +2145,7 @@ type
       /// </summary>
       property BaseIntf                      : ICoreWebView2SaveFileSecurityCheckStartingEventArgs        read FBaseIntf;
       /// <summary>
-      /// Set if cancel the upcoming save/download. 'TRUE' means the action
+      /// Gets or sets whether to cancel the upcoming save or download. 'TRUE' means the action
       /// will be cancelled before validations in default policy.
       /// The default value is 'FALSE'.
       /// </summary>
@@ -2130,18 +2169,18 @@ type
       /// Get the full path of file to be saved. This includes the
       /// file name and extension.
       /// This method doesn't provide path validation, the returned
-      /// string may longer than MAX_PATH.
+      /// string may be longer than MAX_PATH.
       /// </summary>
       property FilePath                      : wvstring                                                   read GetFilePath;
       /// <summary>
-      /// Set if the default policy checking and security warning will be
+      /// Gets or sets whether the default policy checking and security warning will be
       /// suppressed. 'TRUE' means it will be suppressed.
       /// The default value is 'FALSE'.
       /// </summary>
       property SuppressDefaultPolicy         : boolean                                                    read GetSuppressDefaultPolicy  write SetSuppressDefaultPolicy;
       /// <summary>
       /// Returns an 'ICoreWebView2Deferral' object. Use this operation to complete
-      /// the SaveFileSecurityCheckStartingEvent.
+      /// the 'SaveFileSecurityCheckStarting' event.
       /// The default policy checking and any default UI will be blocked temporarily,
       /// saving file to local won't start, until the deferral is completed.
       /// </summary>
@@ -2188,16 +2227,16 @@ type
       property Cancel                        : boolean                                           read GetCancel                  write SetCancel;
       /// <summary>
       /// <para>By default, both the 'ScreenCaptureStarting' event handlers on the
-      /// 'CoreWebView2Frame' and the 'CoreWebView2' will be invoked, with the
-      /// 'CoreWebView2Frame' event handlers invoked first. The host may
-      /// set this flag to 'TRUE' within the 'CoreWebView2Frame' event handlers
-      /// to prevent the remaining 'CoreWebView2' event handlers from being
-      /// invoked. If the flag is set to 'FALSE' within the 'CoreWebView2Frame'
+      /// 'ICoreWebView2Frame' and the 'ICoreWebView2' will be invoked, with the
+      /// 'ICoreWebView2Frame' event handlers invoked first. The host may
+      /// set this flag to 'TRUE' within the 'ICoreWebView2Frame' event handlers
+      /// to prevent the remaining 'ICoreWebView2' event handlers from being
+      /// invoked. If the flag is set to 'FALSE' within the 'ICoreWebView2Frame'
       /// event handlers, downstream handlers can update the 'Cancel' property.</para>
       ///
       /// <para>If a deferral is taken on the event args, then you must synchronously
       /// set 'Handled' to TRUE prior to taking your deferral to prevent the
-      /// 'CoreWebView2's event handlers from being invoked.</para>
+      /// 'ICoreWebView2' event handlers from being invoked.</para>
       /// </summary>
       property Handled                       : boolean                                           read GetHandled                 write SetHandled;
       /// <summary>
@@ -2271,7 +2310,7 @@ type
       property Position                      : TPoint                                            read GetPosition;
       /// <summary>
       /// <para>Returns an 'ICoreWebView2Deferral' object. Use this operation to complete
-      /// the CoreWebView2DragStartingEventArgs.</para>
+      /// the ICoreWebView2DragStartingEventArgs.</para>
       ///
       /// <para>Until the deferral is completed, subsequent attempts to initiate drag
       /// in the WebView2 will fail and if the cursor was changed as part of

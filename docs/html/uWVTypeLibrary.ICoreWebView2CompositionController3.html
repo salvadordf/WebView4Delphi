@@ -63,7 +63,7 @@ body { margin: 0.5em; }
 <p>
  This function corresponds to [IDropTarget::DragEnter](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragenter).
 
-<p>This function has a dependency on AllowExternalDrop property of CoreWebView2Controller and return E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to false.
+<p>This function has a dependency on AllowExternalDrop property of ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to FALSE.
 
 <p>The hosting application must register as an IDropTarget and implement and forward DragEnter calls to this function.
 
@@ -86,7 +86,7 @@ body { margin: 0.5em; }
 <p>
  This function corresponds to [IDropTarget::DragLeave](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragleave).
 
-<p>This function has a dependency on AllowExternalDrop property of CoreWebView2Controller and return E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to false.
+<p>This function has a dependency on AllowExternalDrop property of ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to FALSE.
 
 <p>The hosting application must register as an IDropTarget and implement and forward DragLeave calls to this function.
 
@@ -102,7 +102,7 @@ body { margin: 0.5em; }
 <p>
  This function corresponds to [IDropTarget::DragOver](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragover).
 
-<p>This function has a dependency on AllowExternalDrop property of CoreWebView2Controller and return E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to false.
+<p>This function has a dependency on AllowExternalDrop property of ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to FALSE.
 
 <p>The hosting application must register as an IDropTarget and implement and forward DragOver calls to this function.
 
@@ -120,7 +120,7 @@ body { margin: 0.5em; }
 <p>
  This function corresponds to [IDropTarget::Drop](/windows/win32/api/oleidl/nf-oleidl-idroptarget-drop).
 
-<p>This function has a dependency on AllowExternalDrop property of CoreWebView2Controller and return E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to false.
+<p>This function has a dependency on AllowExternalDrop property of ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this operation is not allowed if AllowExternalDrop property is set to FALSE.
 
 <p>The hosting application must register as an IDropTarget and implement and forward Drop calls to this function.
 

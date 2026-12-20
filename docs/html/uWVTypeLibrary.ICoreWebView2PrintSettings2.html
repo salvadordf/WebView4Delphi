@@ -112,7 +112,7 @@ body { margin: 0.5em; }
 
 <p>The PageRanges property is a list of page ranges specifying one or more pages that should be printed separated by commas. Any whitespace between page ranges is ignored. A valid page range is either a single integer identifying the page to print, or a range in the form '[start page]-[last page]' where 'start page' and 'last page' are integers identifying the first and last inclusive pages respectively to print. Every page identifier is an integer greater than 0 unless wildcards are used (see below examples). The first page is 1.
 
-<p>In a page range of the form '[start page]-[last page]' the start page number must be larger than 0 and less than or equal to the document's total page count. If the 'start page' is not present, then 1 is used as the 'start page'. The 'last page' must be larger than the 'start page'. If the 'last page' is not present, then the document total page count is used as the 'last page'.
+<p>In a page range of the form '[start page]-[last page]' the start page number must be larger than 0 and less than or equal to the document's total page count. If the 'start page' is not present, then 1 is used as the 'start page'. The 'last page' must be larger than or equal to the 'start page'. If the 'last page' is not present, then the document total page count is used as the 'last page'.
 
 <p>Repeating a page does not print it multiple times. To print multiple times, use the 'Copies' property.
 
@@ -161,7 +161,7 @@ body { margin: 0.5em; }
 <p>
  Set the 'PagesPerSide' property. Returns 'E_INVALIDARG' if an invalid value is provided, and the current value is not changed.
 
-<p>Below examples shows print output for PagesPerSide and Duplex.
+<p>Below examples show print output for PagesPerSide and Duplex.
 
 <p>| PagesPerSide | Total pages | Two-sided printing | Result | | &mdash; | &mdash; | &mdash; | &mdash; | | 1 | 1 | - | 1 page on the front side. | | 2 | 1 | Yes | 1 page on the front side. | | 2 | 4 | - | 2 pages on the first paper and 2 pages on the next paper. | | 2 | 4 | Yes | 2 pages on the front side and 2 pages on back side. | | 4 | 4 | Yes | 4 pages on the front side. | | 4 | 8 | Yes | 4 pages on the front side and 4 pages on the back side. | </p>
 </td></tr>

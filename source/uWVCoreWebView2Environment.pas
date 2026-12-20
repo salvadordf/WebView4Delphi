@@ -166,16 +166,16 @@ type
       /// </remarks>
       function    CreatePrintSettings(var aPrintSettings : ICoreWebView2PrintSettings) : boolean;
       /// <summary>
-      /// <para>Create a custom 'ContextMenuItem' object to insert into the WebView context menu.
+      /// <para>Create a custom 'ICoreWebView2ContextMenuItem' object to insert into the WebView context menu.
       /// CoreWebView2 will rewind the icon stream before decoding.</para>
       /// <para>There is a limit of 1000 active custom context menu items at a given time.
       /// Attempting to create more before deleting existing ones will fail with
       /// ERROR_NOT_ENOUGH_QUOTA.</para>
       /// <para>It is recommended to reuse ContextMenuItems across ContextMenuRequested events
       /// for performance.</para>
-      /// <para>The returned ContextMenuItem object's 'IsEnabled' property will default to 'TRUE'
+      /// <para>The returned 'ICoreWebView2ContextMenuItem' object's 'IsEnabled' property will default to 'TRUE'
       /// and 'IsChecked' property will default to 'FALSE'. A 'CommandId' will be assigned
-      /// to the ContextMenuItem object that's unique across active custom context menu items,
+      /// to the 'ICoreWebView2ContextMenuItem' object that's unique across active custom context menu items,
       /// but command ID values of deleted ContextMenuItems can be reassigned.</para>
       /// </summary>
       /// <param name="aLabel">Context menu item label.</param>
@@ -226,15 +226,15 @@ type
       /// </remarks>
       function    CreateCoreWebView2CompositionControllerWithOptions(aParentWindow: HWND; const aOptions: ICoreWebView2ControllerOptions; const aBrowserEvents: IWVBrowserEvents; var aResult: HResult): boolean;
       /// <summary>
-      /// Create a shared memory based buffer with the specified size in bytes.
-      /// The buffer can be shared with web contents in WebView by calling
-      /// 'PostSharedBufferToScript' on 'CoreWebView2' or 'CoreWebView2Frame' object.
-      /// Once shared, the same content of the buffer will be accessible from both
+      /// <para>Create a shared memory based buffer with the specified size in bytes.</para>
+      /// <para>The buffer can be shared with web contents in WebView by calling
+      /// 'PostSharedBufferToScript' on 'ICoreWebView2_17' or 'ICoreWebView2Frame4' object.</para>
+      /// <para>Once shared, the same content of the buffer will be accessible from both
       /// the app process and script in WebView. Modification to the content will be visible
-      /// to all parties that have access to the buffer.
-      /// The shared buffer is presented to the script as ArrayBuffer. All JavaScript APIs
-      /// that work for ArrayBuffer including Atomics APIs can be used on it.
-      /// There is currently a limitation that only size less than 2GB is supported.
+      /// to all parties that have access to the buffer.</para>
+      /// <para>The shared buffer is presented to the script as ArrayBuffer. All JavaScript APIs
+      /// that work for ArrayBuffer including Atomics APIs can be used on it.</para>
+      /// <para>There is currently a limitation that only size less than 2GB is supported.</para>
       /// </summary>
       /// <param name="aSize">Buffer size in bytes.</param>
       /// <param name="aSharedBuffer">The new ICoreWebView2SharedBuffer instance.</param>
@@ -244,13 +244,13 @@ type
       /// </remarks>
       function    CreateSharedBuffer(aSize : Largeuint; var aSharedBuffer : ICoreWebView2SharedBuffer) : boolean;
       /// <summary>
-      /// Gets a snapshot collection of 'ProcessExtendedInfo's corresponding to all
+      /// <para>Gets a snapshot collection of 'ProcessExtendedInfo's corresponding to all
       /// currently running processes associated with this 'ICoreWebView2Environment'
-      /// excludes crashpad process.
-      /// This provides the same list of 'ProcessInfo's as what's provided in
+      /// except for crashpad process.</para>
+      /// <para>This provides the same list of 'ProcessInfo's as what's provided in
       /// 'GetProcessInfos', but additionally provides a list of associated 'FrameInfo's
       /// which are actively running (showing or hiding UI elements) in the renderer
-      /// process. See 'AssociatedFrameInfos' for more information.
+      /// process. See 'AssociatedFrameInfos' for more information.</para>
       /// </summary>
       /// <param name="aBrowserEvents">The TWVBrowserBase instance that will receive all the events.</param>
       /// <returns>True if successfull.</return>
@@ -267,7 +267,7 @@ type
       /// passed, an E_INVALIDARG will be returned and the object will fail to create. Any other state
       /// validation will be done when this handle is accessed from web content
       /// and will cause the DOM exceptions described in
-      /// [FileSystemFileHandle methods](https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle#instance_methods)
+      /// [FileSystemFileHandle methods](https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle#instance_methods)
       /// if access operations fail.</para>
       ///
       /// <para>'Permission' property is used to specify whether the Handle should be created with a Read-only or
@@ -287,11 +287,11 @@ type
       /// or the user will be prompted.</para>
       /// <para>Additionally, the app must have the same OS permissions that have propagated to the
       /// [WebView2 browser process](/microsoft-edge/webview2/concepts/process-model)
-      /// for the path it wishes to give the web content to read/write the file.</para>
-      /// <para>Specifically, the WebView2 browser process will run in same user, package identity, and app
+      /// for the path it wishes to give the web content to read/write the file.
+      /// Specifically, the WebView2 browser process will run in same user, package identity, and app
       /// container of the app, but other means such as security context impersonations do not get
-      /// propagated, so such permissions that the app has, will not be effective in WebView2.</para>
-      /// <para>Note: An exception to this is, if there is a parent directory handle that
+      /// propagated, so such permissions that the app has, will not be effective in WebView2.
+      /// Note: An exception to this is, if there is a parent directory handle that
       /// has broader permissions in the same page context than specified in here, the handle will automatically
       /// inherit the most permissive permission of the parent handle when posted to that page context.
       /// i.e. If there is already a 'FileSystemDirectoryHandle' to 'C:\example' that has write permission on
@@ -401,9 +401,9 @@ type
                                         var aItems            : IUnknown;
                                         var aObjectCollection : ICoreWebView2ObjectCollection): boolean;
       /// <summary>
-      /// Creates a new instance of a CoreWebView2FindOptions object.
+      /// Creates a new instance of an 'ICoreWebView2FindOptions' object.
       /// This find options object can be used to define parameters for a find session.
-      /// Returns the newly created FindOptions object.
+      /// Returns the newly created 'ICoreWebView2FindOptions' object.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment15#createfindoptions">See the ICoreWebView2Environment15 article.</see></para>

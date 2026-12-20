@@ -108,7 +108,7 @@ type
       /// dialog box (Specifically those displayed by the JavaScript alert,
       /// confirm, prompt functions and 'beforeunload' event).  Instead, if an
       /// event handler is set using 'add_ScriptDialogOpening', WebView sends an
-      /// event that contains all of the information for the dialog and allow the
+      /// event that contains all of the information for the dialog and allows the
       /// host app to show a custom UI.
       /// The default value is 'TRUE'.
       /// </summary>
@@ -128,7 +128,7 @@ type
       /// <summary>
       /// Controls if running JavaScript is enabled in all future navigations in
       /// the WebView.  This only affects scripts in the document.  Scripts
-      /// injected with 'ExecuteScript' runs even if script is disabled.
+      /// injected with 'ExecuteScript' run even if script is disabled.
       /// The default value is 'TRUE'.
       /// </summary>
       /// <remarks>
@@ -203,121 +203,124 @@ type
       /// </remarks>
       property    UserAgent                        : wvstring               read GetUserAgent                         write SetUserAgent;
       /// <summary>
-      /// When this setting is set to FALSE, it disables all accelerator keys that
-      /// access features specific to a web browser, including but not limited to:
+      /// <para>When this setting is set to FALSE, it disables all accelerator keys that
+      /// access features specific to a web browser, including but not limited to:</para>
+      /// <code>
       ///  - Ctrl-F and F3 for Find on Page
       ///  - Ctrl-P for Print
       ///  - Ctrl-R and F5 for Reload
       ///  - Ctrl-Plus and Ctrl-Minus for zooming
       ///  - Ctrl-Shift-C and F12 for DevTools
       ///  - Special keys for browser functions, such as Back, Forward, and Search
-      ///
-      /// It does not disable accelerator keys related to movement and text editing,
-      /// such as:
+      /// </code>
+      /// <para>It does not disable accelerator keys related to movement and text editing,
+      /// such as:</para>
+      /// <code>
       ///  - Home, End, Page Up, and Page Down
       ///  - Ctrl-X, Ctrl-C, Ctrl-V
       ///  - Ctrl-A for Select All
       ///  - Ctrl-Z for Undo
+      /// </code>
+      /// <para>Those accelerator keys will always be enabled unless they are handled in
+      /// the 'AcceleratorKeyPressed' event.<para>
       ///
-      /// Those accelerator keys will always be enabled unless they are handled in
-      /// the 'AcceleratorKeyPressed' event.
+      /// <para>This setting has no effect on the 'AcceleratorKeyPressed' event.  The event
+      /// will be fired for all accelerator keys, whether they are enabled or not.</para>
       ///
-      /// This setting has no effect on the 'AcceleratorKeyPressed' event.  The event
-      /// will be fired for all accelerator keys, whether they are enabled or not.
-      ///
-      /// The default value for 'AreBrowserAcceleratorKeysEnabled' is TRUE.
+      /// <para>The default value for 'AreBrowserAcceleratorKeysEnabled' is TRUE.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings3#get_arebrowseracceleratorkeysenabled">See the ICoreWebView2Settings3 article.</see></para>
       /// </remarks>
       property    AreBrowserAcceleratorKeysEnabled : boolean                read GetAreBrowserAcceleratorKeysEnabled  write SetAreBrowserAcceleratorKeysEnabled;
       /// <summary>
-      /// IsPasswordAutosaveEnabled controls whether autosave for password
+      /// <para>IsPasswordAutosaveEnabled controls whether autosave for password
       /// information is enabled. The IsPasswordAutosaveEnabled property behaves
       /// independently of the IsGeneralAutofillEnabled property. When IsPasswordAutosaveEnabled is
-      /// false, no new password data is saved and no Save/Update Password prompts are displayed.
-      /// However, if there was password data already saved before disabling this setting,
+      /// false, no new password data is saved and no Save/Update Password prompts are displayed.</para>
+      /// <para>However, if there was password data already saved before disabling this setting,
       /// then that password information is auto-populated, suggestions are shown and clicking on
-      /// one will populate the fields.
-      /// When IsPasswordAutosaveEnabled is true, password information is auto-populated,
+      /// one will populate the fields.</para>
+      /// <para>When IsPasswordAutosaveEnabled is true, password information is auto-populated,
       /// suggestions are shown and clicking on one will populate the fields, new data
-      /// is saved, and a Save/Update Password prompt is displayed.
-      /// It will take effect immediately after setting.
-      /// The default value is 'FALSE'.
-      /// This property has the same value as
-      /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled', and changing one will
-      /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-      /// will share the same value for this property, so for the 'CoreWebView2's
+      /// is saved, and a Save/Update Password prompt is displayed.</para>
+      /// <para>It will take effect immediately after setting.</para>
+      /// <para>The default value is 'FALSE'.</para>
+      /// <para>This property has the same value as
+      /// 'ICoreWebView2Profile6.IsPasswordAutosaveEnabled', and changing one will
+      /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+      /// will share the same value for this property, so for the 'ICoreWebView2's
       /// with the same profile, their
-      /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled' and
-      /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
-      /// value.
+      /// 'ICoreWebView2Settings4.IsPasswordAutosaveEnabled' and
+      /// 'ICoreWebView2Profile6.IsPasswordAutosaveEnabled' will always have the same
+      /// value.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings4#get_ispasswordautosaveenabled">See the ICoreWebView2Settings4 article.</see></para>
       /// </remarks>
       property    IsPasswordAutosaveEnabled        : boolean                read GetIsPasswordAutosaveEnabled         write SetIsPasswordAutosaveEnabled;
       /// <summary>
-      /// IsGeneralAutofillEnabled controls whether autofill for information
+      /// <para>IsGeneralAutofillEnabled controls whether autofill for information
       /// like names, street and email addresses, phone numbers, and arbitrary input
       /// is enabled. This excludes password and credit card information. When
       /// IsGeneralAutofillEnabled is false, no suggestions appear, and no new information
       /// is saved. When IsGeneralAutofillEnabled is true, information is saved, suggestions
-      /// appear and clicking on one will populate the form fields.
-      /// It will take effect immediately after setting.
-      /// The default value is 'TRUE'.
-      /// This property has the same value as
-      /// 'CoreWebView2Profile.IsGeneralAutofillEnabled', and changing one will
-      /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-      /// will share the same value for this property, so for the 'CoreWebView2's
+      /// appear and clicking on one will populate the form fields.</para>
+      /// <para>It will take effect immediately after setting.</para>
+      /// <para>The default value is 'TRUE'.</para>
+      /// <para>This property has the same value as
+      /// 'ICoreWebView2Profile6.IsGeneralAutofillEnabled', and changing one will
+      /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+      /// will share the same value for this property, so for the 'ICoreWebView2's
       /// with the same profile, their
-      /// 'CoreWebView2Settings.IsGeneralAutofillEnabled' and
-      /// 'CoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
-      /// value.
+      /// 'ICoreWebView2Settings4.IsGeneralAutofillEnabled' and
+      /// 'ICoreWebView2Profile6.IsGeneralAutofillEnabled' will always have the same
+      /// value.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings4#get_isgeneralautofillenabled">See the ICoreWebView2Settings4 article.</see></para>
       /// </remarks>
       property    IsGeneralAutofillEnabled         : boolean                read GetIsGeneralAutofillEnabled          write SetIsGeneralAutofillEnabled;
       /// <summary>
-      /// Pinch-zoom, referred to as "Page Scale" zoom, is performed as a post-rendering step,
+      /// <para>Pinch-zoom, referred to as "Page Scale" zoom, is performed as a post-rendering step,
       /// it changes the page scale factor property and scales the surface the web page is
       /// rendered onto when user performs a pinch zooming action. It does not change the layout
       /// but rather changes the viewport and clips the web content, the content outside of the
-      /// viewport isn't visible onscreen and users can't reach this content using mouse.
+      /// viewport isn't visible onscreen and users can't reach this content using mouse.</para>
       ///
-      /// The 'IsPinchZoomEnabled' property enables or disables the ability of
+      /// <para>The 'IsPinchZoomEnabled' property enables or disables the ability of
       /// the end user to use a pinching motion on touch input enabled devices
-      /// to scale the web content in the WebView2. It defaults to 'TRUE'.
-      /// When set to 'FALSE', the end user cannot pinch zoom after the next navigation.
+      /// to scale the web content in the WebView2. It defaults to 'TRUE'.</para>
+      /// <para>When set to 'FALSE', the end user cannot pinch zoom after the next navigation.
       /// Disabling/Enabling 'IsPinchZoomEnabled' only affects the end user's ability to use
-      /// pinch motions and does not change the page scale factor.
-      /// This API only affects the Page Scale zoom and has no effect on the
+      /// pinch motions and does not change the page scale factor.</para>
+      /// <para>This API only affects the Page Scale zoom and has no effect on the
       /// existing browser zoom properties ('IsZoomControlEnabled' and 'ZoomFactor')
-      /// or other end user mechanisms for zooming.
+      /// or other end user mechanisms for zooming.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings5#get_ispinchzoomenabled">See the ICoreWebView2Settings5 article.</see></para>
       /// </remarks>
       property    IsPinchZoomEnabled               : boolean                read GetIsPinchZoomEnabled                write SetIsPinchZoomEnabled;
       /// <summary>
-      /// The 'IsSwipeNavigationEnabled' property enables or disables the ability of the
+      /// <para>The 'IsSwipeNavigationEnabled' property enables or disables the ability of the
       /// end user to use swiping gesture on touch input enabled devices to
-      /// navigate in WebView2. It defaults to 'TRUE'.
+      /// navigate in WebView2. It defaults to 'TRUE'.</para>
       ///
-      /// When this property is 'TRUE', then all configured navigation gestures are enabled:
+      /// <para>When this property is 'TRUE', then all configured navigation gestures are enabled:</para>
+      /// <code>
       /// 1. Swiping left and right to navigate forward and backward is always configured.
       /// 2. Swiping down to refresh is off by default and not exposed via our API currently,
-      /// it requires the "--pull-to-refresh" option to be included in the additional browser
-      /// arguments to be configured. (See put_AdditionalBrowserArguments.)
-      ///
-      /// When set to 'FALSE', the end user cannot swipe to navigate or pull to refresh.
-      /// This API only affects the overscrolling navigation functionality and has no
+      ///    it requires the "--pull-to-refresh" option to be included in the additional browser
+      ///    arguments to be configured. (See 'ICoreWebView2EnvironmentOptions::put_AdditionalBrowserArguments'.)
+      /// </code>
+      /// <para>When set to 'FALSE', the end user cannot swipe to navigate or pull to refresh.</para>
+      /// <para>This API only affects the overscrolling navigation functionality and has no
       /// effect on the scrolling interaction used to explore the web content shown
-      /// in WebView2.
+      /// in WebView2.</para>
       ///
-      /// Disabling/Enabling IsSwipeNavigationEnabled takes effect after the
-      /// next navigation.
+      /// <para>Disabling/Enabling IsSwipeNavigationEnabled takes effect after the
+      /// next navigation.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings6#get_isswipenavigationenabled">See the ICoreWebView2Settings6 article.</see></para>
@@ -333,23 +336,23 @@ type
       /// </remarks>
       property    HiddenPdfToolbarItems            : TWVPDFToolbarItems     read GetHiddenPdfToolbarItems             write SetHiddenPdfToolbarItems;
       /// <summary>
-      /// SmartScreen helps webviews identify reported phishing and malware websites
-      /// and also helps users make informed decisions about downloads.
-      /// 'IsReputationCheckingRequired' is used to control whether SmartScreen
-      /// enabled or not. SmartScreen is enabled or disabled for all CoreWebView2s
+      /// <para>SmartScreen helps webviews identify reported phishing and malware websites
+      /// and also helps users make informed decisions about downloads.</para>
+      /// <para>'IsReputationCheckingRequired' is used to control whether SmartScreen
+      /// is enabled or not. SmartScreen is enabled or disabled for all 'ICoreWebView2's
       /// using the same user data folder. If
-      /// CoreWebView2Setting.IsReputationCheckingRequired is true for any
-      /// CoreWebView2 using the same user data folder, then SmartScreen is enabled.
-      /// If CoreWebView2Setting.IsReputationCheckingRequired is false for all
-      /// CoreWebView2 using the same user data folder, then SmartScreen is
+      /// 'ICoreWebView2Settings8.IsReputationCheckingRequired' is 'TRUE' for any
+      /// 'ICoreWebView2' using the same user data folder, then SmartScreen is enabled.
+      /// If 'ICoreWebView2Settings8.IsReputationCheckingRequired' is 'FALSE' for all
+      /// 'ICoreWebView2' using the same user data folder, then SmartScreen is
       /// disabled. When it is changed, the change will be applied to all WebViews
       /// using the same user data folder on the next navigation or download. The
-      /// default value for 'IsReputationCheckingRequired' is true. If the newly
-      /// created CoreWebview2 does not set SmartScreen to false, when
-      /// navigating(Such as Navigate(), LoadDataUrl(), ExecuteScript(), etc.), the
-      /// default value will be applied to all CoreWebview2 using the same user data
-      /// folder.
-      /// SmartScreen of WebView2 apps can be controlled by Windows system setting
+      /// default value for 'IsReputationCheckingRequired' is 'TRUE'. If the newly
+      /// created 'ICoreWebView2' does not set SmartScreen to 'FALSE', when
+      /// navigating (such as 'Navigate', 'ExecuteScript', etc.), the
+      /// default value will be applied to all 'ICoreWebView2' using the same user data
+      /// folder.</para>
+      /// <para>SmartScreen of WebView2 apps can be controlled by Windows system setting
       /// "SmartScreen for Microsoft Edge", specially, for WebView2 in Windows
       /// Store apps, SmartScreen is controlled by another Windows system setting
       /// "SmartScreen for Microsoft Store apps". When the Windows setting is enabled, the
@@ -358,30 +361,29 @@ type
       /// regardless of the 'IsReputationCheckingRequired' value set in WebView2 apps.
       /// In other words, under this circumstance the value of
       /// 'IsReputationCheckingRequired' will be saved but overridden by system setting.
-      /// Upon re-enabling the Windows setting, the CoreWebview2 will reference the
-      /// 'IsReputationCheckingRequired' to determine the SmartScreen status.
+      /// Upon re-enabling the Windows setting, the 'ICoreWebView2' will reference the
+      /// 'IsReputationCheckingRequired' to determine the SmartScreen status.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings8#get_isreputationcheckingrequired">See the ICoreWebView2Settings8 article.</see></para>
       /// </remarks>
       property    IsReputationCheckingRequired     : boolean                read GetIsReputationCheckingRequired      write SetIsReputationCheckingRequired;
       /// <summary>
-      /// The 'IsNonClientRegionSupportEnabled' property enables web pages to use the
+      /// <para>The 'IsNonClientRegionSupportEnabled' property enables web pages to use the
       /// 'app-region' CSS style. Disabling/Enabling the 'IsNonClientRegionSupportEnabled'
-      /// takes effect after the next navigation. Defaults to 'FALSE'.
+      /// takes effect after the next navigation. Defaults to 'FALSE'.</para>
       ///
-      /// When this property is 'TRUE', then all the non-client region features
-      /// will be enabled:
-      /// Draggable Regions will be enabled, they are regions on a webpage that
+      /// <para>When this property is 'TRUE', then all the non-client region features
+      /// will be enabled:</para>
+      /// <para>Draggable Regions will be enabled, they are regions on a webpage that
       /// are marked with the CSS attribute 'app-region: drag/no-drag'. When set to
       /// 'drag', these regions will be treated like the window's title bar, supporting
       /// dragging of the entire WebView and its host app window; the system menu shows
       /// upon right click, and a double click will trigger maximizing/restoration of the
-      /// window size.
+      /// window size.</para>
       ///
-      /// When set to 'FALSE', all non-client region support will be disabled.
-      /// The 'app-region' CSS style will be ignored on web pages.
-      /// \snippet SettingsComponent.cpp ToggleNonClientRegionSupportEnabled
+      /// <para>When set to 'FALSE', all non-client region support will be disabled.
+      /// The 'app-region' CSS style will be ignored on web pages.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings9#get_isnonclientregionsupportenabled">See the ICoreWebView2Settings9 article.</see></para>

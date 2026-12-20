@@ -90,7 +90,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Set if cancel the upcoming save/download. 'TRUE' means the action will be cancelled before validations in default policy.
+ Gets or sets whether to cancel the upcoming save or download. 'TRUE' means the action will be cancelled before validations in default policy.
 
 <p>The default value is 'FALSE'. </p>
 </td></tr>
@@ -134,7 +134,7 @@ body { margin: 0.5em; }
 <p>
  Get the full path of file to be saved. This includes the file name and extension.
 
-<p>This method doesn't provide path validation, the returned string may longer than MAX_PATH.
+<p>This method doesn't provide path validation, the returned string may be longer than MAX_PATH.
 
 <p>The caller must free the returned string with 'CoTaskMemFree'. See [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings). </p>
 </td></tr>
@@ -156,7 +156,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Set if the default policy checking and security warning will be suppressed. 'TRUE' means it will be suppressed.
+ Gets or sets whether the default policy checking and security warning will be suppressed. 'TRUE' means it will be suppressed.
 
 <p>The default value is 'FALSE'. </p>
 </td></tr>
@@ -168,7 +168,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Returns an 'ICoreWebView2Deferral' object. Use this operation to complete the SaveFileSecurityCheckStartingEvent.
+ Returns an 'ICoreWebView2Deferral' object. Use this operation to complete the 'SaveFileSecurityCheckStarting' event.
 
 <p>The default policy checking and any default UI will be blocked temporarily, saving file to local won't start, until the deferral is completed. </p>
 </td></tr>

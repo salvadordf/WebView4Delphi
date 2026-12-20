@@ -550,18 +550,18 @@ const
   /// <summary>
   /// Indicates that user is prompted with a login, waiting on user action.
   /// Initial navigation to a login site will always return this even if app provides
-  /// credential using BasicAuthenticationRequested.
+  /// credential using 'BasicAuthenticationRequested'.
   /// HTTP response status code in this case is 401.
-  /// See status code reference here: https://developer.mozilla.org/docs/Web/HTTP/Status.
+  /// See [status code reference](https://developer.mozilla.org/docs/Web/HTTP/Status).
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_WEB_ERROR_STATUS values.</para>
   /// </remarks>
   COREWEBVIEW2_WEB_ERROR_STATUS_VALID_AUTHENTICATION_CREDENTIALS_REQUIRED = $00000011;
   /// <summary>
-  /// Indicates that user lacks proper authentication credentials for a proxy server.
-  /// HTTP response status code in this case is 407.
-  /// See status code reference here: https://developer.mozilla.org/docs/Web/HTTP/Status.
+  /// Indicates that user lacks proper authentication credentials for a proxy
+  /// server. HTTP response status code in this case is 407.
+  /// See [status code reference](https://developer.mozilla.org/docs/Web/HTTP/Status).
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_WEB_ERROR_STATUS values.</para>
@@ -736,6 +736,28 @@ const
   /// <para><see href="https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted">See the Storage Manager API article.</see></para>
   /// </remarks>
   COREWEBVIEW2_PERMISSION_KIND_PERSISTENT_STORAGE = $0000000D;
+  /// <summary>
+  /// Indicates permission to access the local network, independently of
+  /// loopback access. Eligible document requests dispatch 'PermissionRequested'.
+  /// Service and shared workers require a stored permission grant for their
+  /// origin set through 'SetPermissionState'. A grant does not bypass CORS,
+  /// secure contexts, or Permissions Policy.
+  /// </summary>
+  /// <remarks>
+  /// <para>This is one of the COREWEBVIEW2_PERMISSION_KIND values.</para>
+  /// <para><see href="https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted">See the Storage Manager API article.</see></para>
+  /// </remarks>
+  COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK = $0000000E;
+  /// <summary>
+  /// Indicates permission to access the loopback network, such as
+  /// localhost, 127.0.0.1, or ::1. This permission is independent of
+  /// local network permission and uses the same worker restrictions.
+  /// </summary>
+  /// <remarks>
+  /// <para>This is one of the COREWEBVIEW2_PERMISSION_KIND values.</para>
+  /// <para><see href="https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted">See the Storage Manager API article.</see></para>
+  /// </remarks>
+  COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK = $0000000F;
 type
   /// <summary>
   /// Specifies the response to a permission request.
@@ -1034,7 +1056,7 @@ const
   /// </remarks>
   COREWEBVIEW2_WEB_RESOURCE_CONTEXT_CSP_VIOLATION_REPORT = $0000000F;
   /// <summary>
-  /// Specifies an other resource.
+  /// Specifies another resource.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_WEB_RESOURCE_CONTEXT values.</para>
@@ -1168,7 +1190,7 @@ type
   COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON = TOleEnum;
 const
   /// <summary>
-  /// No reason.
+  /// No interrupt reason.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON values.</para>
@@ -1490,7 +1512,7 @@ const
 type
   /// <summary>
   /// Specifies the menu item kind
-  /// for the ICoreWebView2ContextMenuItem.get_Kind method
+  /// for the ICoreWebView2ContextMenuItem.get_Kind method.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl#corewebview2_context_menu_item_kind">See the Globals article.</see></para>
@@ -1505,7 +1527,7 @@ const
   /// </remarks>
   COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_COMMAND = $00000000;
   /// <summary>
-  /// Specifies a check box menu item kind. ContextMenuItem objects of this kind
+  /// Specifies a check box menu item kind. ICoreWebView2ContextMenuItem objects of this kind
   /// will need the IsChecked property to determine current state of the check box.
   /// </summary>
   /// <remarks>
@@ -1513,7 +1535,7 @@ const
   /// </remarks>
   COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_CHECK_BOX = $00000001;
   /// <summary>
-  /// Specifies a radio button menu item kind. ContextMenuItem objects of this kind
+  /// Specifies a radio button menu item kind. ICoreWebView2ContextMenuItem objects of this kind
   /// will need the IsChecked property to determine current state of the radio button.
   /// </summary>
   /// <remarks>
@@ -1521,7 +1543,7 @@ const
   /// </remarks>
   COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_RADIO = $00000002;
   /// <summary>
-  /// Specifies a separator menu item kind. ContextMenuItem objects of this kind
+  /// Specifies a separator menu item kind. ICoreWebView2ContextMenuItem objects of this kind
   /// are used to signal a visual separator with no functionality.
   /// </summary>
   /// <remarks>
@@ -1529,8 +1551,8 @@ const
   /// </remarks>
   COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SEPARATOR = $00000003;
   /// <summary>
-  /// Specifies a submenu menu item kind. ContextMenuItem objects of this kind will contain
-  /// a ContextMenuItemCollection of its children ContextMenuItem objects.
+  /// Specifies a submenu menu item kind. ICoreWebView2ContextMenuItem objects of this kind will contain
+  /// an ICoreWebView2ContextMenuItemCollection of its children ICoreWebView2ContextMenuItem objects.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND values.</para>
@@ -1688,7 +1710,7 @@ type
   COREWEBVIEW2_PRINT_STATUS = TOleEnum;
 const
   /// <summary>
-  /// Indicates that the print operation is succeeded.
+  /// Indicates that the print operation succeeded.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_PRINT_STATUS values.</para>
@@ -1702,7 +1724,7 @@ const
   /// </remarks>
   COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE = $00000001;
   /// <summary>
-  /// Indicates that the print operation is failed.
+  /// Indicates that the print operation failed.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_PRINT_STATUS values.</para>
@@ -1735,7 +1757,7 @@ const
 
 type
   /// <summary>
-  /// Specifies the desired access from script to CoreWebView2SharedBuffer.
+  /// Specifies the desired access from script to ICoreWebView2SharedBuffer.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl#corewebview2_shared_buffer_access">See the Globals article.</see></para>
@@ -2115,14 +2137,14 @@ const
   /// </remarks>
   COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_MIDDLE_BUTTON = $00000010;
   /// <summary>
-  /// First X button is down, MK_XBUTTON1
+  /// First X button is down, MK_XBUTTON1.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS values.</para>
   /// </remarks>
   COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON1 = $00000020;
   /// <summary>
-  /// Second X button is down, MK_XBUTTON2
+  /// Second X button is down, MK_XBUTTON2.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS values.</para>
@@ -2268,7 +2290,7 @@ const
 
 type
   /// <summary>
-  /// Allowed permissions of a CoreWebView2FileSystemHandle as described in
+  /// Allowed permissions of an ICoreWebView2FileSystemHandle as described in
   /// [FileSystemHandle.requestPermission()](https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission)
   /// </summary>
   /// <remarks>
@@ -2293,7 +2315,7 @@ const
 
 type
   /// <summary>
-  /// Kind of CoreWebView2FileSystemHandle as described in
+  /// Kind of ICoreWebView2FileSystemHandle as described in
   /// [FileSystemHandle.kind](https://developer.mozilla.org/docs/Web/API/FileSystemHandle/kind)
   /// </summary>
   /// <remarks>
@@ -2352,7 +2374,7 @@ const
 type
   /// <summary>
   /// <para>The WebView2 release channels. Use 'ReleaseChannels' and 'ChannelSearchKind'
-  /// on 'ICoreWebView2EnvironmentOptions' to control which channel is searched
+  /// on 'ICoreWebView2EnvironmentOptions7' to control which channel is searched
   /// for during environment creation.</para>
   /// <code>
   /// |Channel|Primary purpose|How often updated with new features|
@@ -2369,8 +2391,8 @@ type
   COREWEBVIEW2_RELEASE_CHANNELS = TOleEnum;
 const
   /// <summary>
-  /// No release channel. Passing only this value to 'ReleaseChannels' results
-  /// in HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND).
+  /// No release channel. Passing only this value to 'ReleaseChannels' is
+  /// treated as if 'ReleaseChannels' were not set, so all channels are searched.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_RELEASE_CHANNELS values.</para>
@@ -2408,7 +2430,7 @@ const
 
 type
   /// <summary>
-  /// Set ScrollBar style on 'ICoreWebView2EnvironmentOptions' during environment creation.
+  /// Set ScrollBar style on 'ICoreWebView2EnvironmentOptions8' during environment creation.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl#corewebview2_scrollbar_style">See the Globals article.</see></para>
@@ -2489,7 +2511,7 @@ type
   COREWEBVIEW2_NAVIGATION_KIND = TOleEnum;
 const
   /// <summary>
-  /// A navigation caused by CoreWebView2.Reload(), location.reload(), the end user
+  /// A navigation caused by 'ICoreWebView2::Reload', 'location.reload()', the end user
   /// using F5 or other UX, or other reload mechanisms to reload the current document
   /// without modifying the navigation history.
   /// </summary>
@@ -2499,7 +2521,7 @@ const
   COREWEBVIEW2_NAVIGATION_KIND_RELOAD = $00000000;
   /// <summary>
   /// A navigation back or forward to a different entry in the session navigation history,
-  /// like via CoreWebView2.Back(), location.back(), the end user pressing Alt+Left
+  /// like via 'ICoreWebView2::GoBack', 'history.back()', the end user pressing Alt+Left
   /// or other UX, or other mechanisms to navigate back or forward in the current
   /// session navigation history.
   /// </summary>
@@ -2508,7 +2530,7 @@ const
   /// </remarks>
   COREWEBVIEW2_NAVIGATION_KIND_BACK_OR_FORWARD = $00000001;
   /// <summary>
-  /// A navigation to another document, which can be caused by CoreWebView2.Navigate(),
+  /// A navigation to another document, which can be caused by 'ICoreWebView2::Navigate',
   /// window.location.href = ..., or other WebView2 or DOM APIs that navigate to a new URI.
   /// </summary>
   /// <remarks>
@@ -3146,7 +3168,7 @@ type
   COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS = TOleEnum;
 const
   /// <summary>
-  /// Indicates that no web resource is requested.
+  /// No request source kinds.
   /// </summary>
   /// <remarks>
   /// <para>This is one of the COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS values.</para>
@@ -3562,7 +3584,7 @@ type
   /// </remarks>
   COREWEBVIEW2_COLOR = packed record
     /// <summary>
-    /// Specifies the intensity of the Alpha ie. opacity value. 0 is transparent, 255 is opaque.
+    /// Specifies the intensity of the Alpha i.e. opacity value. 0 is transparent, 255 is opaque.
     /// </summary>
     A: Byte;
     /// <summary>
@@ -3612,7 +3634,7 @@ type
     /// </summary>
     function Get_PhysicalKeyStatus(out PhysicalKeyStatus: COREWEBVIEW2_PHYSICAL_KEY_STATUS): HResult; stdcall;
     /// <summary>
-    /// During 'AcceleratorKeyPressedEvent' handler invocation the WebView is
+    /// During 'AcceleratorKeyPressed' handler invocation the WebView is
     /// blocked waiting for the decision of if the accelerator is handled by the
     /// host (or not).  If the 'Handled' property is set to 'TRUE' then this
     /// prevents the WebView from performing the default action for this
@@ -3635,6 +3657,10 @@ type
   ICoreWebView2AcceleratorKeyPressedEventArgs2 = interface(ICoreWebView2AcceleratorKeyPressedEventArgs)
     ['{03B2C8C8-7799-4E34-BD66-ED26AA85F2BF}']
     /// <summary>
+    /// Gets the 'IsBrowserAcceleratorKeyEnabled' property.
+    /// </summary>
+    function Get_IsBrowserAcceleratorKeyEnabled(out value: Integer): HResult; stdcall;
+    /// <summary>
     /// This property allows developers to enable or disable the browser from handling a specific
     /// browser accelerator key such as Ctrl+P or F3, etc.
     ///
@@ -3654,22 +3680,22 @@ type
     ///  - Ctrl-A for Select All
     ///  - Ctrl-Z for Undo
     ///
-    /// The 'CoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' API is a convenient setting
+    /// The 'ICoreWebView2Settings3::AreBrowserAcceleratorKeysEnabled' API is a convenient setting
     /// for developers to disable all the browser accelerator keys together, and sets the default
     /// value for the 'IsBrowserAcceleratorKeyEnabled' property.
-    /// By default, 'CoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' is 'TRUE' and
+    /// By default, 'ICoreWebView2Settings3::AreBrowserAcceleratorKeysEnabled' is 'TRUE' and
     /// 'IsBrowserAcceleratorKeyEnabled' is 'TRUE'.
-    /// When developers change 'CoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE',
+    /// When developers change 'ICoreWebView2Settings3::AreBrowserAcceleratorKeysEnabled' setting to 'FALSE',
     /// this will change default value for 'IsBrowserAcceleratorKeyEnabled' to 'FALSE'.
     /// If developers want specific keys to be handled by the browser after changing the
-    /// 'CoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', they need to enable
+    /// 'ICoreWebView2Settings3::AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', they need to enable
     /// these keys by setting 'IsBrowserAcceleratorKeyEnabled' to 'TRUE'.
     /// This API will give the event arg higher priority over the
-    /// 'CoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting when we handle the keys.
+    /// 'ICoreWebView2Settings3::AreBrowserAcceleratorKeysEnabled' setting when we handle the keys.
     ///
     /// For browser accelerator keys, when an accelerator key is pressed, the propagation and
     /// processing order is:
-    /// 1. A CoreWebView2Controller.AcceleratorKeyPressed event is raised
+    /// 1. An 'ICoreWebView2Controller::AcceleratorKeyPressed' event is raised
     /// 2. WebView2 browser feature accelerator key handling
     /// 3. Web Content Handling: If the key combination isn't reserved for browser actions,
     /// the key event propagates to the web content, where JavaScript event listeners can
@@ -3684,10 +3710,6 @@ type
     /// continues, and web content will receive the key combination.
     ///
     /// \snippet ScenarioAcceleratorKeyPressed.cpp IsBrowserAcceleratorKeyEnabled
-    /// Gets the 'IsBrowserAcceleratorKeyEnabled' property.
-    /// </summary>
-    function Get_IsBrowserAcceleratorKeyEnabled(out value: Integer): HResult; stdcall;
-    /// <summary>
     /// Sets the 'IsBrowserAcceleratorKeyEnabled' property.
     /// </summary>
     function Set_IsBrowserAcceleratorKeyEnabled(value: Integer): HResult; stdcall;
@@ -3709,10 +3731,10 @@ type
   end;
 
   /// <summary>
-  /// The owner of the 'CoreWebView2' object that provides support for resizing,
+  /// The owner of the 'ICoreWebView2' object that provides support for resizing,
   /// showing and hiding, focusing, and other functionality related to
-  /// windowing and composition.  The 'CoreWebView2Controller' owns the
-  /// 'CoreWebView2', and if all references to the 'CoreWebView2Controller' go
+  /// windowing and composition.  The 'ICoreWebView2Controller' owns the
+  /// 'ICoreWebView2', and if all references to the 'ICoreWebView2Controller' go
   /// away, the WebView is closed.
   /// </summary>
   /// <remarks>
@@ -3758,7 +3780,8 @@ type
     ///     top-left corner (the offset) of the 'Bounds' of the WebView.
     /// *   Use the top-most window of the app as the WebView parent HWND.  For
     ///     example, to position WebView correctly in the app, set the top-left
-    ///     corner of the Bound of the WebView.
+    ///     corner of the 'Bounds' of the WebView to the desired offset in the
+    ///     parent window.
     ///
     /// The values of 'Bounds' are limited by the coordinate space of the host.
     /// </summary>
@@ -3798,10 +3821,12 @@ type
     /// <summary>
     /// Adds an event handler for the 'ZoomFactorChanged' event.
     /// 'ZoomFactorChanged' runs when the 'ZoomFactor' property of the WebView
-    /// changes.  The event may run because the 'ZoomFactor' property was
-    /// modified, or due to the user manually modifying the zoom.  When it is
-    /// modified using the 'ZoomFactor' property, the internal zoom factor is
-    /// updated immediately and no 'ZoomFactorChanged' event is triggered.
+    /// changes.  The event may run because the user manually modified the zoom,
+    /// or because the 'ZoomFactor' property was set to a value outside the
+    /// supported zoom factor range and normalized by WebView.  When it is
+    /// modified using the 'ZoomFactor' property to an in-range value, the
+    /// internal zoom factor is updated immediately and no 'ZoomFactorChanged'
+    /// event is triggered.
     /// WebView associates the last used zoom factor for each site.  It is
     /// possible for the zoom factor to change when navigating to a different
     /// page.  When the zoom factor changes due to a navigation change, the
@@ -3834,18 +3859,18 @@ type
     /// <summary>
     /// Moves focus into WebView.  WebView gets focus and focus is set to
     /// correspondent element in the page hosted in the WebView.  For
-    /// Programmatic reason, focus is set to previously focused element or the
-    /// default element if no previously focused element exists.  For 'Next'
-    /// reason, focus is set to the first element.  For 'Previous' reason, focus
+    /// 'COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC' reason, focus is set to previously focused element or the
+    /// default element if no previously focused element exists.  For 'COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT'
+    /// reason, focus is set to the first element.  For 'COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS' reason, focus
     /// is set to the last element.  WebView changes focus through user
     /// interaction including selecting into a WebView or Tab into it.  For
-    /// tabbing, the app runs MoveFocus with Next or Previous to align with Tab
+    /// tabbing, the app runs MoveFocus with 'COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT' or 'COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS' to align with Tab
     /// and Shift+Tab respectively when it decides the WebView is the next
     /// element that may exist in a tab.  Or, the app runs 'IsDialogMessage'
     /// as part of the associated message loop to allow the platform to auto
     /// handle tabbing.  The platform rotates through all windows with
-    /// 'WS_TABSTOP'.  When the WebView gets focus from 'IsDialogMessage', it is
-    /// internally put the focus on the first or last element for tab and
+    /// 'WS_TABSTOP'.  When the WebView gets focus from 'IsDialogMessage', it
+    /// internally puts the focus on the first or last element for tab and
     /// Shift+Tab respectively.
     ///
     /// \snippet App.cpp MoveFocus0
@@ -3908,17 +3933,17 @@ type
     /// 'KeyEventLParam' or 'PhysicalKeyStatus' event args.
     ///
     /// In windowed mode, the event handler is run synchronously.  Until you
-    /// run 'Handled()' on the event args or the event handler returns, the
+    /// run 'put_Handled' on the event args or the event handler returns, the
     /// browser process is blocked and outgoing cross-process COM requests fail
-    /// with 'RPC_E_CANTCALLOUT_ININPUTSYNCCALL'.  All 'CoreWebView2' API methods
+    /// with 'RPC_E_CANTCALLOUT_ININPUTSYNCCALL'.  All 'ICoreWebView2' API methods
     /// work, however.
     ///
     /// In windowless mode, the event handler is run asynchronously.  Further
     /// input do not reach the browser until the event handler returns or
-    /// 'Handled()' is run, but the browser process is not blocked, and outgoing
+    /// 'put_Handled' is run, but the browser process is not blocked, and outgoing
     /// COM requests work normally.
     ///
-    /// It is recommended to run 'Handled(TRUE)' as early as are able to know
+    /// It is recommended to run 'put_Handled(TRUE)' as early as you are able to know
     /// that you want to handle the accelerator key.
     ///
     /// \snippet ControlComponent.cpp AcceleratorKeyPressed
@@ -3961,7 +3986,7 @@ type
     /// running.  Specifically, the WebView releases the associated references to
     /// any associated event handlers when 'Close' is run.
     ///
-    /// 'Close' is implicitly run when the 'CoreWebView2Controller' loses the
+    /// 'Close' is implicitly run when the 'ICoreWebView2Controller' loses the
     /// final reference and is destructed.  But it is best practice to
     /// explicitly run 'Close' to avoid any accidental cycle of references
     /// between the WebView and the app code.  Specifically, if you capture a
@@ -3976,7 +4001,7 @@ type
     /// </summary>
     function Close: HResult; stdcall;
     /// <summary>
-    /// Gets the 'CoreWebView2' associated with this 'CoreWebView2Controller'.
+    /// Gets the 'ICoreWebView2' associated with this 'ICoreWebView2Controller'.
     /// </summary>
     function Get_CoreWebView2(out CoreWebView2: ICoreWebView2): HResult; stdcall;
   end;
@@ -4039,7 +4064,7 @@ type
   end;
 
   /// <summary>
-  /// Receives 'GotFocus' events.
+  /// Receives 'GotFocus' and 'LostFocus' events.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2focuschangedeventhandler">See the ICoreWebView2FocusChangedEventHandler article.</see></para>
@@ -4266,7 +4291,7 @@ type
     /// <summary>
     /// Add an event handler for the 'ProcessFailed' event.
     /// 'ProcessFailed' runs when any of the processes in the
-    /// [WebView2 Process Group](https://learn.microsoft.com/microsoft-edge/webview2/concepts/process-model?tabs=csharp#processes-in-the-webview2-runtime)
+    /// [WebView2 Process Group](/microsoft-edge/webview2/concepts/process-model#processes-in-the-webview2-runtime)
     /// encounters one of the following conditions:
     ///
     /// Condition | Details
@@ -4324,15 +4349,15 @@ type
     /// Remove the corresponding JavaScript added using
     /// 'AddScriptToExecuteOnDocumentCreated' with the specified script ID. The
     /// script ID should be the one returned by the 'AddScriptToExecuteOnDocumentCreated'.
-    /// Both use 'AddScriptToExecuteOnDocumentCreated' and this method in 'NewWindowRequested'
+    /// Using both 'AddScriptToExecuteOnDocumentCreated' and this method in 'NewWindowRequested'
     /// event handler at the same time sometimes causes trouble.  Since invalid scripts will
     /// be ignored, the script IDs you got may not be valid anymore.
     /// </summary>
     function RemoveScriptToExecuteOnDocumentCreated(id: PWideChar): HResult; stdcall;
     /// <summary>
-    /// Run JavaScript code from the javascript parameter in the current
+    /// Run JavaScript code from the 'javaScript' parameter in the current
     /// top-level document rendered in the WebView.  The result of evaluating
-    /// the provided JavaScript is used in this parameter.  The result value is
+    /// the provided JavaScript is passed to the completion handler.  The result value is
     /// a JSON encoded string.  If the result is undefined, contains a reference
     /// cycle, or otherwise is not able to be encoded into JSON, then the result
     /// is considered to be null, which is encoded in JSON as the string "null".
@@ -4375,11 +4400,11 @@ type
     /// </summary>
     function Reload: HResult; stdcall;
     /// <summary>
-    /// Post the specified webMessage to the top level document in this WebView.
+    /// Post the specified 'webMessageAsJson' to the top level document in this WebView.
     /// The main page receives the message by subscribing to the 'message' event of the
     /// 'window.chrome.webview' of the page document.
     ///
-    /// '''cpp
+    /// '''javascript
     /// window.chrome.webview.addEventListener('message', handler)
     /// window.chrome.webview.removeEventListener('message', handler)
     /// '''
@@ -4387,7 +4412,7 @@ type
     /// The event args is an instance of 'MessageEvent'.  The
     /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting must be 'TRUE' or
     /// the web message will not be sent. The 'data' property of the event
-    /// arg is the 'webMessage' string parameter parsed as a JSON string into a
+    /// arg is the 'webMessageAsJson' string parameter parsed as a JSON string into a
     /// JavaScript object.  The 'source' property of the event arg is a reference
     ///  to the 'window.chrome.webview' object.  For information about sending
     /// messages from the HTML document in the WebView to the host, navigate to
@@ -4459,8 +4484,9 @@ type
     /// formatted string containing the parameters for the corresponding method.
     /// The 'Invoke' method of the 'handler' is run when the method
     /// asynchronously completes.  'Invoke' is run with the return object of the
-    /// method as a JSON string.  This function returns E_INVALIDARG if the 'methodName' is
-    /// unknown or the 'parametersAsJson' has an error.  In the case of such an error, the
+    /// method as a JSON string.  If the 'methodName' is
+    /// unknown or the 'parametersAsJson' has an error, 'Invoke' is run with 'E_INVALIDARG'
+    /// as the 'errorCode' and the
     /// 'returnObjectAsJson' parameter of the handler will include information
     /// about the error.
     /// Note even though WebView2 dispatches the CDP messages in the order called,
@@ -4569,10 +4595,10 @@ type
     /// Add the provided host object to script running in the WebView with the
     /// specified name.  Host objects are exposed as host object proxies using
     /// 'window.chrome.webview.hostObjects.{name}'.  Host object proxies are
-    /// promises and resolves to an object representing the host object.  The
+    /// promises and resolve to an object representing the host object.  The
     /// promise is rejected if the app has not added an object with the name.
-    /// When JavaScript code access a property or method of the object, a promise
-    ///  is return, which resolves to the value returned from the host for the
+    /// When JavaScript code accesses a property or method of the object, a promise
+    ///  is returned, which resolves to the value returned from the host for the
     /// property or method, or rejected in case of error, for example, no
     /// property or method on the object or parameters are not valid.
     ///
@@ -4602,7 +4628,7 @@ type
     /// Synchronous host object proxies and asynchronous host object proxies may
     /// both use a proxy to the same host object.  Remote changes made by one
     /// proxy propagates to any other proxy of that same host object whether
-    /// the other proxies and synchronous or asynchronous.
+    /// the other proxies are synchronous or asynchronous.
     ///
     /// While JavaScript is blocked on a synchronous run to native code, that
     /// native code is unable to run back to JavaScript.  Attempts to do so fail
@@ -4629,7 +4655,7 @@ type
     /// 'log' | This is a callback that will be called with debug information. For example, you can set this to 'console.log.bind(console)' to have it print debug information to the console to help when troubleshooting host object usage. By default this is null.
     /// 'shouldSerializeDates' | By default this is false, and javascript Date objects will be sent to host objects as a string using 'JSON.stringify'. You can set this property to true to have Date objects properly serialize as a 'VT_DATE' when sending to the native host object, and have 'VT_DATE' properties and return values create a javascript Date object.
     /// 'defaultSyncProxy' | When calling a method on a synchronous proxy, the result should also be a synchronous proxy. But in some cases, the sync/async context is lost (for example, when providing to native code a reference to a function, and then calling that function in native code). In these cases, the proxy will be asynchronous, unless this property is set.
-    /// 'forceAsyncMethodMatches ' | This is an array of regular expressions. When calling a method on a synchronous proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array. Setting this value to 'Async' will make any method that ends with Async be an asynchronous method call. If an async method doesn't match here and isn't forced to be asynchronous, the method will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise, rather than returning a promise.
+    /// 'forceAsyncMethodMatches' | This is an array of regular expressions. When calling a method on a synchronous proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array. Setting this value to 'Async' will make any method that ends with Async be an asynchronous method call. If an async method doesn't match here and isn't forced to be asynchronous, the method will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise, rather than returning a promise.
     /// 'ignoreMemberNotFoundError' | By default, an exception is thrown when attempting to get the value of a proxy property that doesn't exist on the corresponding native class. Setting this property to 'true' switches the behavior to match Chakra WinRT projection (and general JavaScript) behavior of returning 'undefined' with no error.
     /// 'shouldPassTypedArraysAsArrays' | By default, typed arrays are passed to the host as 'IDispatch'. To instead pass typed arrays to the host as 'array', set this to 'true'.
     ///
@@ -4642,7 +4668,7 @@ type
     ///'getLocalProperty', 'setLocalProperty' | Perform property get, or property set locally.  Use the methods to force getting or setting a property on the host object proxy rather than on the host object it represents. For instance, 'proxy.unknownProperty' gets the property named 'unknownProperty' from the host proxied object.  But proxy.getLocalProperty('unknownProperty') gets the value of the property 'unknownProperty' on the proxy object.
     ///'sync' | Asynchronous host object proxies expose a sync method which returns a promise for a synchronous host object proxy for the same host object.  For example, 'chrome.webview.hostObjects.sample.methodCall()' returns an asynchronous host object proxy.  Use the 'sync' method to obtain a synchronous host object proxy instead: 'const syncProxy = await chrome.webview.hostObjects.sample.methodCall().sync()'.
     ///'async' | Synchronous host object proxies expose an async method which blocks and returns an asynchronous host object proxy for the same host object.  For example, 'chrome.webview.hostObjects.sync.sample.methodCall()' returns a synchronous host object proxy.  Running the 'async' method on this blocks and then returns an asynchronous host object proxy for the same host object: 'const asyncProxy = chrome.webview.hostObjects.sync.sample.methodCall().async()'.
-    ///'then' | Asynchronous host object proxies have a 'then' method.  Allows proxies to be awaitable.  'then' returns a promise that resolves with a representation of the host object.  If the proxy represents a JavaScript literal, a copy of that is returned locally.  If the proxy represents a function, a non-awaitable proxy is returned.  If the proxy represents a JavaScript object with a mix of literal properties and function properties, the a copy of the object is returned with some properties as host object proxies.
+    ///'then' | Asynchronous host object proxies have a 'then' method.  Allows proxies to be awaitable.  'then' returns a promise that resolves with a representation of the host object.  If the proxy represents a JavaScript literal, a copy of that is returned locally.  If the proxy represents a function, a non-awaitable proxy is returned.  If the proxy represents a JavaScript object with a mix of literal properties and function properties, a copy of the object is returned with some properties as host object proxies.
     ///
     /// All other property and method invocations (other than the above Remote
     /// object proxy methods, 'forceLocalProperties' list, and properties on
@@ -4659,7 +4685,7 @@ type
     /// value that is set.  This is a requirement of the JavaScript Proxy object.
     /// If you need to asynchronously wait for the property set to complete, use
     /// the 'setHostProperty' method which returns a promise as described above.
-    /// Synchronous object property set property synchronously blocks until the
+    /// Synchronous object property set synchronously blocks until the
     /// property is set.
     ///
     /// For example, suppose you have a COM object with the following interface.
@@ -4673,9 +4699,9 @@ type
     ///
     /// In the HTML document, use the COM object using
     /// 'chrome.webview.hostObjects.sample'.
-    /// Note that 'CoreWebView2.AddHostObjectToScript' only applies to the
+    /// Note that 'ICoreWebView2::AddHostObjectToScript' only applies to the
     /// top-level document and not to frames. To add host objects to frames use
-    /// 'CoreWebView2Frame.AddHostObjectToScript'.
+    /// 'ICoreWebView2Frame::AddHostObjectToScript'.
     ///
     /// \snippet assets\ScenarioAddHostObject.html HostObjectUsage
     ///
@@ -4841,7 +4867,7 @@ type
     /// <summary>
     /// Controls if running JavaScript is enabled in all future navigations in
     /// the WebView.  This only affects scripts in the document.  Scripts
-    /// injected with 'ExecuteScript' runs even if script is disabled.
+    /// injected with 'ExecuteScript' run even if script is disabled.
     /// The default value is 'TRUE'.
     ///
     /// \snippet SettingsComponent.cpp IsScriptEnabled
@@ -4879,7 +4905,7 @@ type
     /// dialog box (Specifically those displayed by the JavaScript alert,
     /// confirm, prompt functions and 'beforeunload' event).  Instead, if an
     /// event handler is set using 'add_ScriptDialogOpening', WebView sends an
-    /// event that contains all of the information for the dialog and allow the
+    /// event that contains all of the information for the dialog and allows the
     /// host app to show a custom UI.
     /// The default value is 'TRUE'.
     /// </summary>
@@ -5012,13 +5038,13 @@ type
     function Get_RequestHeaders(out RequestHeaders: ICoreWebView2HttpRequestHeaders): HResult; stdcall;
     /// <summary>
     /// The host may set this flag to cancel the navigation.  If set, the
-    /// navigation is not longer present and the content of the current page is
+    /// navigation is no longer present and the content of the current page is
     /// intact.  For performance reasons, 'GET' HTTP requests may happen, while
     /// the host is responding.  You may set cookies and use part of a request
     /// for the navigation.  Navigations to about schemes are cancellable, unless
     /// 'msWebView2CancellableAboutNavigations' feature flag is disabled.
     /// Cancellation of frame navigation to 'srcdoc' is not supported and
-    /// wil be ignored.  A cancelled navigation will fire a 'NavigationCompleted'
+    /// will be ignored.  A cancelled navigation will fire a 'NavigationCompleted'
     /// event with a 'WebErrorStatus' of
     /// 'COREWEBVIEW2_WEB_ERROR_STATUS_OPERATION_CANCELED'.
     /// </summary>
@@ -5099,7 +5125,7 @@ type
     /// <summary>
     /// Move the iterator to the next HTTP header in the collection.
     ///
-    /// \> [!NOTE]\n \> If no more HTTP headers exist, the 'hasNext' parameter is set to
+    /// \> [!NOTE]\n\> If no more HTTP headers exist, the 'hasNext' parameter is set to
     /// 'FALSE'.  After this occurs the 'GetCurrentHeader' method fails.
     /// </summary>
     function MoveNext(out hasNext: Integer): HResult; stdcall;
@@ -5209,7 +5235,7 @@ type
     /// additional scenarios such as 'window.stop()' run on navigated page.
     /// Note that WebView2 will report the navigation as 'unsuccessful' if the load
     /// for the navigation did not reach the expected completion for any reason. Such
-    /// reasons include potentially catastrophic issues such network and certificate
+    /// reasons include potentially catastrophic issues such as network and certificate
     /// issues, but can also be the result of intended actions such as the app canceling a navigation or
     /// navigating away before the original navigation completed. Applications should not
     /// just rely on this flag, but also consider the reported WebErrorStatus to
@@ -5280,7 +5306,7 @@ type
     /// From JavaScript, this means that the 'confirm' and 'beforeunload' function
     /// returns 'TRUE' if 'Accept' is run.  And for the prompt function it returns
     /// the value of 'ResultText' if 'Accept' is run and otherwise returns
-    /// 'FALSE'.
+    /// 'null'.
     /// </summary>
     function Accept: HResult; stdcall;
     /// <summary>
@@ -5295,7 +5321,7 @@ type
     /// <summary>
     /// The return value from the JavaScript prompt function if 'Accept' is run.
     ///  This value is ignored for dialog kinds other than prompt.  If 'Accept'
-    /// is not run, this value is ignored and 'FALSE' is returned from prompt.
+    /// is not run, this value is ignored and 'null' is returned from prompt.
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'.  See
     /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).
@@ -5370,7 +5396,7 @@ type
     /// </summary>
     function Get_IsUserInitiated(out IsUserInitiated: Integer): HResult; stdcall;
     /// <summary>
-    /// The status of a permission request, (for example is the request is granted).
+    /// The status of a permission request, (for example, whether the request is granted).
     /// The default value is 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT'.
     /// </summary>
     function Get_State(out State: COREWEBVIEW2_PERMISSION_STATE): HResult; stdcall;
@@ -5415,9 +5441,10 @@ type
     /// The kind of process failure that has occurred. This is a combination of
     /// process kind (for example, browser, renderer, gpu) and failure (exit,
     /// unresponsiveness). Renderer processes are further divided in _main frame_
-    /// renderer ('RenderProcessExited', 'RenderProcessUnresponsive') and
-    /// _subframe_ renderer ('FrameRenderProcessExited'). To learn about the
-    /// conditions under which each failure kind occurs, see
+    /// renderer ('COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED',
+    /// 'COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE') and
+    /// _subframe_ renderer ('COREWEBVIEW2_PROCESS_FAILED_KIND_FRAME_RENDER_PROCESS_EXITED').
+    /// To learn about the conditions under which each failure kind occurs, see
     /// 'COREWEBVIEW2_PROCESS_FAILED_KIND'.
     /// </summary>
     function Get_ProcessFailedKind(out value: COREWEBVIEW2_PROCESS_FAILED_KIND): HResult; stdcall;
@@ -5631,7 +5658,7 @@ type
 
   /// <summary>
   /// Event args for the NewWindowRequested event.  The event is run when
-  /// content inside webview requested to a open a new window (through
+  /// content inside webview requested to open a new window (through
   /// window.open() and so on).
   /// </summary>
   /// <remarks>
@@ -5647,28 +5674,28 @@ type
     /// </summary>
     function Get_uri(out uri: PWideChar): HResult; stdcall;
     /// <summary>
-    /// Sets a CoreWebView2 as a result of the NewWindowRequested event. Provides
+    /// Sets an 'ICoreWebView2' as a result of the 'NewWindowRequested' event. Provides
     /// a WebView as the target for a 'window.open()' from inside the
     /// requesting WebView. If this is set, the top-level window of this WebView
     /// is returned as the opened
     /// [WindowProxy](https://developer.mozilla.org/docs/glossary/windowproxy)
     /// to the opener script. If this is not set, then 'Handled' is checked to
-    /// determine behavior for NewWindowRequested event.
-    /// CoreWebView2 provided in the 'NewWindow' property must be on the same
-    /// Environment as the opener WebView and should not have been navigated
+    /// determine behavior for 'NewWindowRequested' event.
+    /// 'ICoreWebView2' provided in the 'NewWindow' property must be on the same
+    /// 'ICoreWebView2Environment' as the opener WebView and should not have been navigated
     /// previously. Don't use methods that cause navigation or interact with the
-    /// DOM on this CoreWebView2 until the target content has loaded. Setting event
-    /// handlers, changing Settings properties, or other methods are fine to call.
+    /// DOM on this 'ICoreWebView2' until the target content has loaded. Setting event
+    /// handlers, changing 'Settings' properties, or other methods are fine to call.
     /// Changes to settings should be made before 'put_NewWindow' is called to
     /// ensure that those settings take effect for the newly setup WebView. Once the
-    /// NewWindow is set the underlying web contents of this CoreWebView2 will be
+    /// 'NewWindow' is set the underlying web contents of this 'ICoreWebView2' will be
     /// replaced and navigated as appropriate for the new window. After setting
-    /// new window it cannot be changed and error will be return otherwise.
+    /// new window it cannot be changed and error will be returned otherwise.
     ///
     /// The methods which should affect the new web contents like
-    /// AddScriptToExecuteOnDocumentCreated has to be called and completed before setting NewWindow.
-    /// Other methods which should affect the new web contents like add_WebResourceRequested have to be called after setting NewWindow.
-    /// It is best not to use RemoveScriptToExecuteOnDocumentCreated before setting NewWindow, otherwise it may not work for later added scripts.
+    /// 'AddScriptToExecuteOnDocumentCreated' have to be called and completed before setting 'NewWindow'.
+    /// Other methods which should affect the new web contents like 'add_WebResourceRequested' have to be called after setting 'NewWindow'.
+    /// It is best not to use 'RemoveScriptToExecuteOnDocumentCreated' before setting 'NewWindow', otherwise it may not work for later added scripts.
     ///
     /// The new WebView must have the same profile as the opener WebView.
     /// </summary>
@@ -5681,7 +5708,7 @@ type
     /// Sets whether the 'NewWindowRequested' event is handled by host.  If this
     /// is 'FALSE' and no 'NewWindow' is set, the WebView opens a popup window
     /// and it returns as opened 'WindowProxy'.  If set to 'TRUE' and no
-    /// 'NewWindow' is set for 'window.open', the opened 'WindowProxy' is for an
+    /// 'NewWindow' is set for 'window.open', the opened 'WindowProxy' is for a
     /// testing window object and no window loads.
     /// The default value is 'FALSE'.
     /// </summary>
@@ -5722,24 +5749,26 @@ type
 
   /// <summary>
   /// <para>The window features for a WebView popup window.  The fields match the
-  /// windowFeatures passed to window.open as specified in
+  /// 'windowFeatures' passed to 'window.open' as specified in
   /// [Window features](https://developer.mozilla.org/docs/Web/API/Window/open#Window_features)
   /// on MDN.</para>
+  ///
   /// <para>There is no requirement for you to respect the values.  If your app does
   /// not have corresponding UI features (for example, no toolbar) or if all
-  /// instance of WebView are opened in tabs and do not have distinct size or
+  /// instances of WebView are opened in tabs and do not have distinct size or
   /// positions, then your app does not respect the values.  You may want to
-  /// respect values, but perhaps only some apply to the UI of you app.
+  /// respect values, but perhaps only some apply to the UI of your app.
   /// Accordingly, you may respect all, some, or none of the properties as
   /// appropriate for your app.  For all numeric properties, if the value that is
-  /// passed to window.open is outside the range of an unsigned 32bit int, the
+  /// passed to 'window.open' is outside the range of an unsigned 32bit int, the
   /// resulting value is the absolute value of the maximum for unsigned 32bit
-  /// integer.  If you are not able to parse the value an integer, it is
-  /// considered 0.  If the value is a floating point value, it is rounded down
+  /// integer.  If you are not able to parse the value as an integer, it is
+  /// considered '0'.  If the value is a floating point value, it is rounded down
   /// to an integer.</para>
-  /// <para>In runtime versions 98 or later, the values of ShouldDisplayMenuBar,
-  /// ShouldDisplayStatus, ShouldDisplayToolbar, and ShouldDisplayScrollBars
-  /// will not directly depend on the equivalent fields in the windowFeatures
+  ///
+  /// <para>In runtime versions 98 or later, the values of 'ShouldDisplayMenuBar',
+  /// 'ShouldDisplayStatus', 'ShouldDisplayToolbar', and 'ShouldDisplayScrollBars'
+  /// will not directly depend on the equivalent fields in the 'windowFeatures'
   /// string.  Instead, they will all be false if the window is expected to be a
   /// popup, and true if it is not.</para>
   /// </summary>
@@ -5908,7 +5937,7 @@ type
     /// The HTTP request message body as stream.  POST data should be here.  If a
     /// stream is set, which overrides the message body, the stream must have
     /// all the content data available by the time the 'WebResourceRequested'
-    /// event deferral of this response is completed.  Stream should be agile or
+    /// event deferral of this request is completed.  Stream should be agile or
     /// be created from a background STA to prevent performance impact to the UI
     /// thread.  'Null' means no content data.  'IStream' semantics apply
     /// (return 'S_OK' to 'Read' runs until all data is exhausted).
@@ -5941,7 +5970,7 @@ type
     /// 'Read' runs until all data is exhausted).
     /// When providing the response data, you should consider relevant HTTP
     /// request headers just like an HTTP server would do. For example, if the
-    /// request was for a video resource in a HTML video element, the request may
+    /// request was for a video resource in an HTML video element, the request may
     /// contain the [Range](https://developer.mozilla.org/docs/Web/HTTP/Headers/Range)
     /// header to request only a part of the video that is streaming. In this
     /// case, your response stream should be only the portion of the video
@@ -6057,12 +6086,12 @@ type
     /// </summary>
     function remove_WebResourceResponseReceived(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
-    /// Navigates using a constructed WebResourceRequest object. This lets you
+    /// Navigates using a constructed 'ICoreWebView2WebResourceRequest' object. This lets you
     /// provide post data or additional request headers during navigation.
-    /// The headers in the WebResourceRequest override headers
+    /// The headers in the 'ICoreWebView2WebResourceRequest' override headers
     /// added by WebView2 runtime except for Cookie headers.
     /// Method can only be either "GET" or "POST". Provided post data will only
-    /// be sent only if the method is "POST" and the uri scheme is HTTP(S).
+    /// be sent if the method is "POST" and the uri scheme is HTTP(S).
     ///
     /// The headers are sent with the initial request and with every redirect,
     /// including redirects to a different origin. They are also stored with the
@@ -6071,7 +6100,7 @@ type
     /// Do not include credentials, such as an 'Authorization' header, unless you
     /// trust every server to which the navigation might be redirected.
     /// To control which origins receive a header, omit it from the
-    /// 'WebResourceRequest' and add it for trusted origins in a
+    /// 'ICoreWebView2WebResourceRequest' and add it for trusted origins in a
     /// 'WebResourceRequested' event handler. Alternatively, use
     /// 'WebResourceRequested' to remove the header when a redirect targets an
     /// untrusted origin.
@@ -6099,7 +6128,7 @@ type
     /// </summary>
     function Get_CookieManager(out CookieManager: ICoreWebView2CookieManager): HResult; stdcall;
     /// <summary>
-    /// Exposes the CoreWebView2Environment used to create this CoreWebView2.
+    /// Exposes the 'ICoreWebView2Environment' used to create this 'ICoreWebView2'.
     /// </summary>
     function Get_Environment(out Environment: ICoreWebView2Environment): HResult; stdcall;
   end;
@@ -6129,7 +6158,7 @@ type
     ['{D1DB483D-6796-4B8B-80FC-13712BB716F4}']
     /// <summary>
     /// The request object for the web resource, as committed. This includes
-    /// headers added by the network stack that were not be included during the
+    /// headers added by the network stack that were not included during the
     /// associated WebResourceRequested event, such as Authentication headers.
     /// Modifications to this object have no effect on how the request is
     /// processed as it has already been sent.
@@ -6170,7 +6199,7 @@ type
     /// Get the response content asynchronously. The handler will receive the
     /// response content stream.
     ///
-    /// This method returns null if content size is more than 123MB or for navigations that become downloads
+    /// The handler will receive a null stream if content size is more than 123MB or for navigations that become downloads
     /// or if response is downloadable content type (e.g., application/octet-stream).
     /// See 'add_DownloadStarting' event to handle the response.
     ///
@@ -6213,7 +6242,7 @@ type
   end;
 
   /// <summary>
-  /// Event args for the DOMContentLoaded event.
+  /// Event args for the 'DOMContentLoaded' event.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2domcontentloadedeventargs">See the ICoreWebView2DOMContentLoadedEventArgs article.</see></para>
@@ -6227,7 +6256,7 @@ type
   end;
 
   /// <summary>
-  /// Creates, adds or updates, gets, or or view the cookies. The changes would
+  /// Creates, adds or updates, gets, or views the cookies. The changes would
   /// apply to the context of the user profile. That is, other WebViews under the
   /// same user profile could be affected.
   /// </summary>
@@ -6382,7 +6411,7 @@ type
     /// </summary>
     function Set_IsSecure(IsSecure: Integer): HResult; stdcall;
     /// <summary>
-    /// Whether this is a session cookie. The default is false.
+    /// Whether this is a session cookie. The default is true.
     /// </summary>
     function Get_IsSession(out IsSession: Integer): HResult; stdcall;
   end;
@@ -6585,7 +6614,7 @@ type
     /// This is useful when a Win32 app becomes invisible, or when a Universal Windows
     /// Platform app is being suspended, during the suspended event handler before completing
     /// the suspended event.
-    /// The CoreWebView2Controller's IsVisible property must be false when the API is called.
+    /// The 'ICoreWebView2Controller.IsVisible' property must be 'FALSE' when the API is called.
     /// Otherwise, the API fails with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
     /// Suspending is similar to putting a tab to sleep in the Edge browser. Suspending pauses
     /// WebView script timers and animations, minimizes CPU usage for the associated
@@ -6747,8 +6776,8 @@ type
     ['{20D02D59-6DF2-42DC-BD06-F98A694B1302}']
     /// <summary>
     /// Raised when a new iframe is created.
-    /// Handle this event to get access to ICoreWebView2Frame objects.
-    /// Use ICoreWebView2Frame.add_Destroyed to listen for when this iframe goes
+    /// Handle this event to get access to 'ICoreWebView2Frame' objects.
+    /// Use 'ICoreWebView2Frame.add_Destroyed' to listen for when this iframe goes
     /// away.
     /// </summary>
     function add_FrameCreated(const eventHandler: ICoreWebView2FrameCreatedEventHandler; 
@@ -6859,7 +6888,7 @@ type
     /// origin will be checked that it belongs to this list;
     /// 3. list with "*" element - host object will be available for iframe for
     /// all origins. We suggest not to use this feature without understanding
-    /// security implications of giving access to host object from from iframes
+    /// security implications of giving access to host object from iframes
     /// with unknown origins.
     /// 4. list with "file://" element - host object will be available for iframes
     /// loaded via file protocol.
@@ -6882,7 +6911,7 @@ type
     function RemoveHostObjectFromScript(name: PWideChar): HResult; stdcall;
     /// <summary>
     /// The Destroyed event is raised when the iframe corresponding
-    /// to this CoreWebView2Frame object is removed or the document
+    /// to this 'ICoreWebView2Frame' object is removed or the document
     /// containing that iframe is destroyed.
     /// </summary>
     function add_Destroyed(const eventHandler: ICoreWebView2FrameDestroyedEventHandler; 
@@ -7092,7 +7121,7 @@ type
     /// <summary>
     /// Cancels the download. If canceled, the default download dialog shows
     /// that the download was canceled. Host should set the 'Cancel' property from
-    /// 'ICoreWebView2SDownloadStartingEventArgs' if the download should be
+    /// 'ICoreWebView2DownloadStartingEventArgs' if the download should be
     /// canceled without displaying the default download dialog.
     /// </summary>
     function Cancel: HResult; stdcall;
@@ -7448,7 +7477,7 @@ type
     /// to the PDF file. At this time the
     /// 'ICoreWebView2PrintToPdfCompletedHandler' is invoked. If the
     /// application exits before printing is complete, the file is not saved.
-    /// Only one 'Printing' operation can be in progress at a time. If
+    /// Only one printing operation can be in progress at a time. If
     /// 'PrintToPdf' is called while a 'PrintToPdf' or 'PrintToPdfStream' or 'Print' or
     /// 'ShowPrintUI' job is in progress, the completed handler is immediately invoked
     /// with 'isSuccessful' set to FALSE.
@@ -7538,7 +7567,7 @@ type
     /// </summary>
     function Get_MarginRight(out MarginRight: Double): HResult; stdcall;
     /// <summary>
-    /// Set the 'MarginRight' property.A margin cannot be less than zero.
+    /// Set the 'MarginRight' property. A margin cannot be less than zero.
     /// Returns 'E_INVALIDARG' if an invalid value is provided, and the current
     /// value is not changed.
     /// </summary>
@@ -7635,7 +7664,7 @@ type
     /// </summary>
     function remove_IsMutedChanged(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
-    /// Indicates whether all audio output from this CoreWebView2 is muted or not.
+    /// Indicates whether all audio output from this ICoreWebView2 is muted or not.
     ///
     /// \snippet AudioComponent.cpp ToggleIsMuted
     /// </summary>
@@ -7659,7 +7688,7 @@ type
     /// </summary>
     function remove_IsDocumentPlayingAudioChanged(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
-    /// Indicates whether any audio output from this CoreWebView2 is playing.
+    /// Indicates whether any audio output from this ICoreWebView2 is playing.
     /// This property will be true if audio is playing even if IsMuted is true.
     ///
     /// \snippet AudioComponent.cpp IsDocumentPlayingAudio
@@ -7696,7 +7725,7 @@ type
   end;
 
   /// <summary>
-  /// This interface is an extension of ICoreWebView2_8 that default download
+  /// This interface is an extension of ICoreWebView2_8 that supports default download
   /// dialog positioning and anchoring.
   /// </summary>
   /// <remarks>
@@ -7707,7 +7736,7 @@ type
     /// <summary>
     /// Raised when the 'IsDefaultDownloadDialogOpen' property changes. This event
     /// comes after the 'DownloadStarting' event. Setting the 'Handled' property
-    /// on the 'DownloadStartingEventArgs' disables the default download dialog
+    /// on the 'ICoreWebView2DownloadStartingEventArgs' disables the default download dialog
     /// and ensures that this event is never raised.
     /// </summary>
     function add_IsDefaultDownloadDialogOpenChanged(const handler: ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler; 
@@ -7948,7 +7977,7 @@ type
     /// For more information about targets and sessions, navigate to
     /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot/Target).
     /// For more information about available methods, navigate to
-    /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot)
+    /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot).
     /// The 'sessionId' parameter is the sessionId for an attached target.
     /// nullptr or empty string is treated as the session for the default target for the top page.
     /// The 'methodName' parameter is the full name of the method in the
@@ -7956,8 +7985,9 @@ type
     /// formatted string containing the parameters for the corresponding method.
     /// The 'Invoke' method of the 'handler' is run when the method
     /// asynchronously completes.  'Invoke' is run with the return object of the
-    /// method as a JSON string.  This function returns E_INVALIDARG if the 'methodName' is
-    /// unknown or the 'parametersAsJson' has an error.  In the case of such an error, the
+    /// method as a JSON string.  If the 'methodName' is
+    /// unknown or the 'parametersAsJson' has an error, 'Invoke' is run with 'E_INVALIDARG'
+    /// as the 'errorCode' and the
     /// 'returnObjectAsJson' parameter of the handler will include information
     /// about the error.
     ///
@@ -8013,7 +8043,7 @@ type
   ICoreWebView2ContextMenuRequestedEventArgs = interface(IUnknown)
     ['{A1D309EE-C03F-11EB-8529-0242AC130003}']
     /// <summary>
-    /// Gets the collection of 'ContextMenuItem' objects.
+    /// Gets the collection of 'ICoreWebView2ContextMenuItem' objects.
     /// See 'ICoreWebView2ContextMenuItemCollection' for more details.
     /// </summary>
     function Get_MenuItems(out value: ICoreWebView2ContextMenuItemCollection): HResult; stdcall;
@@ -8030,13 +8060,13 @@ type
     /// <summary>
     /// Sets the selected context menu item's command ID. When this is set,
     /// WebView will execute the selected command. This
-    /// value should always be obtained via the selected 'ContextMenuItem''s 'CommandId' property.
+    /// value should always be obtained via the selected 'ICoreWebView2ContextMenuItem''s 'CommandId' property.
     /// The default value is -1 which means that no selection occurred. The app can
     /// also report the selected command ID for a custom context menu item, which
     /// will cause the 'CustomItemSelected' event to be fired for the custom item, however
-    /// while command IDs for each custom context menu item is unique
-    /// during a ContextMenuRequested event, CoreWebView2 may reassign command ID
-    /// values of deleted custom ContextMenuItems to new objects and the command
+    /// while command IDs for each custom context menu item are unique
+    /// during a 'ContextMenuRequested' event, WebView may reassign command ID
+    /// values of deleted custom 'ICoreWebView2ContextMenuItem' objects to new objects and the command
     /// ID assigned to the same custom item can be different between each app runtime.
     /// </summary>
     function Set_SelectedCommandId(value: SYSINT): HResult; stdcall;
@@ -8066,8 +8096,8 @@ type
   end;
 
   /// <summary>
-  /// Represents a collection of ContextMenuItem objects. Used to get, remove and add
-  /// ContextMenuItem objects at the specified index.
+  /// Represents a collection of 'ICoreWebView2ContextMenuItem' objects. Used to get, remove and add
+  /// 'ICoreWebView2ContextMenuItem' objects at the specified index.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection">See the ICoreWebView2ContextMenuItemCollection article.</see></para>
@@ -8075,19 +8105,19 @@ type
   ICoreWebView2ContextMenuItemCollection = interface(IUnknown)
     ['{F562A2F5-C415-45CF-B909-D4B7C1E276D3}']
     /// <summary>
-    /// Gets the number of 'ContextMenuItem' objects contained in the 'ContextMenuItemCollection'.
+    /// Gets the number of 'ICoreWebView2ContextMenuItem' objects contained in the 'ICoreWebView2ContextMenuItemCollection'.
     /// </summary>
     function Get_Count(out value: SYSUINT): HResult; stdcall;
     /// <summary>
-    /// Gets the 'ContextMenuItem' at the specified index.
+    /// Gets the 'ICoreWebView2ContextMenuItem' at the specified index.
     /// </summary>
     function GetValueAtIndex(index: SYSUINT; out value: ICoreWebView2ContextMenuItem): HResult; stdcall;
     /// <summary>
-    /// Removes the 'ContextMenuItem' at the specified index.
+    /// Removes the 'ICoreWebView2ContextMenuItem' at the specified index.
     /// </summary>
     function RemoveValueAtIndex(index: SYSUINT): HResult; stdcall;
     /// <summary>
-    /// Inserts the 'ContextMenuItem' at the specified index.
+    /// Inserts the 'ICoreWebView2ContextMenuItem' at the specified index.
     /// </summary>
     function InsertValueAtIndex(index: SYSUINT; const value: ICoreWebView2ContextMenuItem): HResult; stdcall;
   end;
@@ -8101,7 +8131,7 @@ type
   ICoreWebView2ContextMenuItem = interface(IUnknown)
     ['{7AED49E3-A93F-497A-811C-749C6B6B6C65}']
     /// <summary>
-    /// Gets the unlocalized name for the 'ContextMenuItem'. Use this to
+    /// Gets the unlocalized name for the 'ICoreWebView2ContextMenuItem'. Use this to
     /// distinguish between context menu item types. This will be the English
     /// label of the menu item in lower camel case. For example, the "Save as"
     /// menu item will be "saveAs". Extension menu items will be "extension",
@@ -8120,7 +8150,7 @@ type
     /// </summary>
     function Get_name(out value: PWideChar): HResult; stdcall;
     /// <summary>
-    /// Gets the localized label for the 'ContextMenuItem'. Will contain an
+    /// Gets the localized label for the 'ICoreWebView2ContextMenuItem'. Will contain an
     /// ampersand for characters to be used as keyboard accelerator.
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'.  See
@@ -8128,55 +8158,55 @@ type
     /// </summary>
     function Get_Label_(out value: PWideChar): HResult; stdcall;
     /// <summary>
-    /// Gets the Command ID for the 'ContextMenuItem'. Use this to report the
+    /// Gets the Command ID for the 'ICoreWebView2ContextMenuItem'. Use this to report the
     /// 'SelectedCommandId' in 'ContextMenuRequested' event.
     /// </summary>
     function Get_CommandId(out value: SYSINT): HResult; stdcall;
     /// <summary>
-    /// Gets the localized keyboard shortcut for this ContextMenuItem. It will be
+    /// Gets the localized keyboard shortcut for this ICoreWebView2ContextMenuItem. It will be
     /// the empty string if there is no keyboard shortcut. This is text intended
     /// to be displayed to the end user to show the keyboard shortcut. For example
-    /// this property is Ctrl+Shift+I for the "Inspect" 'ContextMenuItem'.
+    /// this property is Ctrl+Shift+I for the "Inspect" 'ICoreWebView2ContextMenuItem'.
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'.  See
     /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).
     /// </summary>
     function Get_ShortcutKeyDescription(out value: PWideChar): HResult; stdcall;
     /// <summary>
-    /// Gets the Icon for the 'ContextMenuItem' in PNG, Bitmap or SVG formats in the form of an IStream.
+    /// Gets the Icon for the 'ICoreWebView2ContextMenuItem' in PNG, Bitmap or SVG formats in the form of an IStream.
     /// Stream will be rewound to the start of the image data.
     /// </summary>
     function Get_Icon(out value: IStream): HResult; stdcall;
     /// <summary>
-    /// Gets the 'ContextMenuItem' kind.
+    /// Gets the 'ICoreWebView2ContextMenuItem' kind.
     /// </summary>
     function Get_Kind(out value: COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND): HResult; stdcall;
     /// <summary>
-    /// Sets the enabled property of the 'ContextMenuItem'. Must only be used in the case of a
+    /// Sets the enabled property of the 'ICoreWebView2ContextMenuItem'. Must only be used in the case of a
     /// custom context menu item. The default value for this is 'TRUE'.
     /// </summary>
     function Set_IsEnabled(value: Integer): HResult; stdcall;
     /// <summary>
-    /// Gets the enabled property of the 'ContextMenuItem'.
+    /// Gets the enabled property of the 'ICoreWebView2ContextMenuItem'.
     /// </summary>
     function Get_IsEnabled(out value: Integer): HResult; stdcall;
     /// <summary>
-    /// Sets the checked property of the 'ContextMenuItem'. Must only be used for custom context
+    /// Sets the checked property of the 'ICoreWebView2ContextMenuItem'. Must only be used for custom context
     /// menu items that are of kind Check box or Radio.
     /// </summary>
     function Set_IsChecked(value: Integer): HResult; stdcall;
     /// <summary>
-    /// Gets the checked property of the 'ContextMenuItem', used if the kind is Check box or Radio.
+    /// Gets the checked property of the 'ICoreWebView2ContextMenuItem', used if the kind is Check box or Radio.
     /// </summary>
     function Get_IsChecked(out value: Integer): HResult; stdcall;
     /// <summary>
-    /// Gets the list of children menu items through a 'ContextMenuItemCollection'
+    /// Gets the list of children menu items through a 'ICoreWebView2ContextMenuItemCollection'
     /// if the kind is Submenu. If the kind is not submenu, will return null.
     /// </summary>
     function Get_Children(out value: ICoreWebView2ContextMenuItemCollection): HResult; stdcall;
     /// <summary>
     /// Add an event handler for the 'CustomItemSelected' event.
-    /// 'CustomItemSelected' event is raised when the user selects this 'ContextMenuItem'.
+    /// 'CustomItemSelected' event is raised when the user selects this 'ICoreWebView2ContextMenuItem'.
     /// Will only be raised for end developer created context menu items
     /// </summary>
     function add_CustomItemSelected(const eventHandler: ICoreWebView2CustomItemSelectedEventHandler; 
@@ -8337,10 +8367,10 @@ type
   ICoreWebView2_13 = interface(ICoreWebView2_12)
     ['{F75F09A8-667E-4983-88D6-C8773F315E84}']
     /// <summary>
-    /// The associated 'ICoreWebView2Profile' object. If this CoreWebView2 was created with a
-    /// CoreWebView2ControllerOptions, the CoreWebView2Profile will match those specified options.
-    /// Otherwise if this CoreWebView2 was created without a CoreWebView2ControllerOptions, then
-    /// this will be the default CoreWebView2Profile for the corresponding CoreWebView2Environment.
+    /// The associated 'ICoreWebView2Profile' object. If this 'ICoreWebView2' was created with a
+    /// 'ICoreWebView2ControllerOptions', the 'ICoreWebView2Profile' will match those specified options.
+    /// Otherwise if this 'ICoreWebView2' was created without a 'ICoreWebView2ControllerOptions', then
+    /// this will be the default 'ICoreWebView2Profile' for the corresponding 'ICoreWebView2Environment'.
     ///
     /// \snippet AppWindow.cpp CoreWebView2Profile
     /// </summary>
@@ -8401,7 +8431,7 @@ type
     /// WebView2 UI like dialogs, prompts, and context menus by setting the
     /// media feature 'prefers-color-scheme' for websites to respond to.
     ///
-    /// The default value for this is COREWEBVIEW2_PREFERRED_COLOR_AUTO,
+    /// The default value for this is COREWEBVIEW2_PREFERRED_COLOR_SCHEME_AUTO,
     /// which will follow whatever theme the OS is currently set to.
     ///
     /// \snippet ViewComponent.cpp SetPreferredColorScheme
@@ -8566,7 +8596,7 @@ type
     /// Display name for a certificate.
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'. See
-    /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings)
+    /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).
     /// </summary>
     function Get_DisplayName(out value: PWideChar): HResult; stdcall;
     /// <summary>
@@ -8576,7 +8606,7 @@ type
     /// (https://tools.ietf.org/html/rfc1421).
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'. See
-    /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings)
+    /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).
     /// </summary>
     function ToPemEncoding(out pemEncodedData: PWideChar): HResult; stdcall;
     /// <summary>
@@ -8603,7 +8633,7 @@ type
   end;
 
   /// <summary>
-  /// This interface is an extension of ICoreWebView2_14 that supports status Favicons.
+  /// This interface is an extension of ICoreWebView2_14 that supports Favicons.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_15">See the ICoreWebView2_15 article.</see></para>
@@ -8614,7 +8644,7 @@ type
     /// Add an event handler for the 'FaviconChanged' event.
     /// The 'FaviconChanged' event is raised when the
     /// [favicon](https://developer.mozilla.org/docs/Glossary/Favicon)
-    /// had a different URL then the previous URL.
+    /// had a different URL than the previous URL.
     /// The FaviconChanged event will be raised for first navigating to a new
     /// document, whether or not a document declares a Favicon in HTML if the
     /// favicon is different from the previous fav icon. The event will
@@ -8630,7 +8660,7 @@ type
     function remove_FaviconChanged(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Get the current Uri of the favicon as a string.
-    /// If the value is null, then the return value is 'E_POINTER', otherwise it is 'S_OK'.
+    /// If 'value' is null, then the return value is 'E_POINTER', otherwise it is 'S_OK'.
     /// If a page has no favicon then the value is an empty string.
     /// </summary>
     function Get_FaviconUri(out value: PWideChar): HResult; stdcall;
@@ -8676,7 +8706,7 @@ type
   end;
 
   /// <summary>
-  /// A continuation of the ICoreWebView2 interface to support printing.
+  /// A continuation of the ICoreWebView2_15 interface to support printing.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_16">See the ICoreWebView2_16 article.</see></para>
@@ -8695,7 +8725,7 @@ type
     ///
     /// The async 'Print' operation completes when it finishes printing to the printer.
     /// At this time the 'ICoreWebView2PrintCompletedHandler' is invoked.
-    /// Only one 'Printing' operation can be in progress at a time. If 'Print' is called while a 'Print' or 'PrintToPdf'
+    /// Only one printing operation can be in progress at a time. If 'Print' is called while a 'Print' or 'PrintToPdf'
     /// or 'PrintToPdfStream' or 'ShowPrintUI' job is in progress, the completed handler is immediately invoked
     /// with 'E_ABORT' and 'printStatus' is COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR.
     /// This is only for printing operation on one webview.
@@ -8704,9 +8734,9 @@ type
     /// | --- | --- | --- |
     /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_SUCCEEDED           | Print operation succeeded.                                                                    |
     /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE | If specified printer is not found or printer status is not available, offline or error state. |
-    /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation is failed.                                                                    |
+    /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation failed.                                                                    |
     /// |     E_INVALIDARG    | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | If the caller provides invalid settings for the specified printer.                            |
-    /// |       E_ABORT       | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation is failed as printing job already in progress.                                |
+    /// |       E_ABORT       | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation failed as printing job already in progress.                                |
     ///
     /// \snippet AppWindow.cpp PrintToPrinter
     /// </summary>
@@ -8731,7 +8761,7 @@ type
     ///
     /// The async 'PrintToPdfStream' operation completes when it finishes
     /// writing to the stream. At this time the 'ICoreWebView2PrintToPdfStreamCompletedHandler'
-    /// is invoked. Only one 'Printing' operation can be in progress at a time. If
+    /// is invoked. Only one printing operation can be in progress at a time. If
     /// 'PrintToPdfStream' is called while a 'PrintToPdfStream' or 'PrintToPdf' or 'Print'
     /// or 'ShowPrintUI' job is in progress, the completed handler is immediately invoked with 'E_ABORT'.
     /// This is only for printing operation on one webview.
@@ -8815,7 +8845,7 @@ type
     /// \snippet assets\ScenarioSharedBuffer.html ShareBufferScriptCode_2
     ///
     /// Sharing a buffer to script has security risk. You should only share buffer with trusted site.
-    /// If a buffer is shared to a untrusted site, possible sensitive information could be leaked.
+    /// If a buffer is shared to an untrusted site, possible sensitive information could be leaked.
     /// If a buffer is shared as modifiable by the script and the script modifies it in an unexpected way,
     /// it could result in corrupted data that might even crash the application.
     /// </summary>
@@ -8865,14 +8895,14 @@ type
     /// are released timely even if the shared buffer object itself is not released due to
     /// some leaked reference.
     /// After the shared buffer is closed, the buffer address and file mapping handle previously
-    /// obtained becomes invalid and cannot be used anymore. Accessing properties of the object
+    /// obtained become invalid and cannot be used anymore. Accessing properties of the object
     /// will fail with 'RO_E_CLOSED'. Operations like Read or Write on the IStream objects returned
     /// from 'OpenStream' will fail with 'RO_E_CLOSED'. 'PostSharedBufferToScript' will also
     /// fail with 'RO_E_CLOSED'.
     ///
     /// The script code should call 'chrome.webview.releaseBuffer' with
     /// the shared buffer as the parameter to release underlying resources as soon
-    /// as it does not need access the shared buffer any more.
+    /// as it does not need access to the shared buffer any more.
     /// When script tries to access the buffer after calling 'chrome.webview.releaseBuffer',
     /// JavaScript 'TypeError' exception will be raised complaining about accessing a
     /// detached ArrayBuffer, the same exception when trying to access a transferred ArrayBuffer.
@@ -8916,19 +8946,26 @@ type
     /// scheme regardless of the 'Cancel' property.
     /// The 'LaunchingExternalUriScheme' event will be raised after the
     /// 'NavigationStarting' event and before the 'NavigationCompleted' event.
-    /// The default 'CoreWebView2Settings' will also be updated upon navigation to an external
-    /// URI scheme. If a setting on the 'CoreWebView2Settings' interface has been changed,
-    /// navigating to an external URI scheme will trigger the 'CoreWebView2Settings' to update.
+    /// The default 'ICoreWebView2Settings' will also be updated upon navigation to an external
+    /// URI scheme. If a setting on the 'ICoreWebView2Settings' interface has been changed,
+    /// navigating to an external URI scheme will trigger the 'ICoreWebView2Settings' to update.
     ///
     /// The WebView2 may not display the default dialog based on user settings, browser settings,
     /// and whether the origin is determined as a
-    /// [trustworthy origin](https://w3c.github.io/webappsec-secure-contexts#
-    /// potentially-trustworthy-origin); however, the event will still be raised.
+    /// [trustworthy origin](https://w3c.github.io/webappsec-secure-contexts#potentially-trustworthy-origin);
+    /// however, the event will still be raised.
     ///
     /// If the request is initiated by a cross-origin frame without a user gesture,
     /// the request will be blocked and the 'LaunchingExternalUriScheme' event will not
     /// be raised.
-    ///
+    /// A URI scheme may be blocked for safety reasons. In this case the
+    /// 'LaunchingExternalUriScheme' event will not be raised. The default dialog may show an
+    /// "always allow" checkbox which allows the user to opt-in to relaxed security (i.e. skipping
+    /// future default dialogs) for the combination of the URI scheme and the origin of the page
+    /// initiating this external URI scheme launch. The checkbox is offered so long as the group
+    /// policy to show the checkbox is not explicitly disabled and there is a trustworthy
+    /// initiating origin. If the user has checked this box, future attempts to launch this URI
+    /// scheme will still raise the event.
     /// \snippet SettingsComponent.cpp ToggleLaunchingExternalUriScheme
     /// </summary>
     function add_LaunchingExternalUriScheme(const eventHandler: ICoreWebView2LaunchingExternalUriSchemeEventHandler; 
@@ -8968,19 +9005,18 @@ type
     /// </summary>
     function Get_uri(out value: PWideChar): HResult; stdcall;
     /// <summary>
-    /// <para>The origin initiating the external URI scheme launch.
+    /// The origin initiating the external URI scheme launch.
     /// The origin will be an empty string if the request is initiated by calling
-    /// 'CoreWebView2.Navigate' on the external URI scheme. If a script initiates
+    /// 'ICoreWebView2::Navigate' on the external URI scheme. If a script initiates
     /// the navigation, the 'InitiatingOrigin' will be the top-level document's
-    /// 'Source', for example, if 'window.location' is set to '"calculator://"', the
-    /// 'InitiatingOrigin' will be set to 'calculator://'. If the request is initiated
-    ///  from a child frame, the 'InitiatingOrigin' will be the source of that child frame.</para>
-    /// <para>If the 'InitiatingOrigin' is
+    /// 'Source'. If the request is initiated
+    /// from a child frame, the 'InitiatingOrigin' will be the source of that child frame.
+    /// If the 'InitiatingOrigin' is
     /// [opaque](https://html.spec.whatwg.org/multipage/origin.html#concept-origin-opaque),
     /// the 'InitiatingOrigin' reported in the event args will be its precursor origin.
     /// The precursor origin is the origin that created the opaque origin. For example, if
     /// a frame on example.com opens a subframe with a different opaque origin, the subframe's
-    /// precursor origin is example.com.</para>
+    /// precursor origin is example.com.
     /// </summary>
     function Get_InitiatingOrigin(out value: PWideChar): HResult; stdcall;
     /// <summary>
@@ -9032,8 +9068,8 @@ type
     /// set memory usage target level to 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW'
     /// when the app becomes inactive, and set back to
     /// 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL' when the app becomes
-    /// active. It is not necessary to set CoreWebView2Controller's IsVisible
-    /// property to false when setting the property.
+    /// active. It is not necessary to set 'ICoreWebView2Controller::IsVisible'
+    /// property to 'FALSE' when setting the property.
     /// It is a best effort operation to change memory usage level, and the
     /// API will return before the operation completes.
     /// Setting the level to 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW'
@@ -9071,8 +9107,8 @@ type
     ['{B4BC1926-7305-11EE-B962-0242AC120002}']
     /// <summary>
     /// The unique identifier of the main frame. It's the same kind of ID as
-    /// with the 'FrameId' in 'CoreWebView2Frame' and via 'CoreWebView2FrameInfo'.
-    /// Note that 'FrameId' may not be valid if 'CoreWebView2' has not done
+    /// with the 'FrameId' in 'ICoreWebView2Frame' and via 'ICoreWebView2FrameInfo'.
+    /// Note that 'FrameId' may not be valid if 'ICoreWebView2' has not done
     /// any navigation. It's safe to get this value during or after the first
     /// 'ContentLoading' event. Otherwise, it could return the invalid frame Id 0.
     /// </summary>
@@ -9088,9 +9124,9 @@ type
   ICoreWebView2_21 = interface(ICoreWebView2_20)
     ['{C4980DEA-587B-43B9-8143-3EF3BF552D95}']
     /// <summary>
-    /// Run JavaScript code from the JavaScript parameter in the current
+    /// Run JavaScript code from the 'javaScript' parameter in the current
     /// top-level document rendered in the WebView.
-    /// The result of the execution is returned asynchronously in the CoreWebView2ExecuteScriptResult object
+    /// The result of the execution is returned asynchronously in the 'ICoreWebView2ExecuteScriptResult' object
     /// which has methods and properties to obtain the successful result of script execution as well as any
     /// unhandled JavaScript exceptions.
     /// If this method is
@@ -9136,6 +9172,10 @@ type
     /// </summary>
     function Get_Succeeded(out value: Integer): HResult; stdcall;
     /// <summary>
+    /// A JSON encoded string that represents the result of running the provided
+    /// JavaScript. If the result is undefined, contains a reference cycle, or
+    /// otherwise is not able to be encoded into JSON, then the result is
+    /// considered to be null, which is encoded in JSON as the string "null".
     /// A function that has no explicit return value returns undefined. If the
     /// script that was run throws an unhandled exception, then the result is
     /// also "null". This method is applied asynchronously. If the method is
@@ -9152,21 +9192,20 @@ type
     /// The return value description is as follows
     /// 1. S_OK: Execution succeeds.
     /// 2. E_POINTER: When the 'stringResult' or 'value' is nullptr.
-    /// NOTE: If the 'value' returns 'FALSE', the 'stringResult' will be set to a empty string.
+    /// NOTE: If the 'value' returns 'FALSE', the 'stringResult' will be set to an empty string.
     /// </summary>
     function TryGetResultAsString(out stringResult: PWideChar; out value: Integer): HResult; stdcall;
     /// <summary>
-    /// If Succeeded is false, you can use this property to get the unhandled exception thrown by script execution
-    /// Note that due to the compatibility of the WinRT/.NET interface,
-    /// S_OK will be returned even if the acquisition fails.
-    /// We can determine whether the acquisition is successful by judging whether the 'exception' is nullptr.
+    /// If 'Succeeded' is 'FALSE', you can use this property to get the
+    /// unhandled exception thrown by script execution. If 'Succeeded' is
+    /// 'TRUE', getting this property fails with 'E_INVALIDARG'.
     /// </summary>
     function Get_Exception(out Exception: ICoreWebView2ScriptException): HResult; stdcall;
   end;
 
   /// <summary>
   /// This interface represents a JavaScript exception.
-  /// If the CoreWebView2.ExecuteScriptWithResult result has Succeeded as false,
+  /// If the ICoreWebView2_21.ExecuteScriptWithResult result has Succeeded as false,
   /// you can use the result's Exception property to get the script exception.
   /// </summary>
   /// <remarks>
@@ -9253,17 +9292,17 @@ type
     /// [COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS](/microsoft-edge/webview2/reference/win32/icorewebview2#corewebview2_web_resource_request_source_kinds).
     ///
     /// Because service workers and shared workers run separately from any one
-    /// HTML document their WebResourceRequested may be raised for any
-    /// CoreWebView2 that has appropriate filters added in the same
-    /// CoreWebView2Profile. WebResourceRequested is not raised for requests
+    /// HTML document their 'WebResourceRequested' may be raised for any
+    /// 'ICoreWebView2' that has appropriate filters added in the same
+    /// 'ICoreWebView2Profile'. 'WebResourceRequested' is not raised for requests
     /// from service workers or shared workers that belong to a different
-    /// CoreWebView2Profile, including an InPrivate profile, even if both
-    /// profiles share the same CoreWebView2Environment. You should only add
-    /// a WebResourceRequested filter for
-    /// COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER or
-    /// COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER on
-    /// one CoreWebView2 per CoreWebView2Profile to avoid handling the same
-    /// WebResourceRequested event multiple times.
+    /// 'ICoreWebView2Profile', including an InPrivate profile, even if both
+    /// profiles share the same 'ICoreWebView2Environment'. You should only add
+    /// a 'WebResourceRequested' filter for
+    /// 'COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER' or
+    /// 'COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER' on
+    /// one 'ICoreWebView2' per 'ICoreWebView2Profile' to avoid handling the same
+    /// 'WebResourceRequested' event multiple times.
     ///
     /// | URI Filter String | Request URI | Match | Notes |
     /// | ---- | ---- | ---- | ---- |
@@ -9299,8 +9338,8 @@ type
   end;
 
   /// <summary>
-  /// This is the ICoreWebView_23 interface for
-  /// PostWebMessageAsJsonWithAdditionalObjects.
+  /// This is the 'ICoreWebView2_23' interface for
+  /// 'PostWebMessageAsJsonWithAdditionalObjects'.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_23">See the ICoreWebView2_23 article.</see></para>
@@ -9350,8 +9389,8 @@ type
   ICoreWebView2_24 = interface(ICoreWebView2_23)
     ['{39A7AD55-4287-5CC1-88A1-C6F458593824}']
     /// <summary>
-    /// Adds an event handler for the 'NotificationReceived' event for
-    /// non-persistent notifications.
+    /// Adds an event handler for the 'NotificationReceived' event.
+    /// 'NotificationReceived' is raised when a non-persistent notification is received.
     ///
     /// If a deferral is not taken on the event args, the subsequent scripts after
     /// the DOM notification creation call (i.e. 'Notification()') are blocked
@@ -9400,7 +9439,7 @@ type
     function Get_SenderOrigin(out value: PWideChar): HResult; stdcall;
     /// <summary>
     /// The notification that was received. You can access the
-    /// properties on the Notification object to show your own notification.
+    /// properties on the 'ICoreWebView2Notification' object to show your own notification.
     /// </summary>
     function Get_Notification(out value: ICoreWebView2Notification): HResult; stdcall;
     /// <summary>
@@ -9412,13 +9451,12 @@ type
     /// with the default UI, and the host will be responsible for handling the
     /// notification and for letting the web content know that the notification
     /// has been displayed, clicked, or closed. You must set 'Handled' to 'TRUE'
-    /// before you call 'ReportShown', 'ReportClicked',
-    /// 'ReportClickedWithActionIndex' and 'ReportClosed', otherwise they will
-    /// fail with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'. If after the event
-    /// handler or deferral completes 'Handled' is set to FALSE then WebView will
-    /// display the default notification UI. Note that you cannot un-handle this
-    /// event once you have set 'Handled' to be 'TRUE'. The initial value is
-    /// FALSE.
+    /// before you call 'ReportShown', 'ReportClicked' and 'ReportClosed',
+    /// otherwise they will fail with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
+    /// If after the event handler or deferral completes 'Handled' is set to FALSE
+    /// then WebView will display the default notification UI. Note that you cannot
+    /// un-handle this event once you have set 'Handled' to be 'TRUE'. The initial
+    /// value is FALSE.
     /// </summary>
     function Set_Handled(value: Integer): HResult; stdcall;
     /// <summary>
@@ -9433,7 +9471,7 @@ type
   end;
 
   /// <summary>
-  /// This is the ICoreWebView2Notification that represents a [HTML Notification
+  /// This is the ICoreWebView2Notification that represents an [HTML Notification
   /// object](https://developer.mozilla.org/docs/Web/API/Notification).
   /// </summary>
   /// <remarks>
@@ -9469,8 +9507,7 @@ type
     /// [click](https://developer.mozilla.org/docs/Web/API/Notification/click_event)
     /// event to be raised for non-persistent notifications and the
     /// [notificationclick](https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/notificationclick_event)
-    /// event for persistent notifications. Use 'ReportClickedWithActionIndex' to
-    /// specify an action to activate a persistent notification. You must not run
+    /// event for persistent notifications. You must not run
     /// this unless you are handling the 'NotificationReceived' event. Returns
     /// 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)' if 'Handled' is 'FALSE' or
     /// 'ReportShown' has not been run when this is called.
@@ -9705,7 +9742,7 @@ type
     /// Sets the 'SuppressDefaultDialog' property, which indicates whether the system
     /// default dialog is suppressed. When 'SuppressDefaultDialog' is 'FALSE', the default
     /// Save As dialog is shown and the values assigned through 'SaveAsFilePath', 'AllowReplace'
-    /// and 'Kind' are ignored when the event args invoke completed.
+    /// and 'Kind' are ignored when the event handler completes.
     ///
     /// Set 'SuppressDefaultDialog' to 'TRUE' to perform a silent Save As. When
     /// 'SuppressDefaultDialog' is 'TRUE', the system dialog is skipped and the
@@ -9727,11 +9764,11 @@ type
     /// Set the 'SaveAsFilePath' property for Save As. 'SaveAsFilePath' is an absolute path
     /// of the location. It includes the file name and extension. If 'SaveAsFilePath' is not
     /// valid (for example, the root drive does not exist), Save As is denied and
-    /// 'COREWEBVIEW2_SAVE_AS_INVALID_PATH' is returned.
+    /// 'COREWEBVIEW2_SAVE_AS_UI_RESULT_INVALID_PATH' is returned.
     ///
     /// If the associated download completes successfully, a target file is saved at
     /// this location. If the Kind property is 'COREWEBVIEW2_SAVE_AS_KIND_COMPLETE',
-    /// there will be an additional directory with resources files.
+    /// there will be an additional directory with resource files.
     ///
     /// The default value is a system suggested path, based on users' local environment.
     /// </summary>
@@ -9857,7 +9894,7 @@ type
     /// </summary>
     function Get_CancelSave(out value: Integer): HResult; stdcall;
     /// <summary>
-    /// Set if cancel the upcoming save/download. 'TRUE' means the action
+    /// Gets or sets whether to cancel the upcoming save or download. 'TRUE' means the action
     /// will be cancelled before validations in default policy.
     ///
     /// The default value is 'FALSE'.
@@ -9892,7 +9929,7 @@ type
     /// file name and extension.
     ///
     /// This method doesn't provide path validation, the returned
-    /// string may longer than MAX_PATH.
+    /// string may be longer than MAX_PATH.
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'.  See
     /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).
@@ -9903,7 +9940,7 @@ type
     /// </summary>
     function Get_SuppressDefaultPolicy(out value: Integer): HResult; stdcall;
     /// <summary>
-    /// Set if the default policy checking and security warning will be
+    /// Gets or sets whether the default policy checking and security warning will be
     /// suppressed. 'TRUE' means it will be suppressed.
     ///
     /// The default value is 'FALSE'.
@@ -9911,7 +9948,7 @@ type
     function Set_SuppressDefaultPolicy(value: Integer): HResult; stdcall;
     /// <summary>
     /// Returns an 'ICoreWebView2Deferral' object. Use this operation to complete
-    /// the SaveFileSecurityCheckStartingEvent.
+    /// the 'SaveFileSecurityCheckStarting' event.
     ///
     /// The default policy checking and any default UI will be blocked temporarily,
     /// saving file to local won't start, until the deferral is completed.
@@ -9929,7 +9966,6 @@ type
     ['{00FBE33B-8C07-517C-AA23-0DDD4B5F6FA0}']
     /// <summary>
     /// Adds an event handler for the 'ScreenCaptureStarting' event.
-    /// Add an event handler for the 'ScreenCaptureStarting' event.
     /// 'ScreenCaptureStarting' event is raised when the [Screen Capture API](https://www.w3.org/TR/screen-capture/)
     /// is requested by the user using getDisplayMedia().
     /// \snippet ScenarioScreenCapture.cpp ScreenCaptureStarting0
@@ -9982,16 +10018,16 @@ type
     function Get_Handled(out value: Integer): HResult; stdcall;
     /// <summary>
     /// By default, both the 'ScreenCaptureStarting' event handlers on the
-    /// 'CoreWebView2Frame' and the 'CoreWebView2' will be invoked, with the
-    /// 'CoreWebView2Frame' event handlers invoked first. The host may
-    /// set this flag to 'TRUE' within the 'CoreWebView2Frame' event handlers
-    /// to prevent the remaining 'CoreWebView2' event handlers from being
-    /// invoked. If the flag is set to 'FALSE' within the 'CoreWebView2Frame'
+    /// 'ICoreWebView2Frame' and the 'ICoreWebView2' will be invoked, with the
+    /// 'ICoreWebView2Frame' event handlers invoked first. The host may
+    /// set this flag to 'TRUE' within the 'ICoreWebView2Frame' event handlers
+    /// to prevent the remaining 'ICoreWebView2' event handlers from being
+    /// invoked. If the flag is set to 'FALSE' within the 'ICoreWebView2Frame'
     /// event handlers, downstream handlers can update the 'Cancel' property.
     ///
     /// If a deferral is taken on the event args, then you must synchronously
     /// set 'Handled' to TRUE prior to taking your deferral to prevent the
-    /// 'CoreWebView2's event handlers from being invoked.
+    /// 'ICoreWebView2' event handlers from being invoked.
     /// </summary>
     function Set_Handled(value: Integer): HResult; stdcall;
     /// <summary>
@@ -10035,7 +10071,7 @@ type
   end;
 
   /// <summary>
-  /// Interface providing methods to access the find session functionalities in the CoreWebView2.
+  /// Interface providing methods to access the find session functionalities in the 'ICoreWebView2'.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_28">See the ICoreWebView2_28 article.</see></para>
@@ -10065,14 +10101,14 @@ type
     /// </summary>
     function Get_ActiveMatchIndex(out value: SYSINT): HResult; stdcall;
     /// <summary>
-    /// Gets the total count of matches found in the current document based on the last find sessions criteria. Returns the total count of matches.
+    /// Gets the total count of matches found in the current document based on the last find session's criteria. Returns the total count of matches.
     ///
     /// \snippet AppWindow.cpp MatchCount
     /// </summary>
     function Get_MatchCount(out value: SYSINT): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'ActiveMatchIndexChanged' event.
-    /// Registers an event handler for the ActiveMatchIndexChanged event. This event is raised when the index of the currently active match changes.
+    /// This event is raised when the index of the currently active match changes.
     /// This can happen when the user navigates to a different match or when the active match is changed programmatically.
     /// The parameter is the event handler to be added. Returns a token representing the added event handler.
     /// This token can be used to unregister the event handler.
@@ -10097,24 +10133,31 @@ type
     function remove_MatchCountChanged(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Initiates a find using the specified find options asynchronously.
-    /// Displays the Find bar and starts the find session. If a find session was already ongoing, it will be stopped and replaced with this new instance.
-    /// If called with an empty string, the Find bar is displayed but no finding occurs. Changing the FindOptions object after initiation won't affect the ongoing find session.
-    /// To change the ongoing find session, Start must be called again with a new or modified FindOptions object.
-    /// Start supports HTML and TXT document queries. In general, this API is designed for text-based find sessions.
-    /// If you start a find session programmatically on another file format that doesn't have text fields, the find session will try to execute but will fail to find any matches. (It will silently fail)
-    /// Note: The asynchronous action completes when the UI has been displayed with the find term in the UI bar, and the matches have populated on the counter on the find bar.
-    /// There may be a slight latency between the UI display and the matches populating in the counter.
-    /// The MatchCountChanged and ActiveMatchIndexChanged events are only raised after Start has completed; otherwise, they will have their default values (-1 for active match index and 0 for match count).
-    /// To start a new find session (beginning the search from the first match), call 'Stop' before invoking 'Start'.
-    /// If 'Start' is called consecutively with the same options and without calling 'Stop', the find session
-    /// will continue from the current position in the existing session.
-    /// Calling 'Start' without altering its parameters will behave either as 'FindNext' or 'FindPrevious', depending on the most recent search action performed.
-    /// Start will default to forward if neither have been called.
-    /// However, calling Start again during an ongoing find session does not resume from the point
-    /// of the current active match. For example, given the text "1 1 A 1 1" and initiating a find session for "A",
-    /// then starting another find session for "1", it will start searching from the beginning of the document,
-    /// regardless of the previous active match. This behavior indicates that changing the find query initiates a
-    /// completely new find session, rather than continuing from the previous match index.
+    ///
+    /// Initiates a find operation using the specified options asynchronously.
+    /// Starting find is an asynchronous operation and can be configured with
+    /// notification handlers to know when the starting find operation has
+    /// completed. The Find dialog will appear after the StartAsync operation
+    /// completes. Note that the async behavior only applies to starting the
+    /// find, not to the entire find dialog session.
+    ///
+    /// Displays the Find bar and starts the find session, replacing any
+    /// existing session. Shows the Find bar even with empty search strings
+    /// (no actual finding occurs). Supports HTML and TXT document queries;
+    /// silently fails on unsupported formats. FindOptions changes after
+    /// initiation don't affect the active session.
+    ///
+    /// The async action completes when the Find bar UI displays the search term
+    /// and the match counter populates (may have slight latency). The
+    /// 'MatchCountChanged' and 'ActiveMatchIndexChanged' events fire only after
+    /// completion with default values of -1 for active match index and 0 for
+    /// match count before completion.
+    ///
+    /// To start a new session from the first match, call '%Stop()' before
+    /// '%Start()'. Consecutive calls with the same options continue from the
+    /// current position. Without parameters, it behaves as 'FindNext' or
+    /// 'FindPrevious' based on the last action (defaults to forward). Different
+    /// search terms always start a new session from the document beginning.
     ///
     /// \snippet AppWindow.cpp Start
     /// </summary>
@@ -10122,24 +10165,31 @@ type
                    const handler: ICoreWebView2FindStartCompletedHandler): HResult; stdcall;
     /// <summary>
     /// Navigates to the next match in the document.
-    /// If there are no matches to find, FindNext will wrap around to the first match's index.
-    /// If called when there is no find session active, FindNext will silently fail.
+    /// If there are no more matches to find, FindNext will wrap around to the
+    /// first match's index.
     ///
+    /// If called when there is no find session active, 'FindNext' returns
+    /// 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
     /// \snippet AppWindow.cpp FindNext
     /// </summary>
     function FindNext: HResult; stdcall;
     /// <summary>
     /// Navigates to the previous match in the document.
-    /// If there are no matches to find, FindPrevious will wrap around to the last match's index.
-    /// If called when there is no find session active, FindPrevious will silently fail.
+    /// If there are no more matches to find, FindPrevious will wrap around to
+    /// the last match's index.
     ///
+    /// If called when there is no find session active, 'FindPrevious' returns
+    /// 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
     /// \snippet AppWindow.cpp FindPrevious
     /// </summary>
     function FindPrevious: HResult; stdcall;
     /// <summary>
-    /// Stops the current 'Find' session and hides the Find bar.
+    /// Stops the current 'Find' session and hides the 'Find' bar. Stopping
+    /// 'Find' is an asynchronous operation and can be configured with
+    /// notification handlers to know when stopping find operation has
+    /// completed. The 'Find' dialog will disappear before the Stop operation
+    /// completes.
     /// If called with no Find session active, it will silently do nothing.
-    ///
     /// \snippet AppWindow.cpp Stop
     /// </summary>
     function Stop: HResult; stdcall;
@@ -10192,8 +10242,8 @@ type
     /// <summary>
     /// Gets or sets the word or phrase to be searched in the current page.
     /// You can set 'FindTerm' to any text you want to find on the page.
-    /// This will take effect the next time you call the 'Start()' method.
     ///
+    /// This will take effect the next time you call the 'Start()' method.
     /// \snippet AppWindow.cpp FindTerm
     /// </summary>
     function Set_FindTerm(value: PWideChar): HResult; stdcall;
@@ -10217,10 +10267,9 @@ type
     /// <summary>
     /// Gets or sets the state of whether all matches are highlighted.
     /// Returns TRUE if all matches are highlighted, FALSE otherwise.
-    /// Note: Changes to this property take effect only when Start, FindNext, or FindPrevious is called.
-    /// Preferences for the session cannot be updated unless another call to the Start function on the server-side is made.
-    /// Therefore, changes will not take effect until one of these functions is called.
     ///
+    /// Note: Changes to this property take effect only when 'Start' is called.
+    /// Preferences for the session cannot be updated unless another call to 'Start' is made.
     /// \snippet AppWindow.cpp ShouldHighlightAllMatches
     /// </summary>
     function Set_ShouldHighlightAllMatches(value: Integer): HResult; stdcall;
@@ -10229,10 +10278,10 @@ type
     /// </summary>
     function Get_ShouldMatchWord(out value: Integer): HResult; stdcall;
     /// <summary>
+    /// Determines if only whole words should be matched during the find session. Returns TRUE if only whole words should be matched, FALSE otherwise.
     /// Similar to case sensitivity, word matching also can vary by locale, which may be influenced by both the browser's UI locale and the document's language settings. The browser's UI locale
     /// typically provides a default handling approach, while the document's language settings (e.g., specified using the HTML lang attribute) can override these defaults to apply locale-specific rules. This dual consideration
     /// ensures that text is processed in a manner consistent with user expectations and the linguistic context of the content.
-    /// ShouldMatchWord determines if only whole words should be matched during the find session. Returns TRUE if only whole words should be matched, FALSE otherwise.
     ///
     /// \snippet AppWindow.cpp ShouldMatchWord
     /// </summary>
@@ -10244,11 +10293,9 @@ type
     /// <summary>
     /// Sets this property to hide the default Find UI.
     /// You can use this to hide the default UI so that you can show your own custom UI or programmatically interact with the Find API while showing no Find UI.
-    /// Returns TRUE if hiding the default Find UI and FALSE if using showing the default Find UI.
-    /// Note: Changes to this property take effect only when Start, FindNext, or FindPrevious is called.
-    /// Preferences for the session cannot be updated unless another call to the Start function on the server-side is made.
-    /// Therefore, changes will not take effect until one of these functions is called.
-    ///
+    /// Returns TRUE if hiding the default Find UI and FALSE if showing the default Find UI.
+    /// Note: Changes to this property take effect only when 'Start' is called.
+    /// Preferences for the session cannot be updated unless another call to 'Start' is made.
     /// \snippet AppWindow.cpp SuppressDefaultFindDialog
     /// </summary>
     function Set_SuppressDefaultFindDialog(value: Integer): HResult; stdcall;
@@ -10269,7 +10316,7 @@ type
   end;
 
   /// <summary>
-  /// A continuation of the ICoreWebView2 interface to manage dedicated
+  /// A continuation of the 'ICoreWebView2' interface to manage dedicated
   /// workers.
   /// </summary>
   /// <remarks>
@@ -10353,13 +10400,13 @@ type
     /// A string representing the Uri of the script that the worker is executing.
     ///
     /// The 'scriptUri' is a fully qualified URI, including the scheme, host, and path.
-    /// In contrast, the 'scriptURL' property of the 'Worker' object in the DOM returns the relative
-    /// URL of the script being executed by the worker. For more details on DOM API, see the
-    /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/Worker/scriptURL).
+    /// In contrast, the script URL passed to the 'Worker' constructor in the DOM can be
+    /// relative. For more details on DOM API, see the
+    /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/Worker/Worker).
     ///
     /// Refer to the Host Name Canonicalization for
     /// details on how normalization is performed.
-    /// The same process applies to the 'scriptURL' when a worker is created from DOM API.
+    /// The same process applies to the script URL when a worker is created from DOM API.
     /// The 'scriptUri' property reflects this normalization, ensuring that the URL is standardized. For example,
     /// 'HTTPS://EXAMPLE.COM/worker.js' is canonicalized to 'https://example.com/worker.js';
     /// 'https://bücher.de/worker.js' is canonicalized to 'https://xn--bcher-kva.de/worker.js'.
@@ -10379,7 +10426,7 @@ type
     /// It is "dedicated" because it is linked to a single parent document and cannot
     /// be shared with other scripts.
     ///
-    /// This event is raised when a dedicated creates a dedicated worker using the
+    /// This event is raised when a dedicated worker creates a dedicated worker using the
     /// 'new Worker("/worker.js")' method. See the
     /// [Worker](https://developer.mozilla.org/docs/Web/API/Worker/Worker)
     /// for more information.
@@ -10392,11 +10439,10 @@ type
     function remove_DedicatedWorkerCreated(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'Destroying' event.
-    /// Add an event handler for the 'Destroying' event that is raised when the
-    /// worker object is Destroying.
+    /// Raised when the worker object is being destroyed.
     ///
-    /// A worker object is Destroying when the worker script is terminated or when
-    /// the 'CoreWebView2DedicatedWorker' object is Destroying.
+    /// A worker object is being destroyed when the worker script is terminated or when
+    /// the 'ICoreWebView2DedicatedWorker' object is being destroyed.
     ///
     /// If the worker has already been destroyed before the event handler is registered,
     /// the handler will never be called.
@@ -10409,9 +10455,8 @@ type
     function remove_Destroying(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'WebMessageReceived' event.
-    /// Add an event handler for the 'WebMessageReceived' event.
-    /// 'WebMessageReceived' is fired, when the
-    /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting is set TRUE and the
+    /// 'WebMessageReceived' is fired when the
+    /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting is set to 'TRUE' and the
     /// worker runs 'self.chrome.webview.postMessage'. The 'postMessage' function
     /// is 'void postMessage(object)' where object is any object supported by JSON
     /// conversion.
@@ -10429,11 +10474,11 @@ type
     /// </summary>
     function remove_WebMessageReceived(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
-    /// Posts the specified webMessageAsJson to this worker.
+    /// Posts the specified 'webMessageAsJson' to this worker.
     /// The worker receives the message by subscribing to the 'message' event of the
     /// 'self.chrome.webview' of the worker.
     ///
-    /// '''cpp
+    /// '''javascript
     /// self.chrome.webview.addEventListener('message', handler)
     /// self.chrome.webview.removeEventListener('message', handler)
     /// '''
@@ -10442,40 +10487,31 @@ type
     /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting must be 'TRUE' or
     /// the web message will not be sent. The 'data' property of the event arg
     /// is the 'webMessageAsJson' string parameter parsed as a JSON string into a
-    /// JS object. The 'source' property of the event arg is the path
-    /// to the worker script. The message is delivered asynchronously.
+    /// JS object. The 'source' property of the event arg is a reference to the 'self.chrome.webview' object.
+    /// The message is delivered asynchronously.
     /// If the worker is terminated or destroyed before the message is posted,
     /// the message is discarded.
-    /// Worker Javascript may subscribe and unsubscribe to the event
-    /// using the following code:
-    /// '''javascript
-    /// self.chrome.webview.addEventListener('message', handler)
-    /// self.chrome.webview.removeEventListener('message', handler)
-    /// '''
-    /// '''cpp
-    /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsJson',
-    /// 'ICoreWebView2Frame::PostWebMessageAsJson',
-    /// 'ICoreWebView2ServiceWorker::PostWebMessageAsJson'.
-    /// '''
     ///
+    /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsJson',
+    /// 'ICoreWebView2Frame2::PostWebMessageAsJson',
+    /// 'ICoreWebView2ServiceWorker::PostWebMessageAsJson'.
     ///
     /// \snippet ScenarioDedicatedWorkerPostMessage.cpp PostWebMessageAsJson
     /// </summary>
     function PostWebMessageAsJson(webMessageAsJson: PWideChar): HResult; stdcall;
     /// <summary>
     /// Posts a message that is a simple string rather than a JSON string
-    /// representation of a JavaScript object. This behaves exactly the same
+    /// representation of a JavaScript object. This behaves in exactly the same
     /// manner as 'PostWebMessageAsJson', but the 'data' property of the event
     /// arg of the 'self.chrome.webview' message is a string with the same
     /// value as 'webMessageAsString'.  Use this instead of
     /// 'PostWebMessageAsJson' if you want to communicate using simple strings
     /// rather than JSON objects. Please see 'PostWebMessageAsJson' for
     /// additional information.
-    /// '''cpp
+    ///
     /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsString',
-    /// 'ICoreWebView2Frame::PostWebMessageAsString',
+    /// 'ICoreWebView2Frame2::PostWebMessageAsString',
     /// 'ICoreWebView2ServiceWorker::PostWebMessageAsString'.
-    /// '''
     /// </summary>
     function PostWebMessageAsString(webMessageAsString: PWideChar): HResult; stdcall;
   end;
@@ -11139,8 +11175,8 @@ type
     /// This function corresponds to [IDropTarget::DragEnter](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragenter).
     ///
     /// This function has a dependency on AllowExternalDrop property of
-    /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-    /// operation is not allowed if AllowExternalDrop property is set to false.
+    /// ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this
+    /// operation is not allowed if AllowExternalDrop property is set to FALSE.
     ///
     /// The hosting application must register as an IDropTarget and implement
     /// and forward DragEnter calls to this function.
@@ -11156,8 +11192,8 @@ type
     /// This function corresponds to [IDropTarget::DragLeave](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragleave).
     ///
     /// This function has a dependency on AllowExternalDrop property of
-    /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-    /// operation is not allowed if AllowExternalDrop property is set to false.
+    /// ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this
+    /// operation is not allowed if AllowExternalDrop property is set to FALSE.
     ///
     /// The hosting application must register as an IDropTarget and implement
     /// and forward DragLeave calls to this function.
@@ -11169,8 +11205,8 @@ type
     /// This function corresponds to [IDropTarget::DragOver](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragover).
     ///
     /// This function has a dependency on AllowExternalDrop property of
-    /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-    /// operation is not allowed if AllowExternalDrop property is set to false.
+    /// ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this
+    /// operation is not allowed if AllowExternalDrop property is set to FALSE.
     ///
     /// The hosting application must register as an IDropTarget and implement
     /// and forward DragOver calls to this function.
@@ -11185,8 +11221,8 @@ type
     /// This function corresponds to [IDropTarget::Drop](/windows/win32/api/oleidl/nf-oleidl-idroptarget-drop).
     ///
     /// This function has a dependency on AllowExternalDrop property of
-    /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-    /// operation is not allowed if AllowExternalDrop property is set to false.
+    /// ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this
+    /// operation is not allowed if AllowExternalDrop property is set to FALSE.
     ///
     /// The hosting application must register as an IDropTarget and implement
     /// and forward Drop calls to this function.
@@ -11209,7 +11245,7 @@ type
   ICoreWebView2CompositionController4 = interface(ICoreWebView2CompositionController3)
     ['{7C367B9B-3D2B-450F-9E58-D61A20F486AA}']
     /// <summary>
-    /// If you are hosting a WebView2 using CoreWebView2CompositionController, you can call
+    /// If you are hosting a WebView2 using ICoreWebView2CompositionController, you can call
     /// this method in your Win32 WndProc to determine if the mouse is moving over or
     /// clicking on WebView2 web content that should be considered part of a non-client region.
 
@@ -11236,7 +11272,7 @@ type
     /// This method is used to get the collection of rects that correspond
     /// to a particular COREWEBVIEW2_NON_CLIENT_REGION_KIND. This is to be used in
     /// the callback of add_NonClientRegionChanged whose event args object contains
-    /// a region property of type COREWEBVIEW2_NON_CLIENT_REGION_KIND.
+    /// a RegionKind property of type COREWEBVIEW2_NON_CLIENT_REGION_KIND.
     ///
     /// \snippet ScenarioNonClientRegionSupport.cpp AddChangeListener
     /// </summary>
@@ -11434,12 +11470,7 @@ type
   ICoreWebView2Controller4 = interface(ICoreWebView2Controller3)
     ['{97D418D5-A426-4E49-A151-E1A10F327D9E}']
     /// <summary>
-    /// Gets the 'AllowExternalDrop' property which is used to configure the
-    /// capability that dragging objects from outside the bounds of webview2 and
-    /// dropping into webview2 is allowed or disallowed. The default value is
-    /// TRUE.
-    ///
-    /// \snippet SettingsComponent.cpp ToggleAllowExternalDrop
+    /// Gets the 'AllowExternalDrop' property.
     /// </summary>
     function Get_AllowExternalDrop(out value: Integer): HResult; stdcall;
     /// <summary>
@@ -11453,7 +11484,7 @@ type
   end;
 
   /// <summary>
-  /// This interface is used to manage profile options that created by 'CreateCoreWebView2ControllerOptions'.
+  /// This interface is used to manage profile options that are created by 'CreateCoreWebView2ControllerOptions'.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions">See the ICoreWebView2ControllerOptions article.</see></para>
@@ -11492,13 +11523,17 @@ type
   end;
 
   /// <summary>
-  /// This is the interface in ControllerOptions for ScriptLocale.
+  /// This is the interface in ICoreWebView2ControllerOptions for ScriptLocale.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions2">See the ICoreWebView2ControllerOptions2 article.</see></para>
   /// </remarks>
   ICoreWebView2ControllerOptions2 = interface(ICoreWebView2ControllerOptions)
     ['{06C991D8-9E7E-11ED-A8FC-0242AC120002}']
+    /// <summary>
+    /// Gets the 'ScriptLocale' property.
+    /// </summary>
+    function Get_ScriptLocale(out locale: PWideChar): HResult; stdcall;
     /// <summary>
     /// The default locale for the WebView2.  It sets the default locale for all
     /// Intl JavaScript APIs and other JavaScript APIs that depend on it, namely
@@ -11508,14 +11543,14 @@ type
     /// BCP 47 Language Tags. More information can be found from
     /// [IETF BCP47](https://www.ietf.org/rfc/bcp/bcp47.html).
     ///
-    /// This property sets the locale for a CoreWebView2Environment used to create the
-    /// WebView2ControllerOptions object, which is passed as a parameter in
+    /// This property sets the locale for an 'ICoreWebView2Environment' used to create the
+    /// 'ICoreWebView2ControllerOptions' object, which is passed as a parameter in
     /// 'CreateCoreWebView2ControllerWithOptions'.
     ///
     /// Changes to the ScriptLocale property apply to renderer processes created after
     /// the change. Any existing renderer processes will continue to use the previous
-    /// ScriptLocale value. To ensure changes are applied to all renderer process,
-    /// close and restart the CoreWebView2Environment and all associated WebView2 objects.
+    /// ScriptLocale value. To ensure changes are applied to all renderer processes,
+    /// close and restart the 'ICoreWebView2Environment' and all associated WebView2 objects.
     ///
     /// The default value for ScriptLocale will depend on the WebView2 language
     /// and OS region. If the language portions of the WebView2 language and OS region
@@ -11543,10 +11578,6 @@ type
     /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).
     /// \snippet AppWindow.cpp ScriptLocaleSetting
     /// </summary>
-    function Get_ScriptLocale(out locale: PWideChar): HResult; stdcall;
-    /// <summary>
-    /// Sets the 'ScriptLocale' property.
-    /// </summary>
     function Set_ScriptLocale(locale: PWideChar): HResult; stdcall;
   end;
 
@@ -11567,13 +11598,13 @@ type
     /// preventing a white flash that can occur while WebView2 is loading when
     /// the background color is set to something other than white. With early
     /// initialization, the color remains consistent from the start. After
-    /// initialization, 'CoreWebView2Controller.DefaultBackgroundColor' will return the value set using this API.</para>
+    /// initialization, 'ICoreWebView2Controller2::DefaultBackgroundColor' will return the value set using this API.</para>
     ///
-    /// <para>The 'CoreWebView2Controller.DefaultBackgroundColor' can be set via the WEBVIEW2_DEFAULT_BACKGROUND_COLOR environment variable,
+    /// <para>The 'ICoreWebView2Controller2::DefaultBackgroundColor' can be set via the WEBVIEW2_DEFAULT_BACKGROUND_COLOR environment variable,
     /// which will remain supported for cases where this solution is being used.
     /// It is encouraged to transition away from the environment variable and use this API solution to
-    /// apply the property. It is important to highlight that when set, the enviroment variable overrides
-    /// ControllerOptions::DefaultBackgroundColor and becomes the initial value of Controller::DefaultBackgroundColor.</para>
+    /// apply the property. It is important to highlight that when set, the environment variable overrides
+    /// 'ICoreWebView2ControllerOptions3::DefaultBackgroundColor' and becomes the initial value of 'ICoreWebView2Controller2::DefaultBackgroundColor'.</para>
     ///
     /// <para>The 'DefaultBackgroundColor' is the color that renders underneath all web
     /// content. This means WebView2 renders this color when there is no web
@@ -11605,8 +11636,8 @@ type
     /// <summary>
     /// 'AllowHostInputProcessing' property is to enable/disable input passing through
     /// the app before being delivered to the WebView2. This property is only applicable
-    /// to controllers created with 'CoreWebView2Environment.CreateCoreWebView2ControllerAsync' and not
-    /// composition controllers created with 'CoreWebView2Environment.CreateCoreWebView2CompositionControllerAsync'.
+    /// to controllers created with
+    /// 'ICoreWebView2Environment::CreateCoreWebView2Controller' and not composition controllers created with 'ICoreWebView2Environment3::CreateCoreWebView2CompositionController'.
     /// By default the value is 'FALSE'.
     /// Setting this property has no effect when using visual hosting.
     /// \snippet AppWindow.cpp AllowHostInputProcessing
@@ -11724,7 +11755,7 @@ type
 
   /// <summary>
   /// Represents the registration of a custom scheme with the
-  /// CoreWebView2Environment.
+  /// 'ICoreWebView2Environment'.
   /// This allows the WebView2 app to be able to handle WebResourceRequested
   /// event for requests with the specified scheme and be able to navigate the
   /// WebView2 to the custom scheme. Once the environment is created, the
@@ -11794,7 +11825,7 @@ type
     /// The origins are string pattern matched with '*' (matches 0 or more
     /// characters) and '?' (matches 0 or 1 character) wildcards just like
     /// the URI matching in the
-    /// [AddWebResourceRequestedFilter API](/dotnet/api/microsoft.web.webview2.core.corewebview2.addwebresourcerequestedfilter).
+    /// [AddWebResourceRequestedFilter API](/microsoft-edge/webview2/reference/win32/icorewebview2#addwebresourcerequestedfilter).
     /// For example, "http://*.example.com:80".
     /// Here's a set of examples of what is allowed and not:
     ///
@@ -11929,7 +11960,7 @@ type
     /// accessibility for visual hosting. This is supported in windowed
     /// WebViews - see CreateCoreWebView2Controller.
     ///
-    /// Use put_RootVisualTarget on the created CoreWebView2CompositionController to
+    /// Use put_RootVisualTarget on the created ICoreWebView2CompositionController to
     /// provide a visual to host the browser's visual tree.
     ///
     /// It is recommended that the application set Application User Model ID for
@@ -12040,7 +12071,7 @@ type
     /// other app processes are using the same browser process (the browser process will
     /// not exit until those other processes have closed their webviews too).
     ///
-    /// Note this is an event from the 'ICoreWebView2Environment3' interface, not
+    /// Note this is an event from the 'ICoreWebView2Environment5' interface, not
     /// the 'ICoreWebView2' one. The difference between 'BrowserProcessExited' and
     /// 'ICoreWebView2''s 'ProcessFailed' is that 'BrowserProcessExited' is
     /// raised for any **browser process** exit (expected or unexpected, after all
@@ -12196,16 +12227,16 @@ type
   ICoreWebView2Environment9 = interface(ICoreWebView2Environment8)
     ['{F06F41BF-4B5A-49D8-B9F6-FA16CD29F274}']
     /// <summary>
-    /// Create a custom 'ContextMenuItem' object to insert into the WebView context menu.
+    /// Create a custom 'ICoreWebView2ContextMenuItem' object to insert into the WebView context menu.
     /// CoreWebView2 will rewind the icon stream before decoding.
     /// There is a limit of 1000 active custom context menu items at a given time.
     /// Attempting to create more before deleting existing ones will fail with
     /// ERROR_NOT_ENOUGH_QUOTA.
     /// It is recommended to reuse ContextMenuItems across ContextMenuRequested events
     /// for performance.
-    /// The returned ContextMenuItem object's 'IsEnabled' property will default to 'TRUE'
+    /// The returned 'ICoreWebView2ContextMenuItem' object's 'IsEnabled' property will default to 'TRUE'
     /// and 'IsChecked' property will default to 'FALSE'. A 'CommandId' will be assigned
-    /// to the ContextMenuItem object that's unique across active custom context menu items,
+    /// to the 'ICoreWebView2ContextMenuItem' object that's unique across active custom context menu items,
     /// but command ID values of deleted ContextMenuItems can be reassigned.
     /// </summary>
     function CreateContextMenuItem(Label_: PWideChar; const iconStream: IStream; 
@@ -12224,7 +12255,7 @@ type
   /// one with {ProfileName="name", InPrivate=true}, these two controllers using the same profile would be allowed to
   /// run at the same time.
   /// As WebView2 is built on top of Edge browser, it follows Edge's behavior pattern. To create an InPrivate WebView,
-  /// we gets an off-the-record profile (an InPrivate profile) from a regular profile, then create the WebView with the
+  /// we get an off-the-record profile (an InPrivate profile) from a regular profile, then create the WebView with the
   /// off-the-record profile.
   /// </summary>
   /// <remarks>
@@ -12292,7 +12323,7 @@ type
     /// <summary>
     /// Create a shared memory based buffer with the specified size in bytes.
     /// The buffer can be shared with web contents in WebView by calling
-    /// 'PostSharedBufferToScript' on 'CoreWebView2' or 'CoreWebView2Frame' object.
+    /// 'PostSharedBufferToScript' on 'ICoreWebView2_17' or 'ICoreWebView2Frame4' object.
     /// Once shared, the same content of the buffer will be accessible from both
     /// the app process and script in WebView. Modification to the content will be visible
     /// to all parties that have access to the buffer.
@@ -12314,8 +12345,8 @@ type
     ['{AF641F58-72B2-11EE-B962-0242AC120002}']
     /// <summary>
     /// Gets a snapshot collection of 'ProcessExtendedInfo's corresponding to all
-    /// currently running processes associated with this 'CoreWebView2Environment'
-    /// excludes crashpad process.
+    /// currently running processes associated with this 'ICoreWebView2Environment'
+    /// except for crashpad process.
     /// This provides the same list of 'ProcessInfo's as what's provided in
     /// 'GetProcessInfos', but additionally provides a list of associated 'FrameInfo's
     /// which are actively running (showing or hiding UI elements) in the renderer
@@ -12371,9 +12402,9 @@ type
     /// </summary>
     function Get_processInfo(out processInfo: ICoreWebView2ProcessInfo): HResult; stdcall;
     /// <summary>
-    /// The collection of associated 'FrameInfo's which are actively running
+    /// The collection of associated 'ICoreWebView2FrameInfo's which are actively running
     /// (showing or hiding UI elements) in this renderer process. 'AssociatedFrameInfos'
-    /// will only be populated when this 'CoreWebView2ProcessExtendedInfo'
+    /// will only be populated when this 'ICoreWebView2ProcessExtendedInfo'
     /// corresponds to a renderer process. Non-renderer processes will always
     /// have an empty 'AssociatedFrameInfos'. The 'AssociatedFrameInfos' may
     /// also be empty for renderer processes that have no active frames.
@@ -12445,7 +12476,7 @@ type
     /// passed, an E_INVALIDARG will be returned and the object will fail to create. Any other state
     /// validation will be done when this handle is accessed from web content
     /// and will cause the DOM exceptions described in
-    /// [FileSystemFileHandle methods](https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle#instance_methods)
+    /// [FileSystemFileHandle methods](https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle#instance_methods)
     /// if access operations fail.
     ///
     /// 'Permission' property is used to specify whether the Handle should be created with a Read-only or
@@ -12609,7 +12640,8 @@ type
     /// \> [!NOTE]\n\> A merge of the different values of the same switch is not attempted,
     /// except for disabled and enabled features. The features specified by
     /// '--enable-features' and '--disable-features' are merged with simple
-    /// logic.\n\> *   The features is the union of the specified features
+    /// logic.
+    /// *   The features are the union of the specified features
     /// and built-in features.  If a feature is disabled, it is removed from the
     /// enabled features list.
     ///
@@ -12630,7 +12662,7 @@ type
     /// rather than appending to it. If there are multiple switches, there
     /// should be a space in between them. The one exception is if multiple
     /// features are being enabled/disabled for a single switch, in which
-    /// case the features should be comma-seperated.
+    /// case the features should be comma-separated.
     /// Ex. "--disable-features=feature1,feature2 --some-other-switch --do-something"
     /// </summary>
     function Set_AdditionalBrowserArguments(value: PWideChar): HResult; stdcall;
@@ -12678,7 +12710,7 @@ type
     /// for the account associated for Windows account login, if any.
     /// Default is disabled. Universal Windows Platform apps must also declare
     /// 'enterpriseCloudSSO'
-    /// [Restricted capabilities](/windows/uwp/packaging/app-capability-declarations\#restricted-capabilities)
+    /// [Restricted capabilities](/windows/uwp/packaging/app-capability-declarations#restricted-capabilities)
     /// for the single sign on (SSO) to work.
     /// </summary>
     function Get_AllowSingleSignOnUsingOSPrimaryAccount(out allow: Integer): HResult; stdcall;
@@ -12778,8 +12810,12 @@ type
   ICoreWebView2EnvironmentOptions5 = interface(IUnknown)
     ['{0AE35D64-C47F-4464-814E-259C345D1501}']
     /// <summary>
+    /// Gets the 'EnableTrackingPrevention' property.
+    /// </summary>
+    function Get_EnableTrackingPrevention(out value: Integer): HResult; stdcall;
+    /// <summary>
     /// The 'EnableTrackingPrevention' property is used to enable/disable tracking prevention
-    /// feature in WebView2. This property enable/disable tracking prevention for all the
+    /// feature in WebView2. This property enables/disables tracking prevention for all the
     /// WebView2's created in the same environment. By default this feature is enabled to block
     /// potentially harmful trackers and trackers from sites that aren't visited before and set to
     /// 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BALANCED' or whatever value was last changed/persisted
@@ -12795,16 +12831,12 @@ type
     /// There is 'ICoreWebView2Profile3::PreferredTrackingPreventionLevel' property to control levels of
     /// tracking prevention of the WebView2's associated with a same profile. However, you can also disable
     /// tracking prevention later using 'ICoreWebView2Profile3::PreferredTrackingPreventionLevel' property and
-    /// 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE' value but that doesn't improves runtime performance.
+    /// 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE' value but that doesn't improve runtime performance.
     ///
     /// See 'ICoreWebView2Profile3::PreferredTrackingPreventionLevel' for more details.
     ///
     /// Tracking prevention protects users from online tracking by restricting the ability of trackers to
     /// access browser-based storage as well as the network. See [Tracking prevention](/microsoft-edge/web-platform/tracking-prevention).
-    /// </summary>
-    function Get_EnableTrackingPrevention(out value: Integer): HResult; stdcall;
-    /// <summary>
-    /// Sets the 'EnableTrackingPrevention' property.
     /// </summary>
     function Set_EnableTrackingPrevention(value: Integer): HResult; stdcall;
   end;
@@ -12850,7 +12882,7 @@ type
     /// <para>The 'ChannelSearchKind' property is 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_MOST_STABLE'
     /// by default; environment creation searches for a release channel on the machine
     /// from most to least stable using the first channel found. The default search order is:
-    /// WebView2 Runtime -&gt; Beta -&gt; Dev -&gt; Canary. Set 'ChannelSearchKind' to
+    /// WebView2 Runtime -> Beta -> Dev -> Canary. Set 'ChannelSearchKind' to
     /// 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order
     /// so that environment creation searches for a channel from least to most stable. If
     /// 'ReleaseChannels' has been provided, the loader will only search
@@ -12872,27 +12904,31 @@ type
     /// 'COREWEBVIEW2_RELEASE_CHANNELS' indicating which channels environment
     /// creation should search for. OR operation(s) can be applied to multiple
     /// 'COREWEBVIEW2_RELEASE_CHANNELS' to create a mask. The default value is a
-    /// a mask of all the channels. By default, environment creation searches for
+    /// mask of all the channels. By default, environment creation searches for
     /// channels from most to least stable, using the first channel found on the
     /// device. When 'ReleaseChannels' is provided, environment creation will only
-    /// search for the channels specified in the set. Set 'ChannelSearchKind' to
+    /// search for the channels specified in the set. Passing only
+    /// 'COREWEBVIEW2_RELEASE_CHANNELS_NONE' is treated as if 'ReleaseChannels' were
+    /// not set, so all channels are searched. Set 'ChannelSearchKind' to
     /// 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order
     /// so environment creation searches for least stable build first. See
     /// 'COREWEBVIEW2_RELEASE_CHANNELS' for descriptions of each channel.</para>
+    ///
     /// <para>'CreateCoreWebView2EnvironmentWithOptions' fails with
     /// 'HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)' if environment creation is unable
     /// to find any channel from the 'ReleaseChannels' installed on the device.
     /// Use 'GetAvailableCoreWebView2BrowserVersionStringWithOptions' on
     /// 'ICoreWebView2Environment' to verify which channel is used when this option
     /// is set.</para>
+    ///
     /// Examples:
     /// <code>
     /// |   ReleaseChannels   |   Channel Search Kind: Most Stable (default)   |   Channel Search Kind: Least Stable   |
     /// | --- | --- | --- |
-    /// |COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&gt; Beta | Beta -&gt; WebView2 Runtime|
-    /// |COREWEBVIEW2_RELEASE_CHANNELS_CANARY \| COREWEBVIEW2_RELEASE_CHANNELS_DEV \| COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&gt; Beta -&gt; Dev -&gt; Canary | Canary -&gt; Dev -&gt; Beta -&gt; WebView2 Runtime |
+    /// |COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -> Beta | Beta -> WebView2 Runtime|
+    /// |COREWEBVIEW2_RELEASE_CHANNELS_CANARY \\| COREWEBVIEW2_RELEASE_CHANNELS_DEV \\| COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -> Beta -> Dev -> Canary | Canary -> Dev -> Beta -> WebView2 Runtime |
     /// |COREWEBVIEW2_RELEASE_CHANNELS_CANARY| Canary | Canary |
-    /// |COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_CANARY \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE | WebView2 Runtime -&gt; Beta -&gt; Canary | Canary -&gt; Beta -&gt; WebView2 Runtime |
+    /// |COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_CANARY \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE | WebView2 Runtime -> Beta -> Canary | Canary -> Beta -> WebView2 Runtime |
     /// </code>
     /// <para>If both 'BrowserExecutableFolder' and 'ReleaseChannels' are provided, the
     /// 'BrowserExecutableFolder' takes precedence, regardless of whether or not the
@@ -12948,16 +12984,16 @@ type
     /// <summary>
     /// Add an event handler for the 'NavigationStarting' event.
     /// A frame navigation will raise a 'NavigationStarting' event and
-    /// a 'CoreWebView2.FrameNavigationStarting' event. All of the
+    /// an 'ICoreWebView2::add_FrameNavigationStarting' event. All of the
     /// 'FrameNavigationStarting' event handlers for the current frame will be
     /// run before the 'NavigationStarting' event handlers. All of the event handlers
-    /// share a common 'NavigationStartingEventArgs' object. Whichever event handler is
-    /// last to change the 'NavigationStartingEventArgs.Cancel' property will
+    /// share a common 'ICoreWebView2NavigationStartingEventArgs' object. Whichever event handler is
+    /// last to change the 'ICoreWebView2NavigationStartingEventArgs::put_Cancel' property will
     /// decide if the frame navigation will be cancelled. Redirects raise this
     /// event as well, and the navigation id is the same as the original one.
     ///
     /// Navigations will be blocked until all 'NavigationStarting' and
-    /// 'CoreWebView2.FrameNavigationStarting' event handlers return.
+    /// 'ICoreWebView2::add_FrameNavigationStarting' event handlers return.
     /// </summary>
     function add_NavigationStarting(const eventHandler: ICoreWebView2FrameNavigationStartingEventHandler;
                                     out token: EventRegistrationToken): HResult; stdcall;
@@ -12981,7 +13017,7 @@ type
     function remove_ContentLoading(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Add an event handler for the 'NavigationCompleted' event.
-    /// 'NavigationCompleted' runs when the CoreWebView2Frame has completely
+    /// 'NavigationCompleted' runs when the 'ICoreWebView2Frame' has completely
     /// loaded (concurrently when 'body.onload' runs) or loading stopped with error.
     /// </summary>
     function add_NavigationCompleted(const eventHandler: ICoreWebView2FrameNavigationCompletedEventHandler;
@@ -13002,7 +13038,7 @@ type
     /// </summary>
     function remove_DOMContentLoaded(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
-    /// Run JavaScript code from the javascript parameter in the current frame.
+    /// Run JavaScript code from the 'javaScript' parameter in the current frame.
     /// The result of evaluating the provided JavaScript is passed to the completion handler.
     /// The result value is a JSON encoded string. If the result is undefined,
     /// contains a reference cycle, or otherwise is not able to be encoded into
@@ -13022,19 +13058,19 @@ type
     function ExecuteScript(javaScript: PWideChar;
                            const handler: ICoreWebView2ExecuteScriptCompletedHandler): HResult; stdcall;
     /// <summary>
-    /// Posts the specified webMessage to the frame.
+    /// Posts the specified 'webMessageAsJson' to the frame.
     /// The frame receives the message by subscribing to the 'message' event of
     /// the 'window.chrome.webview' of the frame document.
     ///
-    /// '''cpp
+    /// '''javascript
     /// window.chrome.webview.addEventListener('message', handler)
     /// window.chrome.webview.removeEventListener('message', handler)
     /// '''
     ///
-    /// The event args is an instances of 'MessageEvent'. The
+    /// The event args is an instance of 'MessageEvent'. The
     /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting must be 'TRUE' or
     /// the message will not be sent. The 'data' property of the event
-    /// args is the 'webMessage' string parameter parsed as a JSON string into a
+    /// args is the 'webMessageAsJson' string parameter parsed as a JSON string into a
     /// JavaScript object. The 'source' property of the event args is a reference
     /// to the 'window.chrome.webview' object.  For information about sending
     /// messages from the HTML document in the WebView to the host, navigate to
@@ -13163,23 +13199,23 @@ type
     ['{B50D82CC-CC28-481D-9614-CB048895E6A0}']
     /// <summary>
     /// Adds an event handler for the 'PermissionRequested' event.
-    /// 'PermissionRequested' is raised when content in an iframe any of its
+    /// 'PermissionRequested' is raised when content in an iframe or any of its
     /// descendant iframes requests permission to privileged resources.
     ///
-    /// This relates to the 'PermissionRequested' event on the 'CoreWebView2'.
+    /// This relates to the 'PermissionRequested' event on the 'ICoreWebView2'.
     /// Both these events will be raised in the case of an iframe requesting
-    /// permission. The 'CoreWebView2Frame''s event handlers will be invoked
-    /// before the event handlers on the 'CoreWebView2'. If the 'Handled' property
-    /// of the 'PermissionRequestedEventArgs' is set to TRUE within the
-    /// 'CoreWebView2Frame' event handler, then the event will not be
-    /// raised on the 'CoreWebView2', and it's event handlers will not be invoked.
+    /// permission. The 'ICoreWebView2Frame''s event handlers will be invoked
+    /// before the event handlers on the 'ICoreWebView2'. If the 'Handled' property
+    /// of the 'ICoreWebView2PermissionRequestedEventArgs2' is set to TRUE within the
+    /// 'ICoreWebView2Frame' event handler, then the event will not be
+    /// raised on the 'ICoreWebView2', and its event handlers will not be invoked.
     ///
     /// In the case of nested iframes, if the 'PermissionRequested' event is handled
-    /// in the current nested iframe (i.e., the Handled property of the
-    /// 'PermissionRequestedEventArgs' is set to TRUE), the event will not be raised
-    /// on the parent 'CoreWebView2Frame'. However, if the 'PermissionRequested' event is
+    /// in the current nested iframe (i.e., the 'Handled' property of the
+    /// 'ICoreWebView2PermissionRequestedEventArgs2' is set to TRUE), the event will not be raised
+    /// on the parent 'ICoreWebView2Frame'. However, if the 'PermissionRequested' event is
     /// not handled in that nested iframe, the event will be raised from its nearest
-    /// tracked parent 'CoreWebView2Frame'. It will iterate through the parent frame
+    /// tracked parent 'ICoreWebView2Frame'. It will iterate through the parent frame
     /// chain up to the main frame until a parent frame handles the request.
     ///
     /// If a deferral is not taken on the event args, the subsequent scripts are
@@ -13221,19 +13257,19 @@ type
   ICoreWebView2PermissionRequestedEventArgs2 = interface(ICoreWebView2PermissionRequestedEventArgs)
     ['{74D7127F-9DE6-4200-8734-42D6FB4FF741}']
     /// <summary>
-    /// By default, both the 'PermissionRequested' event handlers on the
-    /// 'CoreWebView2Frame' and the 'CoreWebView2' will be invoked, with the
-    /// 'CoreWebView2Frame' event handlers invoked first. The host may
-    /// set this flag to 'TRUE' within the 'CoreWebView2Frame' event handlers
-    /// to prevent the remaining 'CoreWebView2' event handlers from being invoked.
-    ///
-    /// If a deferral is taken on the event args, then you must synchronously
-    /// set 'Handled' to TRUE prior to taking your deferral to prevent the
-    /// 'CoreWebView2's event handlers from being invoked.
+    /// Gets the 'Handled' property.
     /// </summary>
     function Get_Handled(out value: Integer): HResult; stdcall;
     /// <summary>
-    /// Sets the 'Handled' property.
+    /// By default, both the 'PermissionRequested' event handlers on the
+    /// 'ICoreWebView2Frame' and the 'ICoreWebView2' will be invoked, with the
+    /// 'ICoreWebView2Frame' event handlers invoked first. The host may
+    /// set this flag to 'TRUE' within the 'ICoreWebView2Frame' event handlers
+    /// to prevent the remaining 'ICoreWebView2' event handlers from being invoked.
+    ///
+    /// If a deferral is taken on the event args, then you must synchronously
+    /// set 'Handled' to TRUE prior to taking your deferral to prevent the
+    /// 'ICoreWebView2''s event handlers from being invoked.
     /// </summary>
     function Set_Handled(value: Integer): HResult; stdcall;
   end;
@@ -13281,7 +13317,7 @@ type
     /// \snippet assets\ScenarioSharedBuffer.html ShareBufferScriptCode_2
     ///
     /// Sharing a buffer to script has security risk. You should only share buffer with trusted site.
-    /// If a buffer is shared to a untrusted site, possible sensitive information could be leaked.
+    /// If a buffer is shared to an untrusted site, possible sensitive information could be leaked.
     /// If a buffer is shared as modifiable by the script and the script modifies it in an unexpected way,
     /// it could result in corrupted data that might even crash the application.
     /// </summary>
@@ -13300,7 +13336,7 @@ type
     ['{99D199C4-7305-11EE-B962-0242AC120002}']
     /// <summary>
     /// The unique identifier of the current frame. It's the same kind of ID as
-    /// with the 'FrameId' in 'CoreWebView2' and via 'CoreWebView2FrameInfo'.
+    /// with the 'FrameId' in 'ICoreWebView2' and via 'ICoreWebView2FrameInfo'.
     /// </summary>
     function Get_FrameId(out value: SYSUINT): HResult; stdcall;
   end;
@@ -13321,13 +13357,13 @@ type
     /// API from getDisplayMedia().
     ///
     /// This relates to the 'ScreenCaptureStarting' event on the
-    /// 'CoreWebView2'.
+    /// 'ICoreWebView2'.
     /// Both these events will be raised in the case of an iframe requesting
-    /// screen capture. The 'CoreWebView2Frame''s event handlers will be invoked
-    /// before the event handlers on the 'CoreWebView2'. If the 'Handled'
-    /// property of the 'ScreenCaptureStartingEventArgs' is set to TRUE
-    /// within the'CoreWebView2Frame' event handler, then the event will not
-    /// be raised on the 'CoreWebView2', and its event handlers will not be
+    /// screen capture. The 'ICoreWebView2Frame''s event handlers will be invoked
+    /// before the event handlers on the 'ICoreWebView2'. If the 'Handled'
+    /// property of the 'ICoreWebView2ScreenCaptureStartingEventArgs' is set to TRUE
+    /// within the'ICoreWebView2Frame' event handler, then the event will not
+    /// be raised on the 'ICoreWebView2', and its event handlers will not be
     /// invoked.
     ///
     /// \snippet ScenarioScreenCapture.cpp ScreenCaptureStarting1
@@ -13455,8 +13491,8 @@ type
     /// <summary>
     /// This parent frame's 'FrameInfo'. 'ParentFrameInfo' will only be
     /// populated when obtained via calling
-    ///'CoreWebView2ProcessExtendedInfo.AssociatedFrameInfos'.
-    /// 'CoreWebView2FrameInfo' objects obtained via 'CoreWebView2.ProcessFailed' will
+    /// 'ICoreWebView2ProcessExtendedInfo::get_AssociatedFrameInfos'.
+    /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2::add_ProcessFailed' will
     /// always have a 'null' 'ParentFrameInfo'. This property is also 'null' for the
     /// main frame in the WebView2 which has no parent frame.
     /// Note that this 'ParentFrameInfo' could be out of date as it's a snapshot.
@@ -13464,21 +13500,21 @@ type
     function Get_ParentFrameInfo(out frameInfo: ICoreWebView2FrameInfo): HResult; stdcall;
     /// <summary>
     /// The unique identifier of the frame associated with the current 'FrameInfo'.
-    /// It's the same kind of ID as with the 'FrameId' in 'CoreWebView2' and via
-    /// 'CoreWebView2Frame'. 'FrameId' will only be populated (non-zero) when obtained
-    /// calling 'CoreWebView2ProcessExtendedInfo.AssociatedFrameInfos'.
-    /// 'CoreWebView2FrameInfo' objects obtained via 'CoreWebView2.ProcessFailed' will
+    /// It's the same kind of ID as with the 'FrameId' in 'ICoreWebView2' and via
+    /// 'ICoreWebView2Frame'. 'FrameId' will only be populated (non-zero) when obtained
+    /// calling 'ICoreWebView2ProcessExtendedInfo::get_AssociatedFrameInfos'.
+    /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2::add_ProcessFailed' will
     /// always have an invalid frame Id 0.
     /// Note that this 'FrameId' could be out of date as it's a snapshot.
     /// If there's WebView2 created or destroyed or 'FrameCreated/FrameDestroyed' events
-    /// after the asynchronous call 'CoreWebView2Environment.GetProcessExtendedInfos'
-    /// starts, you may want to call asynchronous method again to get the updated 'FrameInfo's.
+    /// after the asynchronous call 'ICoreWebView2Environment13::GetProcessExtendedInfos'
+    /// starts, you may want to call the asynchronous method again to get the updated 'FrameInfo's.
     /// </summary>
     function Get_FrameId(out id: SYSUINT): HResult; stdcall;
     /// <summary>
     /// The frame kind of the frame. 'FrameKind' will only be populated when
-    /// obtained calling 'CoreWebView2ProcessExtendedInfo.AssociatedFrameInfos'.
-    /// 'CoreWebView2FrameInfo' objects obtained via 'CoreWebView2.ProcessFailed'
+    /// obtained calling 'ICoreWebView2ProcessExtendedInfo::get_AssociatedFrameInfos'.
+    /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2::add_ProcessFailed'
     /// will always have the default value 'COREWEBVIEW2_FRAME_KIND_UNKNOWN'.
     /// Note that this 'FrameKind' could be out of date as it's a snapshot.
     /// </summary>
@@ -13546,7 +13582,7 @@ type
   end;
 
   /// <summary>
-  /// This is an interface for the StatusCode property of
+  /// This is an interface for the HttpStatusCode property of
   /// ICoreWebView2NavigationCompletedEventArgs
   /// </summary>
   /// <remarks>
@@ -13583,7 +13619,7 @@ type
   end;
 
   /// <summary>
-  /// The AdditionalAllowedFrameAncestors API that enable developers to provide additional allowed frame ancestors.
+  /// The AdditionalAllowedFrameAncestors API that enables developers to provide additional allowed frame ancestors.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2navigationstartingeventargs2">See the ICoreWebView2NavigationStartingEventArgs2 article.</see></para>
@@ -13735,7 +13771,7 @@ type
     /// In a page range of the form '[start page]-[last page]' the start page number must be
     /// larger than 0 and less than or equal to the document's total page count.
     /// If the 'start page' is not present, then 1 is used as the 'start page'.
-    /// The 'last page' must be larger than the 'start page'.
+    /// The 'last page' must be larger than or equal to the 'start page'.
     /// If the 'last page' is not present, then the document total page count is used as the 'last page'.
     ///
     /// Repeating a page does not print it multiple times. To print multiple times, use the 'Copies' property.
@@ -13776,7 +13812,7 @@ type
     /// Set the 'PagesPerSide' property. Returns 'E_INVALIDARG' if an invalid value is
     /// provided, and the current value is not changed.
     ///
-    /// Below examples shows print output for PagesPerSide and Duplex.
+    /// Below examples show print output for PagesPerSide and Duplex.
     ///
     /// |  PagesPerSide   |    Total pages   | Two-sided printing |              Result                                               |
     /// | --- | --- | --- | --- |
@@ -13924,7 +13960,7 @@ type
     /// </summary>
     function Get_ProcessDescription(out ProcessDescription: PWideChar): HResult; stdcall;
     /// <summary>
-    /// The collection of 'FrameInfo's for frames in the 'ICoreWebView2' that were
+    /// The collection of 'ICoreWebView2FrameInfo's for frames in the 'ICoreWebView2' that were
     /// being rendered by the failed process. The content in these frames is
     /// replaced with an error page.
     /// This is only available when 'ProcessFailedKind' is
@@ -13958,8 +13994,8 @@ type
     /// When ProcessFailed occurred due to a failed Code Integrity check,
     /// this property returns the full path of the file that was prevented from
     /// loading on the system.
-    /// The webview2 process which tried to load the DLL will fail with
-    /// exit code STATUS_INVALID_IMAGE_HASH(-1073740760).
+    /// The WebView2 process which tried to load the DLL will fail with
+    /// exit code 'STATUS_INVALID_IMAGE_HASH' (-1073740760).
     /// A file can fail integrity check for various
     /// reasons, such as:
     /// - It has an invalid or missing signature that does
@@ -13967,7 +14003,7 @@ type
     /// - It has been tampered with or corrupted by malware or other software.
     /// - It has been blocked by an administrator or a security policy.
     /// This property always will be the empty string if failure is not caused by
-    /// STATUS_INVALID_IMAGE_HASH.
+    /// 'STATUS_INVALID_IMAGE_HASH'.
     ///
     ///
     /// The caller must free the returned string with 'CoTaskMemFree'.  See
@@ -14074,14 +14110,14 @@ type
     ///
     /// If tracking prevention feature is enabled when creating the WebView2 environment, you can also disable tracking
     /// prevention later using this property and 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE' value but that doesn't
-    /// improves runtime performance.
+    /// improve runtime performance.
     ///
     /// There is 'ICoreWebView2EnvironmentOptions5::EnableTrackingPrevention' property to enable/disable tracking prevention feature
     /// for all the WebView2's created in the same environment. If enabled, 'PreferredTrackingPreventionLevel' is set to
     /// 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BALANCED' by default for all the WebView2's and profiles created in the same
     /// environment or is set to the level whatever value was last changed/persisted to the profile. If disabled
     /// 'PreferredTrackingPreventionLevel' is not respected by WebView2. If 'PreferredTrackingPreventionLevel' is set when the
-    /// feature is disabled, the property value get changed and persisted but it will takes effect only if
+    /// feature is disabled, the property value gets changed and persisted but it will take effect only if
     /// 'ICoreWebView2EnvironmentOptions5::EnableTrackingPrevention' is true.
     ///
     /// See 'ICoreWebView2EnvironmentOptions5::EnableTrackingPrevention' for more details.
@@ -14109,13 +14145,13 @@ type
     /// Sets permission state for the given permission kind and origin
     /// asynchronously. The change persists across sessions until it is changed by
     /// another call to 'SetPermissionState', or by setting the 'State' property
-    /// in 'PermissionRequestedEventArgs'. Setting the state to
+    /// in 'ICoreWebView2PermissionRequestedEventArgs'. Setting the state to
     /// 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT' will erase any state saved in the
     /// profile and restore the default behavior.
     /// The origin should have a valid scheme and host (e.g. "https://www.example.com"),
     /// otherwise the method fails with 'E_INVALIDARG'. Additional URI parts like
-    /// path and fragment are ignored. For example, "https://wwww.example.com/app1/index.html/"
-    /// is treated the same as "https://wwww.example.com". See the
+    /// path and fragment are ignored. For example, "https://www.example.com/app1/index.html/"
+    /// is treated the same as "https://www.example.com". See the
     /// [MDN origin definition](https://developer.mozilla.org/docs/Glossary/Origin)
     /// for more details.
     ///
@@ -14157,9 +14193,9 @@ type
   ICoreWebView2Profile5 = interface(ICoreWebView2Profile4)
     ['{2EE5B76E-6E80-4DF2-BCD3-D4EC3340A01B}']
     /// <summary>
-    /// Get the cookie manager for the profile. All CoreWebView2s associated with this
+    /// Get the cookie manager for the profile. All ICoreWebView2s associated with this
     /// profile share the same cookie values. Changes to cookies in this cookie manager apply to all
-    /// CoreWebView2s associated with this profile.
+    /// ICoreWebView2s associated with this profile.
     /// See ICoreWebView2CookieManager.
     ///
     /// \snippet ScenarioCookieManagement.cpp CookieManagerProfile
@@ -14189,12 +14225,12 @@ type
     /// It will take effect immediately after setting.
     /// The default value is 'FALSE'.
     /// This property has the same value as
-    /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled', and changing one will
-    /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-    /// will share the same value for this property, so for the 'CoreWebView2's
+    /// 'ICoreWebView2Settings4::IsPasswordAutosaveEnabled', and changing one will
+    /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+    /// will share the same value for this property, so for the 'ICoreWebView2's
     /// with the same profile, their
-    /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled' and
-    /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
+    /// 'ICoreWebView2Settings4::IsPasswordAutosaveEnabled' and
+    /// 'ICoreWebView2Profile6::IsPasswordAutosaveEnabled' will always have the same
     /// value.
     ///
     /// \snippet SettingsComponent.cpp ToggleProfilePasswordAutosaveEnabled
@@ -14214,12 +14250,12 @@ type
     /// It will take effect immediately after setting.
     /// The default value is 'TRUE'.
     /// This property has the same value as
-    /// 'CoreWebView2Settings.IsGeneralAutofillEnabled', and changing one will
-    /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-    /// will share the same value for this property, so for the 'CoreWebView2's
+    /// 'ICoreWebView2Settings4::IsGeneralAutofillEnabled', and changing one will
+    /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+    /// will share the same value for this property, so for the 'ICoreWebView2's
     /// with the same profile, their
-    /// 'CoreWebView2Settings.IsGeneralAutofillEnabled' and
-    /// 'CoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
+    /// 'ICoreWebView2Settings4::IsGeneralAutofillEnabled' and
+    /// 'ICoreWebView2Profile6::IsGeneralAutofillEnabled' will always have the same
     /// value.
     ///
     /// \snippet SettingsComponent.cpp ToggleProfileGeneralAutofillEnabled
@@ -14246,10 +14282,10 @@ type
     /// The extension folder path is the topmost folder of an unpacked browser extension and
     /// contains the browser extension manifest file.
     /// If the 'extensionFolderPath' is an invalid path or doesn't contain the extension manifest.json
-    /// file, this function will return 'ERROR_FILE_NOT_FOUND' to callers.
-    /// Installed extension will default 'IsEnabled' to true.
+    /// file, this function will return 'HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)' to callers.
+    /// Installed extension will default 'IsEnabled' to 'TRUE'.
     /// When 'AreBrowserExtensionsEnabled' is 'FALSE', 'AddBrowserExtension' will fail and return
-    /// HRESULT 'ERROR_NOT_SUPPORTED'.
+    /// HRESULT 'HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)'.
     /// During installation, the content of the extension is not copied to the user data folder.
     /// Once the extension is installed, changing the content of the extension will cause the
     /// extension to be removed from the installed profile.
@@ -14320,7 +14356,7 @@ type
     function Get_id(out value: PWideChar): HResult; stdcall;
     /// <summary>
     /// This is the browser extension's name. This value is defined in this browser extension's
-    /// manifest.json file. If manifest.json define extension's localized name, this value will
+    /// manifest.json file. If manifest.json defines the extension's localized name, this value will
     /// be the localized version of the name.
     /// Please see [Manifest.json name](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name)
     /// for more details.
@@ -14333,15 +14369,15 @@ type
     /// Removes this browser extension from its WebView2 Profile. The browser extension is removed
     /// immediately including from all currently running HTML documents associated with this
     /// WebView2 Profile. The removal is persisted and future uses of this profile will not have this
-    /// extension installed. After an extension is removed, calling 'Remove' again will cause an exception.
+    /// extension installed. After an extension is removed, calling 'Remove' again will fail.
     /// </summary>
     function Remove(const handler: ICoreWebView2BrowserExtensionRemoveCompletedHandler): HResult; stdcall;
     /// <summary>
-    /// If 'isEnabled' is true then the Extension is enabled and running in WebView instances.
+    /// If 'IsEnabled' is true then the Extension is enabled and running in WebView instances.
     /// If it is false then the Extension is disabled and not running in WebView instances.
-    /// When a Extension is first installed, 'IsEnable' are default to be 'TRUE'.
-    /// 'isEnabled' is persisted per profile.
-    /// After an extension is removed, calling 'isEnabled' will return the value at the time it was removed.
+    /// When an Extension is first installed, 'IsEnabled' defaults to 'TRUE'.
+    /// 'IsEnabled' is persisted per profile.
+    /// After an extension is removed, calling 'IsEnabled' will return the value at the time it was removed.
     /// </summary>
     function Get_IsEnabled(out value: Integer): HResult; stdcall;
     /// <summary>
@@ -14427,9 +14463,9 @@ type
     /// fails to delete, because something else is holding the files open,
     /// WebView2 will try to delete the profile at all future browser process
     /// starts until successful.
-    /// The corresponding CoreWebView2s will be closed and the
-    /// CoreWebView2Profile.Deleted event will be raised. See
-    /// 'CoreWebView2Profile.Deleted' for more information.
+    /// The corresponding ICoreWebView2s will be closed and the
+    /// 'ICoreWebView2Profile8::Deleted' event will be raised. See
+    /// 'ICoreWebView2Profile8::add_Deleted' for more information.
     /// If you try to create a new profile with the same name as an existing
     /// profile that has been marked as deleted but hasn't yet been deleted,
     /// profile creation will fail with HRESULT_FROM_WIN32(ERROR_DELETE_PENDING).
@@ -14440,7 +14476,7 @@ type
     /// <summary>
     /// Add an event handler for the 'Deleted' event. The 'Deleted' event is
     /// raised when the profile is marked for deletion. When this event is
-    /// raised, the CoreWebView2Profile and its corresponding CoreWebView2s have
+    /// raised, the ICoreWebView2Profile and its corresponding ICoreWebView2s have
     /// been closed, and cannot be used anymore.
     ///
     /// \snippet AppWindow.cpp ProfileDeleted
@@ -14545,7 +14581,7 @@ type
     /// <summary>
     /// Gets a list of the service worker registrations under the same profile.
     ///
-    /// This method returns a list of 'CoreWebView2ServiceWorkerRegistration' objects,
+    /// This method returns a list of 'ICoreWebView2ServiceWorkerRegistration' objects,
     /// each representing a service worker registration.
     ///
     /// This method corresponds to the 'getRegistrations' method of the 'ServiceWorkerContainer'
@@ -14557,7 +14593,7 @@ type
     /// <summary>
     /// Gets the service worker registrations associated with the specified scope.
     /// If a service worker has been registered for the given scope, it gets the
-    /// list of 'CoreWebView2ServiceWorkerRegistration' objects otherwise returns
+    /// list of 'ICoreWebView2ServiceWorkerRegistration' objects otherwise returns
     /// empty list.
     ///
     /// If the service worker is registered with a 'scope' of '/app/' for an application
@@ -14567,16 +14603,15 @@ type
     /// script resides, for example, https://example.com/app/.
     ///
     /// Refer to the Host Name Canonicalization for
-    /// details on how provided 'scriptUri' normalization is performed. For example, 'HTTPS://münchen.de/'
-    /// will be normalized to 'https://www.xn--kfk.com' for comparison.
+    /// details on how provided 'scopeUri' normalization is performed. For example, 'HTTPS://münchen.de/'
+    /// will be normalized to 'https://xn--mnchen-3ya.de/' for comparison.
     ///
     /// This corresponds to the 'getRegistration' method of the 'ServiceWorkerContainer'
     /// object in the DOM which returns a Promise that resolves to a 'ServiceWorkerRegistration'
-    /// object. See the [MDN documentation]
-    /// (https://developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/getRegistration) for more information.
+    /// object. See the [MDN documentation](https://developer.mozilla.org/docs/Web/API/ServiceWorkerContainer/getRegistration) for more information.
     ///
-    /// If scopeUri is empty string or null or invalid, the completed handler immediately returns
-    /// 'E_INVALIDARG' and with a null pointer.
+    /// If 'scopeUri' is empty string or null or invalid, the 'GetServiceWorkerRegistrationsForScope' method returns
+    /// 'E_INVALIDARG'.
     /// </summary>
     function GetServiceWorkerRegistrationsForScope(ScopeUri: PWideChar;
                                                    const handler: ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler): HResult; stdcall;
@@ -14636,7 +14671,7 @@ type
     /// <summary>
     /// A string representing the URI of the origin where the worker is executing.
     ///
-    /// If a worker created with 'ScriptUri' set to https://example.com/worker.js, the origin
+    /// If a worker is created with 'ScriptUri' set to https://example.com/worker.js, the origin
     /// will be https://example.com/.
     ///
     /// Refer to the Host Name Canonicalization for
@@ -14678,7 +14713,7 @@ type
     /// A string representing the URI of the top-level document that the worker is associated with.
     ///
     /// If a worker is created with 'ScriptUri' set to https://example.com/worker.js, the top-level origin
-    /// is https://example.com/. If the same worker is created from a iframe at https://example.com/ which is hosted on
+    /// is https://example.com/. If the same worker is created from an iframe at https://example.com/ which is hosted on
     /// https://example2.com/, the top-level origin is https://example2.com/.
     ///
     /// Refer to the Host Name Canonicalization for
@@ -14696,17 +14731,16 @@ type
     function Get_TopLevelOrigin(out value: PWideChar): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'ServiceWorkerActivated' event.
-    /// Adds an event handler for the 'ServiceWorkerActivated' event.
-    ///
     /// This event is raised when a service worker is activated. A service worker is
     /// activated when its script has been successfully registered and it is ready to
     /// control the pages within the scope of the registration.
     ///
     /// This event is also raised when an updated version of a service worker reaches the active state.
-    /// In such a case, the existing CoreWebView2ServiceWorker object is destroying, and this event is
-    /// raised with a new CoreWebView2ServiceWorker object representing the updated service worker.
+    ///
+    /// In such a case, the existing 'ICoreWebView2ServiceWorker' object is being destroyed, and this event is
+    /// raised with a new 'ICoreWebView2ServiceWorker' object representing the updated service worker.
     /// The active service worker is the one that receives fetch and message events for the pages it controls.
-    /// See the [Service Worker](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/active)
+    /// See the [Service Worker](https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/active)
     /// documentation for more information.
     ///
     /// If you register for the 'ServiceWorkerActivated' event and the registration already
@@ -14722,8 +14756,8 @@ type
     function remove_ServiceWorkerActivated(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'Unregistering' event.
-    /// Add an event handler for the 'Unregistering' event that is raised when the worker registration is
-    /// unregistered using the JS api 'registration.unregister()'. See the
+    /// Raised when the worker registration is
+    /// unregistered using the JS API 'registration.unregister()'. See the
     /// [Unregister](https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/unregister)
     /// for more information.
     /// </summary>
@@ -14748,9 +14782,9 @@ type
     /// A string representing the Uri of the script that the worker is executing.
     ///
     /// The 'scriptUri' is a fully qualified URI, including the scheme, host, and path.
-    /// In contrast, the 'scriptURL' property of the 'Worker' object in the DOM returns the relative
+    /// In contrast, the 'scriptURL' property of the 'ServiceWorker' object in the DOM returns the relative
     /// URL of the script being executed by the worker. For more details on DOM API, see the
-    /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/Worker/scriptURL).
+    /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/ServiceWorker/scriptURL).
     ///
     /// Refer to the Host Name Canonicalization for
     /// details on how normalization is performed.
@@ -14765,11 +14799,10 @@ type
     function Get_ScriptUri(out value: PWideChar): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'Destroying' event.
-    /// Add an event handler for the 'Destroying' event that is raised when the
-    /// worker object is Destroying.
+    /// Raised when the worker object is being destroyed.
     ///
-    /// A worker object is Destroying when the worker script is terminated or when
-    /// the 'CoreWebView2ServiceWorker' object is Destroying.
+    /// A worker object is being destroyed when the worker script is terminated or when
+    /// the 'ICoreWebView2ServiceWorker' object is being destroyed.
     ///
     /// If the worker has already been destroyed before the event handler is registered,
     /// the handler will never be called.
@@ -14782,9 +14815,8 @@ type
     function remove_Destroying(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'WebMessageReceived' event.
-    /// Add an event handler for the 'WebMessageReceived' event.
-    /// 'WebMessageReceived' is fired, when the
-    /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting is set TRUE and the
+    /// 'WebMessageReceived' is fired when the
+    /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting is set to 'TRUE' and the
     /// worker runs 'self.chrome.webview.postMessage'. The 'postMessage' function
     /// is 'void postMessage(object)' where object is any object supported by JSON
     /// conversion.
@@ -14802,11 +14834,11 @@ type
     /// </summary>
     function remove_WebMessageReceived(token: EventRegistrationToken): HResult; stdcall;
     /// <summary>
-    /// Posts the specified webMessageAsJson to this worker.
+    /// Posts the specified 'webMessageAsJson' to this worker.
     /// The worker receives the message by subscribing to the 'message' event of the
     /// 'self.chrome.webview' of the worker.
     ///
-    /// '''cpp
+    /// '''javascript
     /// self.chrome.webview.addEventListener('message', handler)
     /// self.chrome.webview.removeEventListener('message', handler)
     /// '''
@@ -14816,40 +14848,31 @@ type
     /// 'ICoreWebView2Settings::IsWebMessageEnabled' settings must be 'TRUE' or
     /// the web message will not be sent. The 'data' property of the event arg
     /// is the 'webMessageAsJson' string parameter parsed as a JSON string into a
-    /// JS object. The 'source' property of the event arg is the path
-    /// to the worker script. The message is delivered asynchronously.
+    /// JS object. The 'source' property of the event arg is a reference to the 'self.chrome.webview' object.
+    /// The message is delivered asynchronously.
     /// If the worker is terminated or destroyed before the message is posted,
     /// the message is discarded.
-    /// Worker Javascript may subscribe and unsubscribe to the event
-    /// using the following code:
-    /// '''javascript
-    /// self.chrome.webview.addEventListener('message', handler)
-    /// self.chrome.webview.removeEventListener('message', handler)
-    /// '''
-    /// '''cpp
-    /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsJson',
-    /// 'ICoreWebView2Frame::PostWebMessageAsJson',
-    /// 'ICoreWebView2DedicatedWorker::PostWebMessageAsJson'.
-    /// '''
     ///
+    /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsJson',
+    /// 'ICoreWebView2Frame2::PostWebMessageAsJson',
+    /// 'ICoreWebView2DedicatedWorker::PostWebMessageAsJson'.
     ///
     /// \snippet ScenarioServiceWorkerPostMessage.cpp PostWebMessageAsJson
     /// </summary>
     function PostWebMessageAsJson(webMessageAsJson: PWideChar): HResult; stdcall;
     /// <summary>
     /// Posts a message that is a simple string rather than a JSON string
-    /// representation of a JavaScript object. This behaves exactly the same
+    /// representation of a JavaScript object. This behaves in exactly the same
     /// manner as 'PostWebMessageAsJson', but the 'data' property of the event
     /// arg of the 'self.chrome.webview' message is a string with the same
     /// value as 'webMessageAsString'.  Use this instead of
     /// 'PostWebMessageAsJson' if you want to communicate using simple strings
     /// rather than JSON objects. Please see 'PostWebMessageAsJson' for
     /// additional information.
-    /// '''cpp
-    /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsString'
-    /// 'ICoreWebView2Frame::PostWebMessageAsString',
+    ///
+    /// See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsString',
+    /// 'ICoreWebView2Frame2::PostWebMessageAsString',
     /// 'ICoreWebView2DedicatedWorker::PostWebMessageAsString'.
-    /// '''
     /// </summary>
     function PostWebMessageAsString(webMessageAsString: PWideChar): HResult; stdcall;
   end;
@@ -14969,8 +14992,6 @@ type
     ['{9B897103-D035-551F-892E-3E8F2916D03E}']
     /// <summary>
     /// Adds an event handler for the 'SharedWorkerCreated' event.
-    /// Add an event handler for the 'SharedWorkerCreated' event.
-    ///
     /// A SharedWorker is a specific type of worker that can be accessed from several
     /// browsing contexts, such as multiple windows, iframes, or even other workers.
     /// Unlike Dedicated Workers, which have their own separate global scope, SharedWorkers
@@ -15038,7 +15059,7 @@ type
     /// <summary>
     /// A string representing the URI of the origin where the worker is executing.
     ///
-    /// If a worker created with 'ScriptUri' set to https://example.com/worker.js, the origin
+    /// If a worker is created with 'ScriptUri' set to https://example.com/worker.js, the origin
     /// will be https://example.com/.
     ///
     /// Refer to the Host Name Canonicalization for
@@ -15052,13 +15073,13 @@ type
     /// A string representing the Uri of the script that the worker is executing.
     ///
     /// The 'scriptUri' is a fully qualified URI, including the scheme, host, and path.
-    /// In contrast, the 'scriptURL' property of the 'Worker' object in the DOM returns the relative
-    /// URL of the script being executed by the worker. For more details on DOM API, see the
-    /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/Worker/scriptURL).
+    /// In contrast, the script URL passed to the 'SharedWorker' constructor in the DOM can be
+    /// relative. For more details on DOM API, see the
+    /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/SharedWorker/SharedWorker).
     ///
     /// Refer to the Host Name Canonicalization for
     /// details on how normalization is performed.
-    /// The same process applies to the 'scriptURL' when a worker is created from DOM API.
+    /// The same process applies to the script URL when a worker is created from DOM API.
     /// The 'scriptUri' property reflects this normalization, ensuring that the URL is standardized. For example,
     /// 'HTTPS://EXAMPLE.COM/worker.js' is canonicalized to 'https://example.com/worker.js';
     /// 'https://bücher.de/worker.js' is canonicalized to 'https://xn--bcher-kva.de/worker.js'.
@@ -15071,7 +15092,7 @@ type
     /// A string representing the URI of the top-level document that the worker is associated with.
     ///
     /// If a worker is created with 'ScriptUri' set to https://example.com/worker.js, the top-level origin
-    /// is https://example.com/. If the same worker is created from a iframe at https://example.com/ which is hosted on
+    /// is https://example.com/. If the same worker is created from an iframe at https://example.com/ which is hosted on
     /// https://example2.com/, the top-level origin is https://example2.com/.
     ///
     /// Refer to the Host Name Canonicalization for
@@ -15089,11 +15110,10 @@ type
     function Get_TopLevelOrigin(out value: PWideChar): HResult; stdcall;
     /// <summary>
     /// Adds an event handler for the 'Destroying' event.
-    /// Add an event handler for the 'Destroying' event that is raised when the
-    /// worker object is Destroying.
+    /// Raised when the worker object is being destroyed.
     ///
-    /// A worker object is Destroying when the worker script is terminated or when
-    /// the 'CoreWebView2SharedWorker' object is Destroying.
+    /// A worker object is being destroyed when the worker script is terminated or when
+    /// the 'ICoreWebView2SharedWorker' object is being destroyed.
     ///
     /// If the worker has already been destroyed before the event handler is registered,
     /// the handler will never be called.
@@ -15250,12 +15270,12 @@ type
     /// It will take effect immediately after setting.
     /// The default value is 'FALSE'.
     /// This property has the same value as
-    /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled', and changing one will
-    /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-    /// will share the same value for this property, so for the 'CoreWebView2's
+    /// 'ICoreWebView2Profile6::IsPasswordAutosaveEnabled', and changing one will
+    /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+    /// will share the same value for this property, so for the 'ICoreWebView2's
     /// with the same profile, their
-    /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled' and
-    /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
+    /// 'ICoreWebView2Settings4::IsPasswordAutosaveEnabled' and
+    /// 'ICoreWebView2Profile6::IsPasswordAutosaveEnabled' will always have the same
     /// value.
     ///
     /// \snippet SettingsComponent.cpp PasswordAutosaveEnabled
@@ -15275,12 +15295,12 @@ type
     /// It will take effect immediately after setting.
     /// The default value is 'TRUE'.
     /// This property has the same value as
-    /// 'CoreWebView2Profile.IsGeneralAutofillEnabled', and changing one will
-    /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-    /// will share the same value for this property, so for the 'CoreWebView2's
+    /// 'ICoreWebView2Profile6::IsGeneralAutofillEnabled', and changing one will
+    /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+    /// will share the same value for this property, so for the 'ICoreWebView2's
     /// with the same profile, their
-    /// 'CoreWebView2Settings.IsGeneralAutofillEnabled' and
-    /// 'CoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
+    /// 'ICoreWebView2Settings4::IsGeneralAutofillEnabled' and
+    /// 'ICoreWebView2Profile6::IsGeneralAutofillEnabled' will always have the same
     /// value.
     ///
     /// \snippet SettingsComponent.cpp GeneralAutofillEnabled
@@ -15335,6 +15355,10 @@ type
   ICoreWebView2Settings6 = interface(ICoreWebView2Settings5)
     ['{11CB3ACD-9BC8-43B8-83BF-F40753714F87}']
     /// <summary>
+    /// Get the 'IsSwipeNavigationEnabled' property
+    /// </summary>
+    function Get_IsSwipeNavigationEnabled(out value: Integer): HResult; stdcall;
+    /// <summary>
     /// The 'IsSwipeNavigationEnabled' property enables or disables the ability of the
     /// end user to use swiping gesture on touch input enabled devices to
     /// navigate in WebView2. It defaults to 'TRUE'.
@@ -15343,7 +15367,7 @@ type
     /// 1. Swiping left and right to navigate forward and backward is always configured.
     /// 2. Swiping down to refresh is off by default and not exposed via our API currently,
     /// it requires the "--pull-to-refresh" option to be included in the additional browser
-    /// arguments to be configured. (See put_AdditionalBrowserArguments.)
+    /// arguments to be configured. (See 'ICoreWebView2EnvironmentOptions::put_AdditionalBrowserArguments'.)
     ///
     /// When set to 'FALSE', the end user cannot swipe to navigate or pull to refresh.
     /// This API only affects the overscrolling navigation functionality and has no
@@ -15354,10 +15378,6 @@ type
     /// next navigation.
     ///
     /// \snippet SettingsComponent.cpp ToggleSwipeNavigationEnabled
-    /// </summary>
-    function Get_IsSwipeNavigationEnabled(out value: Integer): HResult; stdcall;
-    /// <summary>
-    /// Set the 'IsSwipeNavigationEnabled' property
     /// </summary>
     function Set_IsSwipeNavigationEnabled(value: Integer): HResult; stdcall;
   end;
@@ -15371,14 +15391,14 @@ type
   ICoreWebView2Settings7 = interface(ICoreWebView2Settings6)
     ['{488DC902-35EF-42D2-BC7D-94B65C4BC49C}']
     /// <summary>
-    /// 'HiddenPdfToolbarItems' is used to customize the PDF toolbar items. By default, it is COREWEBVIEW2_PDF_TOOLBAR_ITEMS_NONE and so it displays all of the items.
-    /// Changes to this property apply to all CoreWebView2s in the same environment and using the same profile.
-    /// Changes to this setting apply only after the next navigation.
-    /// \snippet SettingsComponent.cpp ToggleHidePdfToolbarItems
+    /// Get the 'HiddenPdfToolbarItems' property.
     /// </summary>
     function Get_HiddenPdfToolbarItems(out value: COREWEBVIEW2_PDF_TOOLBAR_ITEMS): HResult; stdcall;
     /// <summary>
-    /// Set the 'HiddenPdfToolbarItems' property.
+    /// 'HiddenPdfToolbarItems' is used to customize the PDF toolbar items. By default, it is 'COREWEBVIEW2_PDF_TOOLBAR_ITEMS_NONE' and so it displays all of the items.
+    /// Changes to this property apply to all 'ICoreWebView2's in the same environment and using the same profile.
+    /// Changes to this setting apply only after the next navigation.
+    /// \snippet SettingsComponent.cpp ToggleHidePdfToolbarItems
     /// </summary>
     function Set_HiddenPdfToolbarItems(value: COREWEBVIEW2_PDF_TOOLBAR_ITEMS): HResult; stdcall;
   end;
@@ -15392,21 +15412,25 @@ type
   ICoreWebView2Settings8 = interface(ICoreWebView2Settings7)
     ['{9E6B0E8F-86AD-4E81-8147-A9B5EDB68650}']
     /// <summary>
+    /// Gets the 'IsReputationCheckingRequired' property.
+    /// </summary>
+    function Get_IsReputationCheckingRequired(out value: Integer): HResult; stdcall;
+    /// <summary>
     /// SmartScreen helps webviews identify reported phishing and malware websites
     /// and also helps users make informed decisions about downloads.
     /// 'IsReputationCheckingRequired' is used to control whether SmartScreen
-    /// enabled or not. SmartScreen is enabled or disabled for all CoreWebView2s
+    /// is enabled or not. SmartScreen is enabled or disabled for all 'ICoreWebView2's
     /// using the same user data folder. If
-    /// CoreWebView2Setting.IsReputationCheckingRequired is true for any
-    /// CoreWebView2 using the same user data folder, then SmartScreen is enabled.
-    /// If CoreWebView2Setting.IsReputationCheckingRequired is false for all
-    /// CoreWebView2 using the same user data folder, then SmartScreen is
+    /// 'ICoreWebView2Settings8::IsReputationCheckingRequired' is 'TRUE' for any
+    /// 'ICoreWebView2' using the same user data folder, then SmartScreen is enabled.
+    /// If 'ICoreWebView2Settings8::IsReputationCheckingRequired' is 'FALSE' for all
+    /// 'ICoreWebView2' using the same user data folder, then SmartScreen is
     /// disabled. When it is changed, the change will be applied to all WebViews
     /// using the same user data folder on the next navigation or download. The
-    /// default value for 'IsReputationCheckingRequired' is true. If the newly
-    /// created CoreWebview2 does not set SmartScreen to false, when
-    /// navigating(Such as Navigate(), LoadDataUrl(), ExecuteScript(), etc.), the
-    /// default value will be applied to all CoreWebview2 using the same user data
+    /// default value for 'IsReputationCheckingRequired' is 'TRUE'. If the newly
+    /// created 'ICoreWebView2' does not set SmartScreen to 'FALSE', when
+    /// navigating (such as 'Navigate', 'ExecuteScript', etc.), the
+    /// default value will be applied to all 'ICoreWebView2' using the same user data
     /// folder.
     /// SmartScreen of WebView2 apps can be controlled by Windows system setting
     /// "SmartScreen for Microsoft Edge", specially, for WebView2 in Windows
@@ -15417,21 +15441,15 @@ type
     /// regardless of the 'IsReputationCheckingRequired' value set in WebView2 apps.
     /// In other words, under this circumstance the value of
     /// 'IsReputationCheckingRequired' will be saved but overridden by system setting.
-    /// Upon re-enabling the Windows setting, the CoreWebview2 will reference the
+    /// Upon re-enabling the Windows setting, the 'ICoreWebView2' will reference the
     /// 'IsReputationCheckingRequired' to determine the SmartScreen status.
     /// \snippet SettingsComponent.cpp ToggleSmartScreen
-    /// </summary>
-    function Get_IsReputationCheckingRequired(out value: Integer): HResult; stdcall;
-    /// <summary>
-    /// Sets whether this webview2 instance needs SmartScreen protection for its content.
-    /// Set the 'IsReputationCheckingRequired' property.
     /// </summary>
     function Set_IsReputationCheckingRequired(value: Integer): HResult; stdcall;
   end;
 
   /// <summary>
-  /// A continuation of the ICoreWebView2Settings interface to manage non-client
-  /// regions.
+  /// A continuation of the ICoreWebView2Settings interface to manage non-client region support.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings9">See the ICoreWebView2Settings9 article.</see></para>
@@ -15526,15 +15544,15 @@ type
     /// it detects drag. This event's args expose the data WebView2 uses to call
     /// DoDragDrop to allow users to implement their own drag logic and override
     /// WebView2's.
-    /// Handlers of this event must set the 'Handled' event to true in order to
+    /// Handlers of this event must set the 'Handled' property to 'TRUE' in order to
     /// override WebView2's default logic. When invoking drag logic asynchronously
     /// using a deferral, handlers must take care to follow these steps in order:
     ///   * Invoke asynchronous drag logic
-    ///   * Set the event args 'Handled' property true
+    ///   * Set the event args 'Handled' property to 'TRUE'
     ///   * Complete the deferral
     /// In the asynchronous case, WebView2 decides whether or not to invoke its
     /// default drag logic when the deferral completes. So the event args'
-    /// 'Handled' property must be true when the deferral is completed.
+    /// 'Handled' property must be 'TRUE' when the deferral is completed.
     /// \snippet ScenarioDragDropOverride.cpp DragStarting
     /// </summary>
     /// <remarks>
@@ -15601,7 +15619,7 @@ type
     function Get_Position(out value: tagPOINT): HResult; stdcall;
     /// <summary>
     /// Returns an 'ICoreWebView2Deferral' object. Use this operation to complete
-    /// the CoreWebView2DragStartingEventArgs.
+    /// the 'ICoreWebView2DragStartingEventArgs'.
     ///
     /// Until the deferral is completed, subsequent attempts to initiate drag
     /// in the WebView2 will fail and if the cursor was changed as part of
@@ -15686,8 +15704,8 @@ type
   end;
 
   /// <summary>
-  /// Interface that provides methods related to the environment settings of CoreWebView2.
-  /// This interface allows for the creation of new 'FindOptions' objects.
+  /// Interface that provides methods related to the environment settings of 'ICoreWebView2'.
+  /// This interface allows for the creation of new 'ICoreWebView2FindOptions' objects.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment15">See the ICoreWebView2Environment15 article.</see></para>
@@ -15695,15 +15713,15 @@ type
   ICoreWebView2Environment15 = interface(ICoreWebView2Environment14)
     ['{2AC5EBFB-E654-5961-A667-7971885C7B27}']
     /// <summary>
-    /// Creates a new instance of a CoreWebView2FindOptions object.
+    /// Creates a new instance of an 'ICoreWebView2FindOptions' object.
     /// This find options object can be used to define parameters for a find session.
-    /// Returns the newly created FindOptions object.
+    /// Returns the newly created 'ICoreWebView2FindOptions' object.
     /// </summary>
     function CreateFindOptions(out value: ICoreWebView2FindOptions): HResult; stdcall;
   end;
 
   /// <summary>
-  /// Extension of WebMessageReceivedEventArgs to provide access to additional
+  /// Extension of 'ICoreWebView2WebMessageReceivedEventArgs' to provide access to additional
   /// WebMessage objects.
   /// </summary>
   /// <remarks>

@@ -11,8 +11,8 @@ uses
 
 type
   /// <summary>
-  /// Represents a collection of ContextMenuItem objects. Used to get, remove and add
-  /// ContextMenuItem objects at the specified index.
+  /// Represents a collection of 'ICoreWebView2ContextMenuItem' objects. Used to get, remove and add
+  /// 'ICoreWebView2ContextMenuItem' objects at the specified index.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection">See the ICoreWebView2ContextMenuItemCollection article.</see></para>
@@ -29,14 +29,14 @@ type
       constructor Create(const aBaseIntf : ICoreWebView2ContextMenuItemCollection); reintroduce;
       destructor  Destroy; override;
       /// <summary>
-      /// Removes the 'ContextMenuItem' at the specified index.
+      /// Removes the 'ICoreWebView2ContextMenuItem' at the specified index.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection#removevalueatindex">See the ICoreWebView2ContextMenuItemCollection article.</see></para>
       /// </remarks>
       function    RemoveValueAtIndex(index: cardinal): boolean;
       /// <summary>
-      /// Inserts the 'ContextMenuItem' at the specified index.
+      /// Inserts the 'ICoreWebView2ContextMenuItem' at the specified index.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection#insertvalueatindex">See the ICoreWebView2ContextMenuItemCollection article.</see></para>
@@ -82,14 +82,14 @@ type
       /// </summary>
       property BaseIntf              : ICoreWebView2ContextMenuItemCollection       read FBaseIntf;
       /// <summary>
-      /// Gets the number of 'ContextMenuItem' objects contained in the 'ContextMenuItemCollection'.
+      /// Gets the number of 'ICoreWebView2ContextMenuItem' objects contained in the 'ICoreWebView2ContextMenuItemCollection'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection#get_count">See the ICoreWebView2ContextMenuItemCollection article.</see></para>
       /// </remarks>
       property Count                 : cardinal                                     read GetCount;
       /// <summary>
-      /// Gets the 'ContextMenuItem' at the specified index.
+      /// Gets the 'ICoreWebView2ContextMenuItem' at the specified index.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection#getvalueatindex">See the ICoreWebView2ContextMenuItemCollection article.</see></para>

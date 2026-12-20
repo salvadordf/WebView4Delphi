@@ -115,7 +115,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Controls if running JavaScript is enabled in all future navigations in the WebView. This only affects scripts in the document. Scripts injected with 'ExecuteScript' runs even if script is disabled. The default value is 'TRUE'.
+ Controls if running JavaScript is enabled in all future navigations in the WebView. This only affects scripts in the document. Scripts injected with 'ExecuteScript' run even if script is disabled. The default value is 'TRUE'.
 
 <p>\snippet SettingsComponent.cpp IsScriptEnabled </p>
 <h6 class="description_section">Attributes</h6>
@@ -164,7 +164,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- 'AreDefaultScriptDialogsEnabled' is used when loading a new HTML document. If set to 'FALSE', WebView2 does not render the default JavaScript dialog box (Specifically those displayed by the JavaScript alert, confirm, prompt functions and 'beforeunload' event). Instead, if an event handler is set using 'add_ScriptDialogOpening', WebView sends an event that contains all of the information for the dialog and allow the host app to show a custom UI. The default value is 'TRUE'. </p>
+ 'AreDefaultScriptDialogsEnabled' is used when loading a new HTML document. If set to 'FALSE', WebView2 does not render the default JavaScript dialog box (Specifically those displayed by the JavaScript alert, confirm, prompt functions and 'beforeunload' event). Instead, if an event handler is set using 'add_ScriptDialogOpening', WebView sends an event that contains all of the information for the dialog and allows the host app to show a custom UI. The default value is 'TRUE'. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">

@@ -17,7 +17,7 @@ uses
 type
   /// <summary>
   /// <para>This class is a ICoreWebView2ControllerOptions wrapper.</para>
-  /// <para>ICoreWebView2ControllerOptions is used to manage profile options that created by 'CreateCoreWebView2ControllerOptions'.</para>
+  /// <para>ICoreWebView2ControllerOptions is used to manage profile options that are created by 'CreateCoreWebView2ControllerOptions'.</para>
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions">See the ICoreWebView2ControllerOptions article.</see></para>
@@ -86,17 +86,37 @@ type
       /// The intended locale value is in the format of
       /// BCP 47 Language Tags. More information can be found from
       /// [IETF BCP47](https://www.ietf.org/rfc/bcp/bcp47.html).</para>
-      /// <para>This property sets the locale for a CoreWebView2Environment used to create the
-      /// WebView2ControllerOptions object, which is passed as a parameter in
+      ///
+      /// <para>This property sets the locale for an 'ICoreWebView2Environment' used to create the
+      /// 'ICoreWebView2ControllerOptions' object, which is passed as a parameter in
       /// 'CreateCoreWebView2ControllerWithOptions'.</para>
+      ///
       /// <para>Changes to the ScriptLocale property apply to renderer processes created after
       /// the change. Any existing renderer processes will continue to use the previous
-      /// ScriptLocale value. To ensure changes are applied to all renderer process,
-      /// close and restart the CoreWebView2Environment and all associated WebView2 objects.</para>
+      /// ScriptLocale value. To ensure changes are applied to all renderer processes,
+      /// close and restart the 'ICoreWebView2Environment' and all associated WebView2 objects.</para>
+      ///
       /// <para>The default value for ScriptLocale will depend on the WebView2 language
       /// and OS region. If the language portions of the WebView2 language and OS region
       /// match, then it will use the OS region. Otherwise, it will use the WebView2
       /// language.</para>
+      /// <code>
+      /// | OS Region | WebView2 Language | Default WebView2 ScriptLocale |
+      /// |-----------|-------------------|-------------------------------|
+      /// | en-GB     | en-US             | en-GB                         |
+      /// | es-MX     | en-US             | en-US                         |
+      /// | en-US     | en-GB             | en-US                         |
+      /// </code>
+      /// <para>You can set the ScriptLocale to the empty string to get the default ScriptLocale value.</para>
+      ///
+      /// <para>Use OS specific APIs to determine the OS region to use with this property
+      /// if you want to match the OS. For example:</para>
+      ///
+      /// Win32 C++:
+      /// <code>
+      ///   wchar_t osLocale[LOCALE_NAME_MAX_LENGTH] = {0};
+      ///   GetUserDefaultLocaleName(osLocale, LOCALE_NAME_MAX_LENGTH);
+      /// </code>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions2#get_scriptlocale">See the ICoreWebView2ControllerOptions2 article.</see></para>
@@ -107,13 +127,13 @@ type
       /// preventing a white flash that can occur while WebView2 is loading when
       /// the background color is set to something other than white. With early
       /// initialization, the color remains consistent from the start. After
-      /// initialization, 'CoreWebView2Controller.DefaultBackgroundColor' will return the value set using this API.</para>
+      /// initialization, 'ICoreWebView2Controller2.DefaultBackgroundColor' will return the value set using this API.</para>
       ///
-      /// <para>The 'CoreWebView2Controller.DefaultBackgroundColor' can be set via the WEBVIEW2_DEFAULT_BACKGROUND_COLOR environment variable,
+      /// <para>The 'ICoreWebView2Controller2.DefaultBackgroundColor' can be set via the WEBVIEW2_DEFAULT_BACKGROUND_COLOR environment variable,
       /// which will remain supported for cases where this solution is being used.
       /// It is encouraged to transition away from the environment variable and use this API solution to
-      /// apply the property. It is important to highlight that when set, the enviroment variable overrides
-      /// ControllerOptions::DefaultBackgroundColor and becomes the initial value of Controller::DefaultBackgroundColor.</para>
+      /// apply the property. It is important to highlight that when set, the environment variable overrides
+      /// 'ICoreWebView2ControllerOptions3.DefaultBackgroundColor' and becomes the initial value of ICoreWebView2Controller2.DefaultBackgroundColor.</para>
       ///
       /// <para>The 'DefaultBackgroundColor' is the color that renders underneath all web
       /// content. This means WebView2 renders this color when there is no web
@@ -133,9 +153,9 @@ type
       /// <summary>
       /// <para>'AllowHostInputProcessing' property is to enable/disable input passing through
       /// the app before being delivered to the WebView2. This property is only applicable
-      /// to controllers created with 'CoreWebView2Environment.CreateCoreWebView2ControllerAsync' and not
-      /// composition controllers created with 'CoreWebView2Environment.CreateCoreWebView2CompositionControllerAsync'.
-      /// By default the value is 'FALSE'.</para>
+      /// to controllers created with
+      /// 'ICoreWebView2Environment.CreateCoreWebView2Controller' and not composition controllers created with 'ICoreWebView2Environment3.CreateCoreWebView2CompositionController'.</para>
+      /// <para>By default the value is 'FALSE'.</para>
       /// <para>Setting this property has no effect when using visual hosting.</para>
       /// </summary>
       /// <remarks>

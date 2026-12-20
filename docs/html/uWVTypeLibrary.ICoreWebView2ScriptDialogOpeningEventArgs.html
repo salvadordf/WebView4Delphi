@@ -114,7 +114,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- The host may run this to respond with **OK** to 'confirm', 'prompt', and 'beforeunload' dialogs. Do not run this method to indicate cancel. From JavaScript, this means that the 'confirm' and 'beforeunload' function returns 'TRUE' if 'Accept' is run. And for the prompt function it returns the value of 'ResultText' if 'Accept' is run and otherwise returns 'FALSE'. </p>
+ The host may run this to respond with **OK** to 'confirm', 'prompt', and 'beforeunload' dialogs. Do not run this method to indicate cancel. From JavaScript, this means that the 'confirm' and 'beforeunload' function returns 'TRUE' if 'Accept' is run. And for the prompt function it returns the value of 'ResultText' if 'Accept' is run and otherwise returns 'null'. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">
@@ -136,7 +136,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- The return value from the JavaScript prompt function if 'Accept' is run. This value is ignored for dialog kinds other than prompt. If 'Accept' is not run, this value is ignored and 'FALSE' is returned from prompt.
+ The return value from the JavaScript prompt function if 'Accept' is run. This value is ignored for dialog kinds other than prompt. If 'Accept' is not run, this value is ignored and 'null' is returned from prompt.
 
 <p>The caller must free the returned string with 'CoTaskMemFree'. See [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings). </p>
 </td></tr>

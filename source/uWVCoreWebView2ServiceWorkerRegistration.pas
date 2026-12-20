@@ -78,7 +78,7 @@ type
       /// <summary>
       /// <para>A string representing the URI of the origin where the worker is executing.</para>
       ///
-      /// <para>If a worker created with 'ScriptUri' set to https://example.com/worker.js, the origin
+      /// <para>If a worker is created with 'ScriptUri' set to https://example.com/worker.js, the origin
       /// will be https://example.com/.</para>
       ///
       /// <para>Refer to the Host Name Canonicalization for
@@ -114,7 +114,7 @@ type
       /// <para>A string representing the URI of the top-level document that the worker is associated with.</para>
       ///
       /// <para>If a worker is created with 'ScriptUri' set to https://example.com/worker.js, the top-level origin
-      /// is https://example.com/. If the same worker is created from a iframe at https://example.com/ which is hosted on
+      /// is https://example.com/. If the same worker is created from an iframe at https://example.com/ which is hosted on
       /// https://example2.com/, the top-level origin is https://example2.com/.</para>
       ///
       /// <para>Refer to the Host Name Canonicalization for

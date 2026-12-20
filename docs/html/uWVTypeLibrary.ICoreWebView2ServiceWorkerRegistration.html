@@ -94,7 +94,7 @@ body { margin: 0.5em; }
 <p>
  A string representing the URI of the origin where the worker is executing.
 
-<p>If a worker created with 'ScriptUri' set to <a href="https://example.com/worker.js">https://example.com/worker.js</a>, the origin will be <a href="https://example.com/">https://example.com/</a>.
+<p>If a worker is created with 'ScriptUri' set to <a href="https://example.com/worker.js">https://example.com/worker.js</a>, the origin will be <a href="https://example.com/">https://example.com/</a>.
 
 <p>Refer to the Host Name Canonicalization for details on how normalization is performed.
 
@@ -128,7 +128,7 @@ body { margin: 0.5em; }
 <p>
  A string representing the URI of the top-level document that the worker is associated with.
 
-<p>If a worker is created with 'ScriptUri' set to <a href="https://example.com/worker.js">https://example.com/worker.js</a>, the top-level origin is <a href="https://example.com/">https://example.com/</a>. If the same worker is created from a iframe at <a href="https://example.com/">https://example.com/</a> which is hosted on <a href="https://example2.com/">https://example2.com/</a>, the top-level origin is <a href="https://example2.com/">https://example2.com/</a>.
+<p>If a worker is created with 'ScriptUri' set to <a href="https://example.com/worker.js">https://example.com/worker.js</a>, the top-level origin is <a href="https://example.com/">https://example.com/</a>. If the same worker is created from an iframe at <a href="https://example.com/">https://example.com/</a> which is hosted on <a href="https://example2.com/">https://example2.com/</a>, the top-level origin is <a href="https://example2.com/">https://example2.com/</a>.
 
 <p>Refer to the Host Name Canonicalization for details on how normalization is performed.
 
@@ -146,11 +146,11 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Adds an event handler for the 'ServiceWorkerActivated' event. Adds an event handler for the 'ServiceWorkerActivated' event.
+ Adds an event handler for the 'ServiceWorkerActivated' event. This event is raised when a service worker is activated. A service worker is activated when its script has been successfully registered and it is ready to control the pages within the scope of the registration.
 
-<p>This event is raised when a service worker is activated. A service worker is activated when its script has been successfully registered and it is ready to control the pages within the scope of the registration.
+<p>This event is also raised when an updated version of a service worker reaches the active state.
 
-<p>This event is also raised when an updated version of a service worker reaches the active state. In such a case, the existing CoreWebView2ServiceWorker object is destroying, and this event is raised with a new CoreWebView2ServiceWorker object representing the updated service worker. The active service worker is the one that receives fetch and message events for the pages it controls. See the [Service Worker](<a href="https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/active">https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/active</a>) documentation for more information.
+<p>In such a case, the existing 'ICoreWebView2ServiceWorker' object is being destroyed, and this event is raised with a new 'ICoreWebView2ServiceWorker' object representing the updated service worker. The active service worker is the one that receives fetch and message events for the pages it controls. See the [Service Worker](<a href="https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/active">https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/active</a>) documentation for more information.
 
 <p>If you register for the 'ServiceWorkerActivated' event and the registration already has an active worker, the event handler is not called immediately. Instead, it waits for the next activation event to occur. Therefore, you should first check if an active service worker is running by using the 'ActiveServiceWorker' property. </p>
 </td></tr>
@@ -172,7 +172,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Adds an event handler for the 'Unregistering' event. Add an event handler for the 'Unregistering' event that is raised when the worker registration is unregistered using the JS api 'registration.unregister()'. See the [Unregister](<a href="https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/unregister">https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/unregister</a>) for more information. </p>
+ Adds an event handler for the 'Unregistering' event. Raised when the worker registration is unregistered using the JS API 'registration.unregister()'. See the [Unregister](<a href="https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/unregister">https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/unregister</a>) for more information. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">

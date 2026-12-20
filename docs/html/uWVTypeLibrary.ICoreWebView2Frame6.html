@@ -58,7 +58,7 @@ body { margin: 0.5em; }
 <p>
  Adds an event handler for the 'ScreenCaptureStarting' event. Add an event handler for the 'ScreenCaptureStarting' event. 'ScreenCaptureStarting' is raised when content in an iframe or any of its descendant iframes requests permission to use the Screen Capture API from getDisplayMedia().
 
-<p>This relates to the 'ScreenCaptureStarting' event on the 'CoreWebView2'. Both these events will be raised in the case of an iframe requesting screen capture. The 'CoreWebView2Frame''s event handlers will be invoked before the event handlers on the 'CoreWebView2'. If the 'Handled' property of the 'ScreenCaptureStartingEventArgs' is set to TRUE within the'CoreWebView2Frame' event handler, then the event will not be raised on the 'CoreWebView2', and its event handlers will not be invoked.
+<p>This relates to the 'ScreenCaptureStarting' event on the 'ICoreWebView2'. Both these events will be raised in the case of an iframe requesting screen capture. The 'ICoreWebView2Frame''s event handlers will be invoked before the event handlers on the 'ICoreWebView2'. If the 'Handled' property of the 'ICoreWebView2ScreenCaptureStartingEventArgs' is set to TRUE within the'ICoreWebView2Frame' event handler, then the event will not be raised on the 'ICoreWebView2', and its event handlers will not be invoked.
 
 <p>\snippet ScenarioScreenCapture.cpp ScreenCaptureStarting1 </p>
 <h6 class="description_section">Attributes</h6>

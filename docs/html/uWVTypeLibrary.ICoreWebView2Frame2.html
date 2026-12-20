@@ -96,9 +96,9 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Add an event handler for the 'NavigationStarting' event. A frame navigation will raise a 'NavigationStarting' event and a 'CoreWebView2.FrameNavigationStarting' event. All of the 'FrameNavigationStarting' event handlers for the current frame will be run before the 'NavigationStarting' event handlers. All of the event handlers share a common 'NavigationStartingEventArgs' object. Whichever event handler is last to change the 'NavigationStartingEventArgs.Cancel' property will decide if the frame navigation will be cancelled. Redirects raise this event as well, and the navigation id is the same as the original one.
+ Add an event handler for the 'NavigationStarting' event. A frame navigation will raise a 'NavigationStarting' event and an 'ICoreWebView2::add_FrameNavigationStarting' event. All of the 'FrameNavigationStarting' event handlers for the current frame will be run before the 'NavigationStarting' event handlers. All of the event handlers share a common 'ICoreWebView2NavigationStartingEventArgs' object. Whichever event handler is last to change the 'ICoreWebView2NavigationStartingEventArgs::put_Cancel' property will decide if the frame navigation will be cancelled. Redirects raise this event as well, and the navigation id is the same as the original one.
 
-<p>Navigations will be blocked until all 'NavigationStarting' and 'CoreWebView2.FrameNavigationStarting' event handlers return. </p>
+<p>Navigations will be blocked until all 'NavigationStarting' and 'ICoreWebView2::add_FrameNavigationStarting' event handlers return. </p>
 <h6 class="description_section">Attributes</h6>
 <dl class="attributes">
   <dt>GUID['{7A6A5834-D185-4DBF-B63F-4A9BC43107D4}']</dt>
@@ -143,7 +143,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Add an event handler for the 'NavigationCompleted' event. 'NavigationCompleted' runs when the CoreWebView2Frame has completely loaded (concurrently when 'body.onload' runs) or loading stopped with error. </p>
+ Add an event handler for the 'NavigationCompleted' event. 'NavigationCompleted' runs when the 'ICoreWebView2Frame' has completely loaded (concurrently when 'body.onload' runs) or loading stopped with error. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">
@@ -183,7 +183,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Run JavaScript code from the javascript parameter in the current frame. The result of evaluating the provided JavaScript is passed to the completion handler. The result value is a JSON encoded string. If the result is undefined, contains a reference cycle, or otherwise is not able to be encoded into JSON, then the result is considered to be null, which is encoded in JSON as the string &quot;null&quot;.
+ Run JavaScript code from the 'javaScript' parameter in the current frame. The result of evaluating the provided JavaScript is passed to the completion handler. The result value is a JSON encoded string. If the result is undefined, contains a reference cycle, or otherwise is not able to be encoded into JSON, then the result is considered to be null, which is encoded in JSON as the string &quot;null&quot;.
 
 <p>\&gt; [!NOTE]\n\&gt; A function that has no explicit return value returns undefined. If the script that was run throws an unhandled exception, then the result is also &quot;null&quot;. This method is applied asynchronously. If the method is run before 'ContentLoading', the script will not be executed and the string &quot;null&quot; will be returned. This operation executes the script even if 'ICoreWebView2Settings::IsScriptEnabled' is set to 'FALSE'.
 
@@ -197,11 +197,11 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Posts the specified webMessage to the frame. The frame receives the message by subscribing to the 'message' event of the 'window.chrome.webview' of the frame document.
+ Posts the specified 'webMessageAsJson' to the frame. The frame receives the message by subscribing to the 'message' event of the 'window.chrome.webview' of the frame document.
 
-<p>'''cpp window.chrome.webview.addEventListener('message', handler) window.chrome.webview.removeEventListener('message', handler) '''
+<p>'''javascript window.chrome.webview.addEventListener('message', handler) window.chrome.webview.removeEventListener('message', handler) '''
 
-<p>The event args is an instances of 'MessageEvent'. The 'ICoreWebView2Settings::IsWebMessageEnabled' setting must be 'TRUE' or the message will not be sent. The 'data' property of the event args is the 'webMessage' string parameter parsed as a JSON string into a JavaScript object. The 'source' property of the event args is a reference to the 'window.chrome.webview' object. For information about sending messages from the HTML document in the WebView to the host, navigate to [add_WebMessageReceived](/microsoft-edge/webview2/reference/win32/icorewebview2#add_webmessagereceived). The message is delivered asynchronously. If a navigation occurs before the message is posted to the page, the message is discarded. </p>
+<p>The event args is an instance of 'MessageEvent'. The 'ICoreWebView2Settings::IsWebMessageEnabled' setting must be 'TRUE' or the message will not be sent. The 'data' property of the event args is the 'webMessageAsJson' string parameter parsed as a JSON string into a JavaScript object. The 'source' property of the event args is a reference to the 'window.chrome.webview' object. For information about sending messages from the HTML document in the WebView to the host, navigate to [add_WebMessageReceived](/microsoft-edge/webview2/reference/win32/icorewebview2#add_webmessagereceived). The message is delivered asynchronously. If a navigation occurs before the message is posted to the page, the message is discarded. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">

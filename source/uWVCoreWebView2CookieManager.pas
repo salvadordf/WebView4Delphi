@@ -11,7 +11,7 @@ uses
 
 type
   /// <summary>
-  /// Creates, adds or updates, gets, or or view the cookies. The changes would
+  /// Creates, adds or updates, gets, or views the cookies. The changes would
   /// apply to the context of the user profile. That is, other WebViews under the
   /// same user profile could be affected.
   /// </summary>

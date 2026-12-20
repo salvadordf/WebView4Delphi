@@ -216,7 +216,7 @@ type
   end;
 
   /// <summary>
-  /// Receives GotFocus and LostFocus events.
+  /// Receives 'GotFocus' and 'LostFocus' events.
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2focuschangedeventhandler">See the ICoreWebView2FocusChangedEventHandler article.</see></para>

@@ -70,7 +70,7 @@ type
       /// 'Read' runs until all data is exhausted).</para>
       /// <para>When providing the response data, you should consider relevant HTTP
       /// request headers just like an HTTP server would do. For example, if the
-      /// request was for a video resource in a HTML video element, the request may
+      /// request was for a video resource in an HTML video element, the request may
       /// contain the [Range](https://developer.mozilla.org/docs/Web/HTTP/Headers/Range)
       /// header to request only a part of the video that is streaming. In this
       /// case, your response stream should be only the portion of the video

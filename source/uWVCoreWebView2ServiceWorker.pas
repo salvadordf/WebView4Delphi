@@ -52,7 +52,7 @@ type
       /// <param name="aBrowserComponent">The TWVBrowserBase instance.</param>
       function    AddAllBrowserEvents(const aBrowserComponent : TComponent) : boolean;
       /// <summary>
-      /// <para>Posts the specified webMessageAsJson to this worker.</para>
+      /// <para>Posts the specified aWebMessageAsJson to this worker.</para>
       /// <para>The worker receives the message by subscribing to the 'message' event of the
       /// 'self.chrome.webview' of the worker.</para>
       /// <code>
@@ -64,33 +64,28 @@ type
       /// 'ICoreWebView2Settings.IsWebMessageEnabled' settings must be 'TRUE' or
       /// the web message will not be sent. The 'data' property of the event arg
       /// is the 'webMessageAsJson' string parameter parsed as a JSON string into a
-      /// JS object. The 'source' property of the event arg is the path
-      /// to the worker script. The message is delivered asynchronously.</para>
+      /// JS object. The 'source' property of the event arg is a reference to the 'self.chrome.webview' object.
+      /// The message is delivered asynchronously.</para>
       /// <para>If the worker is terminated or destroyed before the message is posted,
       /// the message is discarded.</para>
-      /// <para>Worker Javascript may subscribe and unsubscribe to the event
-      /// using the following code:</para>
-      /// <code>
-      /// self.chrome.webview.addEventListener('message', handler)
-      /// self.chrome.webview.removeEventListener('message', handler)
-      /// </code>
-      /// <para>See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsJson',
-      /// 'ICoreWebView2Frame::PostWebMessageAsJson',
-      /// 'ICoreWebView2DedicatedWorker::PostWebMessageAsJson'.</para>
+      ///
+      /// <para>See also the equivalent methods: 'ICoreWebView2.PostWebMessageAsJson',
+      /// 'ICoreWebView2Frame2.PostWebMessageAsJson',
+      /// 'ICoreWebView2DedicatedWorker.PostWebMessageAsJson'.</para>
       /// </summary>
       function    PostWebMessageAsJson(const aWebMessageAsJson : wvstring) : boolean;
       /// <summary>
       /// <para>Posts a message that is a simple string rather than a JSON string
-      /// representation of a JavaScript object. This behaves exactly the same
+      /// representation of a JavaScript object. This behaves in exactly the same
       /// manner as 'PostWebMessageAsJson', but the 'data' property of the event
       /// arg of the 'self.chrome.webview' message is a string with the same
       /// value as 'webMessageAsString'.  Use this instead of
       /// 'PostWebMessageAsJson' if you want to communicate using simple strings
       /// rather than JSON objects. Please see 'PostWebMessageAsJson' for
       /// additional information.</para>
-      /// <para>See also the equivalent methods: 'ICoreWebView2::PostWebMessageAsString'
-      /// 'ICoreWebView2Frame::PostWebMessageAsString',
-      /// 'ICoreWebView2DedicatedWorker::PostWebMessageAsString'.</para>
+      /// <para>See also the equivalent methods: 'ICoreWebView2.PostWebMessageAsString'
+      /// 'ICoreWebView2Frame2.PostWebMessageAsString',
+      /// 'ICoreWebView2DedicatedWorker.PostWebMessageAsString'.</para>
       /// </summary>
       function    PostWebMessageAsString(const aWebMessageAsString : wvstring) : boolean;
 
@@ -110,9 +105,9 @@ type
       /// <para>A string representing the Uri of the script that the worker is executing.</para>
       ///
       /// <para>The 'scriptUri' is a fully qualified URI, including the scheme, host, and path.
-      /// In contrast, the 'scriptURL' property of the 'Worker' object in the DOM returns the relative
+      /// In contrast, the 'scriptURL' property of the 'ServiceWorker' object in the DOM returns the relative
       /// URL of the script being executed by the worker. For more details on DOM API, see the
-      /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/Worker/scriptURL).</para>
+      /// [DOM API documentation](https://developer.mozilla.org/docs/Web/API/ServiceWorker/scriptURL).</para>
       ///
       /// <para>Refer to the Host Name Canonicalization for
       /// details on how normalization is performed.

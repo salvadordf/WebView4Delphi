@@ -49,7 +49,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Controller.html"><code>ICoreWebView2Controller</code></a></td>
-<td class="itemdesc"> The owner of the 'CoreWebView2' object that provides support for resizing, showing and hiding, focusing, and other functionality related to windowing and composition. The 'CoreWebView2Controller' owns the 'CoreWebView2', and if all references to the 'CoreWebView2Controller' go away, the WebView is closed. </td>
+<td class="itemdesc"> The owner of the 'ICoreWebView2' object that provides support for resizing, showing and hiding, focusing, and other functionality related to windowing and composition. The 'ICoreWebView2Controller' owns the 'ICoreWebView2', and if all references to the 'ICoreWebView2Controller' go away, the WebView is closed. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ZoomFactorChangedEventHandler.html"><code>ICoreWebView2ZoomFactorChangedEventHandler</code></a></td>
@@ -65,7 +65,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FocusChangedEventHandler.html"><code>ICoreWebView2FocusChangedEventHandler</code></a></td>
-<td class="itemdesc"> Receives 'GotFocus' events. </td>
+<td class="itemdesc"> Receives 'GotFocus' and 'LostFocus' events. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2.html"><code>ICoreWebView2</code></a></td>
@@ -189,17 +189,17 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NewWindowRequestedEventArgs.html"><code>ICoreWebView2NewWindowRequestedEventArgs</code></a></td>
-<td class="itemdesc"> Event args for the NewWindowRequested event. The event is run when content inside webview requested to a open a new window (through window.open() and so on). </td>
+<td class="itemdesc"> Event args for the NewWindowRequested event. The event is run when content inside webview requested to open a new window (through window.open() and so on). </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2WindowFeatures.html"><code>ICoreWebView2WindowFeatures</code></a></td>
 <td class="itemdesc">
 
-<p>The window features for a WebView popup window. The fields match the windowFeatures passed to window.open as specified in [Window features](<a href="https://developer.mozilla.org/docs/Web/API/Window/open#Window_features">https://developer.mozilla.org/docs/Web/API/Window/open#Window_features</a>) on MDN.
+<p>The window features for a WebView popup window. The fields match the 'windowFeatures' passed to 'window.open' as specified in [Window features](<a href="https://developer.mozilla.org/docs/Web/API/Window/open#Window_features">https://developer.mozilla.org/docs/Web/API/Window/open#Window_features</a>) on MDN.
 
-<p>There is no requirement for you to respect the values. If your app does not have corresponding UI features (for example, no toolbar) or if all instance of WebView are opened in tabs and do not have distinct size or positions, then your app does not respect the values. You may want to respect values, but perhaps only some apply to the UI of you app. Accordingly, you may respect all, some, or none of the properties as appropriate for your app. For all numeric properties, if the value that is passed to window.open is outside the range of an unsigned 32bit int, the resulting value is the absolute value of the maximum for unsigned 32bit integer. If you are not able to parse the value an integer, it is considered 0. If the value is a floating point value, it is rounded down to an integer.
+<p>There is no requirement for you to respect the values. If your app does not have corresponding UI features (for example, no toolbar) or if all instances of WebView are opened in tabs and do not have distinct size or positions, then your app does not respect the values. You may want to respect values, but perhaps only some apply to the UI of your app. Accordingly, you may respect all, some, or none of the properties as appropriate for your app. For all numeric properties, if the value that is passed to 'window.open' is outside the range of an unsigned 32bit int, the resulting value is the absolute value of the maximum for unsigned 32bit integer. If you are not able to parse the value as an integer, it is considered '0'. If the value is a floating point value, it is rounded down to an integer.
 
-<p>In runtime versions 98 or later, the values of ShouldDisplayMenuBar, ShouldDisplayStatus, ShouldDisplayToolbar, and ShouldDisplayScrollBars will not directly depend on the equivalent fields in the windowFeatures string. Instead, they will all be false if the window is expected to be a popup, and true if it is not.
+<p>In runtime versions 98 or later, the values of 'ShouldDisplayMenuBar', 'ShouldDisplayStatus', 'ShouldDisplayToolbar', and 'ShouldDisplayScrollBars' will not directly depend on the equivalent fields in the 'windowFeatures' string. Instead, they will all be false if the window is expected to be a popup, and true if it is not.
 
 <p></td>
 </tr>
@@ -261,11 +261,11 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DOMContentLoadedEventArgs.html"><code>ICoreWebView2DOMContentLoadedEventArgs</code></a></td>
-<td class="itemdesc"> Event args for the DOMContentLoaded event. </td>
+<td class="itemdesc"> Event args for the 'DOMContentLoaded' event. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2CookieManager.html"><code>ICoreWebView2CookieManager</code></a></td>
-<td class="itemdesc"> Creates, adds or updates, gets, or or view the cookies. The changes would apply to the context of the user profile. That is, other WebViews under the same user profile could be affected. </td>
+<td class="itemdesc"> Creates, adds or updates, gets, or views the cookies. The changes would apply to the context of the user profile. That is, other WebViews under the same user profile could be affected. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Cookie.html"><code>ICoreWebView2Cookie</code></a></td>
@@ -401,7 +401,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_9.html"><code>ICoreWebView2_9</code></a></td>
-<td class="itemdesc"> This interface is an extension of ICoreWebView2_8 that default download dialog positioning and anchoring. </td>
+<td class="itemdesc"> This interface is an extension of ICoreWebView2_8 that supports default download dialog positioning and anchoring. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler.html"><code>ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler</code></a></td>
@@ -437,7 +437,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ContextMenuItemCollection.html"><code>ICoreWebView2ContextMenuItemCollection</code></a></td>
-<td class="itemdesc"> Represents a collection of ContextMenuItem objects. Used to get, remove and add ContextMenuItem objects at the specified index. </td>
+<td class="itemdesc"> Represents a collection of 'ICoreWebView2ContextMenuItem' objects. Used to get, remove and add 'ICoreWebView2ContextMenuItem' objects at the specified index. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ContextMenuItem.html"><code>ICoreWebView2ContextMenuItem</code></a></td>
@@ -489,7 +489,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_15.html"><code>ICoreWebView2_15</code></a></td>
-<td class="itemdesc"> This interface is an extension of ICoreWebView2_14 that supports status Favicons. </td>
+<td class="itemdesc"> This interface is an extension of ICoreWebView2_14 that supports Favicons. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FaviconChangedEventHandler.html"><code>ICoreWebView2FaviconChangedEventHandler</code></a></td>
@@ -501,7 +501,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_16.html"><code>ICoreWebView2_16</code></a></td>
-<td class="itemdesc"> A continuation of the ICoreWebView2 interface to support printing. </td>
+<td class="itemdesc"> A continuation of the ICoreWebView2_15 interface to support printing. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2PrintCompletedHandler.html"><code>ICoreWebView2PrintCompletedHandler</code></a></td>
@@ -553,7 +553,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ScriptException.html"><code>ICoreWebView2ScriptException</code></a></td>
-<td class="itemdesc"> This interface represents a JavaScript exception. If the CoreWebView2.ExecuteScriptWithResult result has Succeeded as false, you can use the result's Exception property to get the script exception. </td>
+<td class="itemdesc"> This interface represents a JavaScript exception. If the ICoreWebView2_21.ExecuteScriptWithResult result has Succeeded as false, you can use the result's Exception property to get the script exception. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_22.html"><code>ICoreWebView2_22</code></a></td>
@@ -561,7 +561,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_23.html"><code>ICoreWebView2_23</code></a></td>
-<td class="itemdesc"> This is the ICoreWebView_23 interface for PostWebMessageAsJsonWithAdditionalObjects. </td>
+<td class="itemdesc"> This is the 'ICoreWebView2_23' interface for 'PostWebMessageAsJsonWithAdditionalObjects'. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_24.html"><code>ICoreWebView2_24</code></a></td>
@@ -577,7 +577,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Notification.html"><code>ICoreWebView2Notification</code></a></td>
-<td class="itemdesc"> This is the ICoreWebView2Notification that represents a [HTML Notification object](<a href="https://developer.mozilla.org/docs/Web/API/Notification">https://developer.mozilla.org/docs/Web/API/Notification</a>). </td>
+<td class="itemdesc"> This is the ICoreWebView2Notification that represents an [HTML Notification object](<a href="https://developer.mozilla.org/docs/Web/API/Notification">https://developer.mozilla.org/docs/Web/API/Notification</a>). </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NotificationCloseRequestedEventHandler.html"><code>ICoreWebView2NotificationCloseRequestedEventHandler</code></a></td>
@@ -629,7 +629,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_28.html"><code>ICoreWebView2_28</code></a></td>
-<td class="itemdesc"> Interface providing methods to access the find session functionalities in the CoreWebView2. </td>
+<td class="itemdesc"> Interface providing methods to access the find session functionalities in the 'ICoreWebView2'. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Find.html"><code>ICoreWebView2Find</code></a></td>
@@ -653,7 +653,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2_29.html"><code>ICoreWebView2_29</code></a></td>
-<td class="itemdesc"> A continuation of the ICoreWebView2 interface to manage dedicated workers. </td>
+<td class="itemdesc"> A continuation of the 'ICoreWebView2' interface to manage dedicated workers. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DedicatedWorkerCreatedEventHandler.html"><code>ICoreWebView2DedicatedWorkerCreatedEventHandler</code></a></td>
@@ -735,11 +735,11 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ControllerOptions.html"><code>ICoreWebView2ControllerOptions</code></a></td>
-<td class="itemdesc"> This interface is used to manage profile options that created by 'CreateCoreWebView2ControllerOptions'. </td>
+<td class="itemdesc"> This interface is used to manage profile options that are created by 'CreateCoreWebView2ControllerOptions'. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ControllerOptions2.html"><code>ICoreWebView2ControllerOptions2</code></a></td>
-<td class="itemdesc"> This is the interface in ControllerOptions for ScriptLocale. </td>
+<td class="itemdesc"> This is the interface in ICoreWebView2ControllerOptions for ScriptLocale. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ControllerOptions3.html"><code>ICoreWebView2ControllerOptions3</code></a></td>
@@ -771,7 +771,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2CustomSchemeRegistration.html"><code>ICoreWebView2CustomSchemeRegistration</code></a></td>
-<td class="itemdesc"> Represents the registration of a custom scheme with the CoreWebView2Environment. This allows the WebView2 app to be able to handle WebResourceRequested event for requests with the specified scheme and be able to navigate the WebView2 to the custom scheme. Once the environment is created, the registrations are valid and immutable throughout the lifetime of the associated WebView2s' browser process and any WebView2 environments sharing the browser process must be created with identical custom scheme registrations, otherwise the environment creation will fail. Any further attempts to register the same scheme will fail during environment creation. The URIs of registered custom schemes will be treated similar to http URIs for their origins. They will have tuple origins for URIs with host and opaque origins for URIs without host as specified in [7.5 Origin - HTML Living Standard](<a href="https://html.spec.whatwg.org/multipage/origin.html">https://html.spec.whatwg.org/multipage/origin.html</a>)
+<td class="itemdesc"> Represents the registration of a custom scheme with the 'ICoreWebView2Environment'. This allows the WebView2 app to be able to handle WebResourceRequested event for requests with the specified scheme and be able to navigate the WebView2 to the custom scheme. Once the environment is created, the registrations are valid and immutable throughout the lifetime of the associated WebView2s' browser process and any WebView2 environments sharing the browser process must be created with identical custom scheme registrations, otherwise the environment creation will fail. Any further attempts to register the same scheme will fail during environment creation. The URIs of registered custom schemes will be treated similar to http URIs for their origins. They will have tuple origins for URIs with host and opaque origins for URIs without host as specified in [7.5 Origin - HTML Living Standard](<a href="https://html.spec.whatwg.org/multipage/origin.html">https://html.spec.whatwg.org/multipage/origin.html</a>)
 
 <p>Example: custom-scheme-with-<a href="host://hostname/path/to/resource">host://hostname/path/to/resource</a> has origin of custom-scheme-with-<a href="host://hostname">host://hostname</a>. custom-scheme-without-host:path/to/resource has origin of custom-scheme-without-host:path/to/resource. For WebResourceRequested event, the cases of request URIs and filter URIs with custom schemes will be normalized according to generic URI syntax rules. Any non-ASCII characters will be preserved. The registered custom schemes also participate in [CORS](<a href="https://developer.mozilla.org/docs/Web/HTTP/CORS">https://developer.mozilla.org/docs/Web/HTTP/CORS</a>) and adheres to [CSP](<a href="https://developer.mozilla.org/docs/Web/HTTP/CSP">https://developer.mozilla.org/docs/Web/HTTP/CSP</a>). The app needs to set the appropriate access headers in its WebResourceRequested event handler to allow CORS requests. </td>
 </tr>
@@ -825,7 +825,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment10.html"><code>ICoreWebView2Environment10</code></a></td>
-<td class="itemdesc"> This interface is used to create ICoreWebView2ControllerOptions object, which can be passed as a parameter in CreateCoreWebView2ControllerWithOptions and CreateCoreWebView2CompositionControllerWithOptions function for multiple profiles support. The profile will be created on disk or opened when calling CreateCoreWebView2ControllerWithOptions or CreateCoreWebView2CompositionControllerWithOptions no matter InPrivate mode is enabled or not, and it will be released in memory when the corresponding controller is closed but still remain on disk. If you create a WebView2Controller with {ProfileName=&quot;name&quot;, InPrivate=false} and then later create another one with {ProfileName=&quot;name&quot;, InPrivate=true}, these two controllers using the same profile would be allowed to run at the same time. As WebView2 is built on top of Edge browser, it follows Edge's behavior pattern. To create an InPrivate WebView, we gets an off-the-record profile (an InPrivate profile) from a regular profile, then create the WebView with the off-the-record profile. </td>
+<td class="itemdesc"> This interface is used to create ICoreWebView2ControllerOptions object, which can be passed as a parameter in CreateCoreWebView2ControllerWithOptions and CreateCoreWebView2CompositionControllerWithOptions function for multiple profiles support. The profile will be created on disk or opened when calling CreateCoreWebView2ControllerWithOptions or CreateCoreWebView2CompositionControllerWithOptions no matter InPrivate mode is enabled or not, and it will be released in memory when the corresponding controller is closed but still remain on disk. If you create a WebView2Controller with {ProfileName=&quot;name&quot;, InPrivate=false} and then later create another one with {ProfileName=&quot;name&quot;, InPrivate=true}, these two controllers using the same profile would be allowed to run at the same time. As WebView2 is built on top of Edge browser, it follows Edge's behavior pattern. To create an InPrivate WebView, we get an off-the-record profile (an InPrivate profile) from a regular profile, then create the WebView with the off-the-record profile. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment11.html"><code>ICoreWebView2Environment11</code></a></td>
@@ -985,11 +985,11 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NavigationCompletedEventArgs2.html"><code>ICoreWebView2NavigationCompletedEventArgs2</code></a></td>
-<td class="itemdesc"> This is an interface for the StatusCode property of ICoreWebView2NavigationCompletedEventArgs </td>
+<td class="itemdesc"> This is an interface for the HttpStatusCode property of ICoreWebView2NavigationCompletedEventArgs </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs2.html"><code>ICoreWebView2NavigationStartingEventArgs2</code></a></td>
-<td class="itemdesc"> The AdditionalAllowedFrameAncestors API that enable developers to provide additional allowed frame ancestors. </td>
+<td class="itemdesc"> The AdditionalAllowedFrameAncestors API that enables developers to provide additional allowed frame ancestors. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs3.html"><code>ICoreWebView2NavigationStartingEventArgs3</code></a></td>
@@ -1193,7 +1193,7 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings9.html"><code>ICoreWebView2Settings9</code></a></td>
-<td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage non-client regions. </td>
+<td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage non-client region support. </td>
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2WebResourceRequestedEventArgs2.html"><code>ICoreWebView2WebResourceRequestedEventArgs2</code></a></td>
@@ -1237,11 +1237,11 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment15.html"><code>ICoreWebView2Environment15</code></a></td>
-<td class="itemdesc"> Interface that provides methods related to the environment settings of CoreWebView2. This interface allows for the creation of new 'FindOptions' objects. </td>
+<td class="itemdesc"> Interface that provides methods related to the environment settings of 'ICoreWebView2'. This interface allows for the creation of new 'ICoreWebView2FindOptions' objects. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs2.html"><code>ICoreWebView2WebMessageReceivedEventArgs2</code></a></td>
-<td class="itemdesc"> Extension of WebMessageReceivedEventArgs to provide access to additional WebMessage objects. </td>
+<td class="itemdesc"> Extension of 'ICoreWebView2WebMessageReceivedEventArgs' to provide access to additional WebMessage objects. </td>
 </tr>
 </table>
 <span id="PasDoc-Types"></span><h3 class="summary">Types</h3>
@@ -2444,6 +2444,12 @@ body { margin: 0.5em; }
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_PERSISTENT_STORAGE">COREWEBVIEW2_PERMISSION_KIND_PERSISTENT_STORAGE</a></strong> = $0000000D;</code></td>
 </tr>
 <tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK">COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK</a></strong> = $0000000E;</code></td>
+</tr>
+<tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK">COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK</a></strong> = $0000000F;</code></td>
+</tr>
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_STATE_DEFAULT">COREWEBVIEW2_PERMISSION_STATE_DEFAULT</a></strong> = $00000000;</code></td>
 </tr>
 <tr class="list2 visibility-published">
@@ -3414,7 +3420,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies the menu item kind for the ICoreWebView2ContextMenuItem.get_Kind method </p>
+ Specifies the menu item kind for the ICoreWebView2ContextMenuItem.get_Kind method. </p>
 <p>
 
 
@@ -3505,7 +3511,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies the desired access from script to CoreWebView2SharedBuffer. </p>
+ Specifies the desired access from script to ICoreWebView2SharedBuffer. </p>
 <p>
 
 
@@ -3637,7 +3643,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Allowed permissions of a CoreWebView2FileSystemHandle as described in [FileSystemHandle.requestPermission()](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission">https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission</a>) </p>
+ Allowed permissions of an ICoreWebView2FileSystemHandle as described in [FileSystemHandle.requestPermission()](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission">https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission</a>) </p>
 <p>
 
 
@@ -3650,7 +3656,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Kind of CoreWebView2FileSystemHandle as described in [FileSystemHandle.kind](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemHandle/kind">https://developer.mozilla.org/docs/Web/API/FileSystemHandle/kind</a>) </p>
+ Kind of ICoreWebView2FileSystemHandle as described in [FileSystemHandle.kind](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemHandle/kind">https://developer.mozilla.org/docs/Web/API/FileSystemHandle/kind</a>) </p>
 <p>
 
 
@@ -3678,7 +3684,7 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>The WebView2 release channels. Use 'ReleaseChannels' and 'ChannelSearchKind' on 'ICoreWebView2EnvironmentOptions' to control which channel is searched for during environment creation.
+<p>The WebView2 release channels. Use 'ReleaseChannels' and 'ChannelSearchKind' on 'ICoreWebView2EnvironmentOptions7' to control which channel is searched for during environment creation.
 
 <p></p>
 
@@ -3703,7 +3709,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Set ScrollBar style on 'ICoreWebView2EnvironmentOptions' during environment creation. </p>
+ Set ScrollBar style on 'ICoreWebView2EnvironmentOptions8' during environment creation. </p>
 <p>
 
 
@@ -6323,7 +6329,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Indicates that user is prompted with a login, waiting on user action. Initial navigation to a login site will always return this even if app provides credential using BasicAuthenticationRequested. HTTP response status code in this case is 401. See status code reference here: <a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>. </p>
+ Indicates that user is prompted with a login, waiting on user action. Initial navigation to a login site will always return this even if app provides credential using 'BasicAuthenticationRequested'. HTTP response status code in this case is 401. See [status code reference](<a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>). </p>
 <p>
 
 
@@ -6336,7 +6342,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Indicates that user lacks proper authentication credentials for a proxy server. HTTP response status code in this case is 407. See status code reference here: <a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>. </p>
+ Indicates that user lacks proper authentication credentials for a proxy server. HTTP response status code in this case is 407. See [status code reference](<a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>). </p>
 <p>
 
 
@@ -6571,6 +6577,36 @@ body { margin: 0.5em; }
 <tr><td colspan="1">
 <p>
  Indicates permission to persist storage created by the Storage APIs, service workers, etc. If the persistent storage permission is granted, the browser will not evict data in case of low disk space. Permission for a site can be checked using Storage Manager API. </p>
+<p>
+
+
+<p>This is one of the COREWEBVIEW2_PERMISSION_KIND values.
+
+<p>&lt;see href=&quot;<a href="https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted">https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted</a>&quot;&gt;See the Storage Manager API article.)</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK"></span><code><strong>COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK</strong> = $0000000E;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ Indicates permission to access the local network, independently of loopback access. Eligible document requests dispatch 'PermissionRequested'. Service and shared workers require a stored permission grant for their origin set through 'SetPermissionState'. A grant does not bypass CORS, secure contexts, or Permissions Policy. </p>
+<p>
+
+
+<p>This is one of the COREWEBVIEW2_PERMISSION_KIND values.
+
+<p>&lt;see href=&quot;<a href="https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted">https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/persisted</a>&quot;&gt;See the Storage Manager API article.)</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK"></span><code><strong>COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK</strong> = $0000000F;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ Indicates permission to access the loopback network, such as localhost, 127.0.0.1, or ::1. This permission is independent of local network permission and uses the same worker restrictions. </p>
 <p>
 
 
@@ -6996,7 +7032,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies an other resource. </p>
+ Specifies another resource. </p>
 <p>
 
 
@@ -7126,7 +7162,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- No reason. </p>
+ No interrupt reason. </p>
 <p>
 
 
@@ -7646,7 +7682,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies a check box menu item kind. ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the check box. </p>
+ Specifies a check box menu item kind. ICoreWebView2ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the check box. </p>
 <p>
 
 
@@ -7659,7 +7695,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies a radio button menu item kind. ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the radio button. </p>
+ Specifies a radio button menu item kind. ICoreWebView2ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the radio button. </p>
 <p>
 
 
@@ -7672,7 +7708,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies a separator menu item kind. ContextMenuItem objects of this kind are used to signal a visual separator with no functionality. </p>
+ Specifies a separator menu item kind. ICoreWebView2ContextMenuItem objects of this kind are used to signal a visual separator with no functionality. </p>
 <p>
 
 
@@ -7685,7 +7721,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Specifies a submenu menu item kind. ContextMenuItem objects of this kind will contain a ContextMenuItemCollection of its children ContextMenuItem objects. </p>
+ Specifies a submenu menu item kind. ICoreWebView2ContextMenuItem objects of this kind will contain an ICoreWebView2ContextMenuItemCollection of its children ICoreWebView2ContextMenuItem objects. </p>
 <p>
 
 
@@ -7867,7 +7903,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Indicates that the print operation is succeeded. </p>
+ Indicates that the print operation succeeded. </p>
 <p>
 
 
@@ -7893,7 +7929,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Indicates that the print operation is failed. </p>
+ Indicates that the print operation failed. </p>
 <p>
 
 
@@ -8458,7 +8494,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- First X button is down, MK_XBUTTON1 </p>
+ First X button is down, MK_XBUTTON1. </p>
 <p>
 
 
@@ -8471,7 +8507,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Second X button is down, MK_XBUTTON2 </p>
+ Second X button is down, MK_XBUTTON2. </p>
 <p>
 
 
@@ -8757,7 +8793,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- No release channel. Passing only this value to 'ReleaseChannels' results in HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND). </p>
+ No release channel. Passing only this value to 'ReleaseChannels' is treated as if 'ReleaseChannels' were not set, so all channels are searched. </p>
 <p>
 
 
@@ -8919,7 +8955,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- A navigation caused by CoreWebView2.Reload(), location.reload(), the end user using F5 or other UX, or other reload mechanisms to reload the current document without modifying the navigation history. </p>
+ A navigation caused by 'ICoreWebView2::Reload', 'location.reload()', the end user using F5 or other UX, or other reload mechanisms to reload the current document without modifying the navigation history. </p>
 <p>
 
 
@@ -8932,7 +8968,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- A navigation back or forward to a different entry in the session navigation history, like via CoreWebView2.Back(), location.back(), the end user pressing Alt+Left or other UX, or other mechanisms to navigate back or forward in the current session navigation history. </p>
+ A navigation back or forward to a different entry in the session navigation history, like via 'ICoreWebView2::GoBack', 'history.back()', the end user pressing Alt+Left or other UX, or other mechanisms to navigate back or forward in the current session navigation history. </p>
 <p>
 
 
@@ -8945,7 +8981,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- A navigation to another document, which can be caused by CoreWebView2.Navigate(), window.location.href = ..., or other WebView2 or DOM APIs that navigate to a new URI. </p>
+ A navigation to another document, which can be caused by 'ICoreWebView2::Navigate', window.location.href = ..., or other WebView2 or DOM APIs that navigate to a new URI. </p>
 <p>
 
 
@@ -9798,7 +9834,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="1">
 <p>
- Indicates that no web resource is requested. </p>
+ No request source kinds. </p>
 <p>
 
 

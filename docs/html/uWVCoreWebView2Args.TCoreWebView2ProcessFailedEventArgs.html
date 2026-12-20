@@ -287,7 +287,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- The kind of process failure that has occurred. This is a combination of process kind (for example, browser, renderer, gpu) and failure (exit, unresponsiveness). Renderer processes are further divided in _main frame_ renderer ('RenderProcessExited', 'RenderProcessUnresponsive') and _subframe_ renderer ('FrameRenderProcessExited'). To learn about the conditions under which each failure kind occurs, see 'COREWEBVIEW2_PROCESS_FAILED_KIND'. </p>
+ The kind of process failure that has occurred. This is a combination of process kind (for example, browser, renderer, gpu) and failure (exit, unresponsiveness). Renderer processes are further divided in _main frame_ renderer ('COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED', 'COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE') and _subframe_ renderer ('COREWEBVIEW2_PROCESS_FAILED_KIND_FRAME_RENDER_PROCESS_EXITED'). To learn about the conditions under which each failure kind occurs, see 'COREWEBVIEW2_PROCESS_FAILED_KIND'. </p>
 <p>
 
 
@@ -361,7 +361,7 @@ COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE | COREWEBVIEW2_PROC
 <p>
 
 
-<p>The collection of 'FrameInfo's for frames in the 'ICoreWebView2' that were being rendered by the failed process. The content in these frames is replaced with an error page.
+<p>The collection of 'ICoreWebView2FrameInfo's for frames in the 'ICoreWebView2' that were being rendered by the failed process. The content in these frames is replaced with an error page.
 
 <p>This is only available when 'ProcessFailedKind' is 'COREWEBVIEW2_PROCESS_FAILED_KIND_FRAME_RENDER_PROCESS_EXITED'; 'frames' is 'null' for all other process failure kinds, including the case in which the failed process was the renderer for the main frame and subframes within it, for which the failure kind is 'COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED'.
 
@@ -387,7 +387,7 @@ COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE | COREWEBVIEW2_PROC
 
 <p>When ProcessFailed occurred due to a failed Code Integrity check, this property returns the full path of the file that was prevented from loading on the system.
 
-<p>The webview2 process which tried to load the DLL will fail with exit code STATUS_INVALID_IMAGE_HASH(-1073740760).
+<p>The WebView2 process which tried to load the DLL will fail with exit code 'STATUS_INVALID_IMAGE_HASH' (-1073740760).
 
 <p>A file can fail integrity check for various reasons, such as:
 
@@ -401,7 +401,7 @@ not match the publisher or signer of the file.
 
 <p>
 
-<p>This property always will be the empty string if failure is not caused by STATUS_INVALID_IMAGE_HASH.
+<p>This property always will be the empty string if failure is not caused by 'STATUS_INVALID_IMAGE_HASH'.
 
 <p></p>
 </td></tr>

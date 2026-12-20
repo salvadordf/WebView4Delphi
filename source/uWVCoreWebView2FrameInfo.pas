@@ -67,8 +67,8 @@ type
       /// <summary>
       /// This parent frame's 'FrameInfo'. 'ParentFrameInfo' will only be
       /// populated when obtained via calling
-      /// 'ICoreWebView2ProcessExtendedInfo.AssociatedFrameInfos'.
-      /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2.ProcessFailed' will
+      /// 'ICoreWebView2ProcessExtendedInfo.get_AssociatedFrameInfos'.
+      /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2.add_ProcessFailed' will
       /// always have a 'null' 'ParentFrameInfo'. This property is also 'null' for the
       /// main frame in the WebView2 which has no parent frame.
       /// Note that this 'ParentFrameInfo' could be out of date as it's a snapshot.
@@ -81,13 +81,13 @@ type
       /// The unique identifier of the frame associated with the current 'FrameInfo'.
       /// It's the same kind of ID as with the 'FrameId' in 'ICoreWebView2' and via
       /// 'ICoreWebView2Frame'. 'FrameId' will only be populated (non-zero) when obtained
-      /// calling 'CoreWebView2ProcessExtendedInfo.AssociatedFrameInfos'.
-      /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2.ProcessFailed' will
+      /// calling 'ICoreWebView2ProcessExtendedInfo.get_AssociatedFrameInfos'.
+      /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2::add_ProcessFailed' will
       /// always have an invalid frame Id 0.
       /// Note that this 'FrameId' could be out of date as it's a snapshot.
       /// If there's WebView2 created or destroyed or 'FrameCreated/FrameDestroyed' events
-      /// after the asynchronous call 'CoreWebView2Environment.GetProcessExtendedInfos'
-      /// starts, you may want to call asynchronous method again to get the updated 'FrameInfo's.
+      /// after the asynchronous call 'ICoreWebView2Environment13.GetProcessExtendedInfos'
+      /// starts, you may want to call the asynchronous method again to get the updated 'FrameInfo's.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2frameinfo2#get_frameid">See the ICoreWebView2FrameInfo2 article.</see></para>
@@ -95,8 +95,8 @@ type
       property FrameId           : cardinal                read GetFrameId;
       /// <summary>
       /// The frame kind of the frame. 'FrameKind' will only be populated when
-      /// obtained calling 'ICoreWebView2ProcessExtendedInfo.AssociatedFrameInfos'.
-      /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2.ProcessFailed'
+      /// obtained calling 'ICoreWebView2ProcessExtendedInfo.get_AssociatedFrameInfos'.
+      /// 'ICoreWebView2FrameInfo' objects obtained via 'ICoreWebView2.add_ProcessFailed'
       /// will always have the default value 'COREWEBVIEW2_FRAME_KIND_UNKNOWN'.
       /// Note that this 'FrameKind' could be out of date as it's a snapshot.
       /// </summary>

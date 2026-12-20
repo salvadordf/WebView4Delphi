@@ -23,7 +23,7 @@ body { margin: 0.5em; }
 <code>type ICoreWebView2_9 = interface(<a class="normal" href="uWVTypeLibrary.ICoreWebView2_8.html">ICoreWebView2_8</a>)</code></p>
 <h2 class="description">Description</h2>
 <p>
- This interface is an extension of ICoreWebView2_8 that default download dialog positioning and anchoring. </p>
+ This interface is an extension of ICoreWebView2_8 that supports default download dialog positioning and anchoring. </p>
 <p>
 
 
@@ -87,7 +87,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Raised when the 'IsDefaultDownloadDialogOpen' property changes. This event comes after the 'DownloadStarting' event. Setting the 'Handled' property on the 'DownloadStartingEventArgs' disables the default download dialog and ensures that this event is never raised. </p>
+ Raised when the 'IsDefaultDownloadDialogOpen' property changes. This event comes after the 'DownloadStarting' event. Setting the 'Handled' property on the 'ICoreWebView2DownloadStartingEventArgs' disables the default download dialog and ensures that this event is never raised. </p>
 <h6 class="description_section">Attributes</h6>
 <dl class="attributes">
   <dt>GUID['{4D7B2EAB-9FDC-468D-B998-A9260B5ED651}']</dt>

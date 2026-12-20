@@ -16,7 +16,7 @@ uses
 
 type
   /// <summary>
-  /// This is the ICoreWebView2Notification that represents a [HTML Notification
+  /// This is the ICoreWebView2Notification that represents an [HTML Notification
   /// object](https://developer.mozilla.org/docs/Web/API/Notification).
   /// </summary>
   /// <remarks>
@@ -72,8 +72,7 @@ type
       /// [click](https://developer.mozilla.org/docs/Web/API/Notification/click_event)
       /// event to be raised for non-persistent notifications and the
       /// [notificationclick](https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/notificationclick_event)
-      /// event for persistent notifications. Use 'ReportClickedWithActionIndex' to
-      /// specify an action to activate a persistent notification. You must not run
+      /// event for persistent notifications. You must not run
       /// this unless you are handling the 'NotificationReceived' event. Returns
       /// 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)' if 'Handled' is 'FALSE' or
       /// 'ReportShown' has not been run when this is called.

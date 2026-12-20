@@ -489,7 +489,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- During 'AcceleratorKeyPressedEvent' handler invocation the WebView is blocked waiting for the decision of if the accelerator is handled by the host (or not). If the 'Handled' property is set to 'TRUE' then this prevents the WebView from performing the default action for this accelerator key. Otherwise the WebView performs the default action for the accelerator key. </p>
+ During 'AcceleratorKeyPressed' handler invocation the WebView is blocked waiting for the decision of if the accelerator is handled by the host (or not). If the 'Handled' property is set to 'TRUE' then this prevents the WebView from performing the default action for this accelerator key. Otherwise the WebView performs the default action for the accelerator key. </p>
 <p>
 
 
@@ -533,22 +533,14 @@ body { margin: 0.5em; }
 
 <p>
 
-<p>The 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' API is a convenient setting for developers to disable all the browser accelerator keys together, and sets the default value for the 'IsBrowserAcceleratorKeyEnabled' property.
-
-<p>By default, 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' is 'TRUE' and 'IsBrowserAcceleratorKeyEnabled' is 'TRUE'.
-
-<p>When developers change 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', this will change default value for 'IsBrowserAcceleratorKeyEnabled' to 'FALSE'.
-
-<p>If developers want specific keys to be handled by the browser after changing the 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', they need to enable these keys by setting 'IsBrowserAcceleratorKeyEnabled' to 'TRUE'.
-
-<p>This API will give the event arg higher priority over the 'ICoreWebView2Settings.AreBrowserAcceleratorKeysEnabled' setting when we handle the keys.
+<p>The 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' API is a convenient setting for developers to disable all the browser accelerator keys together, and sets the default value for the 'IsBrowserAcceleratorKeyEnabled' property. By default, 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' is 'TRUE' and 'IsBrowserAcceleratorKeyEnabled' is 'TRUE'. When developers change 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', this will change default value for 'IsBrowserAcceleratorKeyEnabled' to 'FALSE'. If developers want specific keys to be handled by the browser after changing the 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' setting to 'FALSE', they need to enable these keys by setting 'IsBrowserAcceleratorKeyEnabled' to 'TRUE'. This API will give the event arg higher priority over the 'ICoreWebView2Settings3.AreBrowserAcceleratorKeysEnabled' setting when we handle the keys.
 
 <p>For browser accelerator keys, when an accelerator key is pressed, the propagation and processing order is:
 
 <p></p>
 
 <pre class="preformatted">
-1. A ICoreWebView2Controller.AcceleratorKeyPressed event is raised
+1. An ICoreWebView2Controller.AcceleratorKeyPressed event is raised
 2. WebView2 browser feature accelerator key handling
 3. Web Content Handling: If the key combination isn't reserved for browser actions,
 the key event propagates to the web content, where JavaScript event listeners can

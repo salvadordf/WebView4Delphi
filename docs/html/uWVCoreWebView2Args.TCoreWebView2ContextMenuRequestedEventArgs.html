@@ -247,7 +247,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Gets the collection of 'ContextMenuItem' objects. See 'ICoreWebView2ContextMenuItemCollection' for more details. </p>
+ Gets the collection of 'ICoreWebView2ContextMenuItem' objects. See 'ICoreWebView2ContextMenuItemCollection' for more details. </p>
 <p>
 
 
@@ -289,7 +289,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Gets the selected CommandId. </p>
+ Gets or sets the selected context menu item's command ID. When this is set, WebView will execute the selected command. This value should always be obtained via the selected 'ICoreWebView2ContextMenuItem''s 'CommandId' property. The default value is -1 which means that no selection occurred. The app can also report the selected command ID for a custom context menu item, which will cause the 'CustomItemSelected' event to be fired for the custom item, however while command IDs for each custom context menu item are unique during a 'ContextMenuRequested' event, WebView may reassign command ID values of deleted custom 'ICoreWebView2ContextMenuItem' objects to new objects and the command ID assigned to the same custom item can be different between each app runtime. </p>
 <p>
 
 

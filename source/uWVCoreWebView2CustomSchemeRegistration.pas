@@ -17,7 +17,7 @@ uses
 type
   /// <summary>
   /// <para>Represents the registration of a custom scheme with the
-  /// CoreWebView2Environment.</para>
+  /// 'ICoreWebView2Environment'.</para>
   /// <para>This allows the WebView2 app to be able to handle WebResourceRequested
   /// event for requests with the specified scheme and be able to navigate the
   /// WebView2 to the custom scheme.</para>

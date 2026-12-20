@@ -129,13 +129,13 @@ type
       /// <para>Sets permission state for the given permission kind and origin
       /// asynchronously. The change persists across sessions until it is changed by
       /// another call to 'SetPermissionState', or by setting the 'State' property
-      /// in 'PermissionRequestedEventArgs'. Setting the state to
+      /// in 'ICoreWebView2PermissionRequestedEventArgs'. Setting the state to
       /// 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT' will erase any state saved in the
       /// profile and restore the default behavior.</para>
       /// <para>The origin should have a valid scheme and host (e.g. "https://www.example.com"),
       /// otherwise the method fails with 'E_INVALIDARG'. Additional URI parts like
-      /// path and fragment are ignored. For example, "https://wwww.example.com/app1/index.html/"
-      /// is treated the same as "https://wwww.example.com". See the
+      /// path and fragment are ignored. For example, "https://www.example.com/app1/index.html/"
+      /// is treated the same as "https://www.example.com". See the
       /// [MDN origin definition](https://developer.mozilla.org/docs/Glossary/Origin)
       /// for more details.</para>
       /// </summary>
@@ -159,10 +159,10 @@ type
       /// <para>The extension folder path is the topmost folder of an unpacked browser extension and
       /// contains the browser extension manifest file.</para>
       /// <para>If the 'extensionFolderPath' is an invalid path or doesn't contain the extension manifest.json
-      /// file, this function will return 'ERROR_FILE_NOT_FOUND' to callers.</para>
-      /// <para>Installed extension will default 'IsEnabled' to true.</para>
+      /// file, this function will return 'HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)' to callers.</para>
+      /// <para>Installed extension will default 'IsEnabled' to 'TRUE'.</para>
       /// <para>When 'AreBrowserExtensionsEnabled' is 'FALSE', 'AddBrowserExtension' will fail and return
-      /// HRESULT 'ERROR_NOT_SUPPORTED'.</para>
+      /// HRESULT 'HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)'.</para>
       /// <para>During installation, the content of the extension is not copied to the user data folder.
       /// Once the extension is installed, changing the content of the extension will cause the
       /// extension to be removed from the installed profile.</para>
@@ -206,9 +206,9 @@ type
       /// fails to delete, because something else is holding the files open,
       /// WebView2 will try to delete the profile at all future browser process
       /// starts until successful.</para>
-      /// <para>The corresponding CoreWebView2s will be closed and the
+      /// <para>The corresponding iCoreWebView2s will be closed and the
       /// ICoreWebView2Profile.Deleted event will be raised. See
-      /// 'ICoreWebView2Profile.Deleted' for more information.</para>
+      /// 'ICoreWebView2Profile.add_Deleted' for more information.</para>
       /// <para>If you try to create a new profile with the same name as an existing
       /// profile that has been marked as deleted but hasn't yet been deleted,
       /// profile creation will fail with HRESULT_FROM_WIN32(ERROR_DELETE_PENDING).</para>
@@ -260,7 +260,7 @@ type
       /// WebView2s associated with this profile. This sets the color scheme for
       /// WebView2 UI like dialogs, prompts, and context menus by setting the
       /// media feature 'prefers-color-scheme' for websites to respond to.</para>
-      /// <para>The default value for this is COREWEBVIEW2_PREFERRED_COLOR_AUTO,
+      /// <para>The default value for this is COREWEBVIEW2_PREFERRED_COLOR_SCHEME_AUTO,
       /// which will follow whatever theme the OS is currently set to.</para>
       /// <para>Returns the value of the 'PreferredColorScheme' property.</para>
       /// </summary>
@@ -275,23 +275,23 @@ type
       /// <para>See 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL' for descriptions of levels.</para>
       /// <para>If tracking prevention feature is enabled when creating the WebView2 environment, you can also disable tracking
       /// prevention later using this property and 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE' value but that doesn't
-      /// improves runtime performance.</para>
-      /// <para>There is 'ICoreWebView2EnvironmentOptions5::EnableTrackingPrevention' property to enable/disable tracking prevention feature
+      /// improve runtime performance.</para>
+      /// <para>There is 'ICoreWebView2EnvironmentOptions5.EnableTrackingPrevention' property to enable/disable tracking prevention feature
       /// for all the WebView2's created in the same environment. If enabled, 'PreferredTrackingPreventionLevel' is set to
       /// 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BALANCED' by default for all the WebView2's and profiles created in the same
       /// environment or is set to the level whatever value was last changed/persisted to the profile. If disabled
       /// 'PreferredTrackingPreventionLevel' is not respected by WebView2. If 'PreferredTrackingPreventionLevel' is set when the
-      /// feature is disabled, the property value get changed and persisted but it will takes effect only if
-      /// 'ICoreWebView2EnvironmentOptions5::EnableTrackingPrevention' is true.</para>
+      /// feature is disabled, the property value gets changed and persisted but it will takes effect only if
+      /// 'ICoreWebView2EnvironmentOptions5.EnableTrackingPrevention' is true.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2profile3#get_preferredtrackingpreventionlevel">See the ICoreWebView2Profile3 article.</see></para>
       /// </remarks>
       property PreferredTrackingPreventionLevel             : TWVTrackingPreventionLevel          read GetPreferredTrackingPreventionLevel              write SetPreferredTrackingPreventionLevel;
       /// <summary>
-      /// Get the cookie manager for the profile. All CoreWebView2s associated with this
+      /// Get the cookie manager for the profile. All ICoreWebView2s associated with this
       /// profile share the same cookie values. Changes to cookies in this cookie manager apply to all
-      /// CoreWebView2s associated with this profile. See ICoreWebView2CookieManager.
+      /// ICoreWebView2s associated with this profile. See ICoreWebView2CookieManager.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2profile5#get_cookiemanager">See the ICoreWebView2Profile5 article.</see></para>
@@ -310,12 +310,12 @@ type
       /// is saved, and a Save/Update Password prompt is displayed.</para>
       /// <para>It will take effect immediately after setting. The default value is 'FALSE'.</para>
       /// <para>This property has the same value as
-      /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled', and changing one will
-      /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-      /// will share the same value for this property, so for the 'CoreWebView2's
+      /// 'ICoreWebView2Settings.IsPasswordAutosaveEnabled', and changing one will
+      /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+      /// will share the same value for this property, so for the 'ICoreWebView2's
       /// with the same profile, their
-      /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled' and
-      /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
+      /// 'ICoreWebView2Settings.IsPasswordAutosaveEnabled' and
+      /// 'ICoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
       /// value.</para>
       /// </summary>
       /// <remarks>
@@ -331,12 +331,12 @@ type
       /// appear and clicking on one will populate the form fields.</para>
       /// <para>It will take effect immediately after setting. The default value is 'TRUE'.</para>
       /// <para>This property has the same value as
-      /// 'CoreWebView2Settings.IsGeneralAutofillEnabled', and changing one will
-      /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-      /// will share the same value for this property, so for the 'CoreWebView2's
+      /// 'ICoreWebView2Settings.IsGeneralAutofillEnabled', and changing one will
+      /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+      /// will share the same value for this property, so for the 'ICoreWebView2's
       /// with the same profile, their
-      /// 'CoreWebView2Settings.IsGeneralAutofillEnabled' and
-      /// 'CoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
+      /// 'ICoreWebView2Settings.IsGeneralAutofillEnabled' and
+      /// 'ICoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
       /// value.</para>
       /// </summary>
       /// <remarks>

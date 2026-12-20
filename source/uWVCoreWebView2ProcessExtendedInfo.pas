@@ -41,7 +41,7 @@ type
       /// </summary>
       property ProcessInfo                         : ICoreWebView2ProcessInfo          read GetProcessInfo;
       /// <summary>
-      /// The collection of associated 'FrameInfo's which are actively running
+      /// The collection of associated 'ICoreWebView2FrameInfo's which are actively running
       /// (showing or hiding UI elements) in this renderer process. 'AssociatedFrameInfos'
       /// will only be populated when this 'ICoreWebView2ProcessExtendedInfo'
       /// corresponds to a renderer process. Non-renderer processes will always

@@ -23,7 +23,7 @@ body { margin: 0.5em; }
 <code>type ICoreWebView2Notification = interface(IUnknown)</code></p>
 <h2 class="description">Description</h2>
 <p>
- This is the ICoreWebView2Notification that represents a [HTML Notification object](<a href="https://developer.mozilla.org/docs/Web/API/Notification">https://developer.mozilla.org/docs/Web/API/Notification</a>). </p>
+ This is the ICoreWebView2Notification that represents an [HTML Notification object](<a href="https://developer.mozilla.org/docs/Web/API/Notification">https://developer.mozilla.org/docs/Web/API/Notification</a>). </p>
 <p>
 
 
@@ -150,7 +150,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- The host may run this to report the notification has been clicked, and it will cause the [click](<a href="https://developer.mozilla.org/docs/Web/API/Notification/click_event">https://developer.mozilla.org/docs/Web/API/Notification/click_event</a>) event to be raised for non-persistent notifications and the [notificationclick](<a href="https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/notificationclick_event">https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/notificationclick_event</a>) event for persistent notifications. Use 'ReportClickedWithActionIndex' to specify an action to activate a persistent notification. You must not run this unless you are handling the 'NotificationReceived' event. Returns 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)' if 'Handled' is 'FALSE' or 'ReportShown' has not been run when this is called. </p>
+ The host may run this to report the notification has been clicked, and it will cause the [click](<a href="https://developer.mozilla.org/docs/Web/API/Notification/click_event">https://developer.mozilla.org/docs/Web/API/Notification/click_event</a>) event to be raised for non-persistent notifications and the [notificationclick](<a href="https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/notificationclick_event">https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/notificationclick_event</a>) event for persistent notifications. You must not run this unless you are handling the 'NotificationReceived' event. Returns 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)' if 'Handled' is 'FALSE' or 'ReportShown' has not been run when this is called. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">

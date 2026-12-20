@@ -76,7 +76,7 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>The 'ChannelSearchKind' property is 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_MOST_STABLE' by default; environment creation searches for a release channel on the machine from most to least stable using the first channel found. The default search order is: WebView2 Runtime -&amp;gt; Beta -&amp;gt; Dev -&amp;gt; Canary. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so that environment creation searches for a channel from least to most stable. If 'ReleaseChannels' has been provided, the loader will only search for channels in the set. See 'COREWEBVIEW2_RELEASE_CHANNELS' for more details on channels.
+<p>The 'ChannelSearchKind' property is 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_MOST_STABLE' by default; environment creation searches for a release channel on the machine from most to least stable using the first channel found. The default search order is: WebView2 Runtime -&gt; Beta -&gt; Dev -&gt; Canary. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so that environment creation searches for a channel from least to most stable. If 'ReleaseChannels' has been provided, the loader will only search for channels in the set. See 'COREWEBVIEW2_RELEASE_CHANNELS' for more details on channels.
 
 <p>This property can be overridden by the corresponding registry key 'ChannelSearchKind' or the environment variable 'WEBVIEW2_CHANNEL_SEARCH_KIND'. Set the value to '1' to set the search kind to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE'. See 'CreateCoreWebView2EnvironmentWithOptions' for more details on overrides.
 
@@ -102,7 +102,7 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>Sets the 'ReleaseChannels', which is a mask of one or more 'COREWEBVIEW2_RELEASE_CHANNELS' indicating which channels environment creation should search for. OR operation(s) can be applied to multiple 'COREWEBVIEW2_RELEASE_CHANNELS' to create a mask. The default value is a a mask of all the channels. By default, environment creation searches for channels from most to least stable, using the first channel found on the device. When 'ReleaseChannels' is provided, environment creation will only search for the channels specified in the set. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so environment creation searches for least stable build first. See 'COREWEBVIEW2_RELEASE_CHANNELS' for descriptions of each channel.
+<p>Sets the 'ReleaseChannels', which is a mask of one or more 'COREWEBVIEW2_RELEASE_CHANNELS' indicating which channels environment creation should search for. OR operation(s) can be applied to multiple 'COREWEBVIEW2_RELEASE_CHANNELS' to create a mask. The default value is a mask of all the channels. By default, environment creation searches for channels from most to least stable, using the first channel found on the device. When 'ReleaseChannels' is provided, environment creation will only search for the channels specified in the set. Passing only 'COREWEBVIEW2_RELEASE_CHANNELS_NONE' is treated as if 'ReleaseChannels' were not set, so all channels are searched. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so environment creation searches for least stable build first. See 'COREWEBVIEW2_RELEASE_CHANNELS' for descriptions of each channel.
 
 <p>'CreateCoreWebView2EnvironmentWithOptions' fails with 'HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)' if environment creation is unable to find any channel from the 'ReleaseChannels' installed on the device. Use 'GetAvailableCoreWebView2BrowserVersionStringWithOptions' on 'ICoreWebView2Environment' to verify which channel is used when this option is set.
 
@@ -111,10 +111,10 @@ body { margin: 0.5em; }
 <pre class="preformatted">
 |   ReleaseChannels   |   Channel Search Kind: Most Stable (default)   |   Channel Search Kind: Least Stable   |
 | --- | --- | --- |
-|COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&amp;gt; Beta | Beta -&amp;gt; WebView2 Runtime|
-|COREWEBVIEW2_RELEASE_CHANNELS_CANARY \| COREWEBVIEW2_RELEASE_CHANNELS_DEV \| COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&amp;gt; Beta -&amp;gt; Dev -&amp;gt; Canary | Canary -&amp;gt; Dev -&amp;gt; Beta -&amp;gt; WebView2 Runtime |
+|COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&gt; Beta | Beta -&gt; WebView2 Runtime|
+|COREWEBVIEW2_RELEASE_CHANNELS_CANARY \\| COREWEBVIEW2_RELEASE_CHANNELS_DEV \\| COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&gt; Beta -&gt; Dev -&gt; Canary | Canary -&gt; Dev -&gt; Beta -&gt; WebView2 Runtime |
 |COREWEBVIEW2_RELEASE_CHANNELS_CANARY| Canary | Canary |
-|COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_CANARY \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE | WebView2 Runtime -&amp;gt; Beta -&amp;gt; Canary | Canary -&amp;gt; Beta -&amp;gt; WebView2 Runtime |</pre>
+|COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_CANARY \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE | WebView2 Runtime -&gt; Beta -&gt; Canary | Canary -&gt; Beta -&gt; WebView2 Runtime |</pre>
 
 <p>
 

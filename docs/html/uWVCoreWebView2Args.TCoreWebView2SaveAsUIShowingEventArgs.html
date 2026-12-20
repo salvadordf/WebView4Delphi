@@ -321,7 +321,7 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>Sets the 'SuppressDefaultDialog' property, which indicates whether the system default dialog is suppressed. When 'SuppressDefaultDialog' is 'FALSE', the default Save As dialog is shown and the values assigned through 'SaveAsFilePath', 'AllowReplace' and 'Kind' are ignored when the event args invoke completed.
+<p>Sets the 'SuppressDefaultDialog' property, which indicates whether the system default dialog is suppressed. When 'SuppressDefaultDialog' is 'FALSE', the default Save As dialog is shown and the values assigned through 'SaveAsFilePath', 'AllowReplace' and 'Kind' are ignored when the event handler completes.
 
 <p>Set 'SuppressDefaultDialog' to 'TRUE' to perform a silent Save As. When 'SuppressDefaultDialog' is 'TRUE', the system dialog is skipped and the 'SaveAsFilePath', 'AllowReplace' and 'Kind' values are used.
 
@@ -349,9 +349,9 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>Set the 'SaveAsFilePath' property for Save As. 'SaveAsFilePath' is an absolute path of the location. It includes the file name and extension. If 'SaveAsFilePath' is not valid (for example, the root drive does not exist), Save As is denied and 'COREWEBVIEW2_SAVE_AS_INVALID_PATH' is returned.
+<p>Set the 'SaveAsFilePath' property for Save As. 'SaveAsFilePath' is an absolute path of the location. It includes the file name and extension. If 'SaveAsFilePath' is not valid (for example, the root drive does not exist), Save As is denied and 'COREWEBVIEW2_SAVE_AS_UI_RESULT_INVALID_PATH' is returned.
 
-<p>If the associated download completes successfully, a target file is saved at this location. If the Kind property is 'COREWEBVIEW2_SAVE_AS_KIND_COMPLETE', there will be an additional directory with resources files.
+<p>If the associated download completes successfully, a target file is saved at this location. If the Kind property is 'COREWEBVIEW2_SAVE_AS_KIND_COMPLETE', there will be an additional directory with resource files.
 
 <p>The default value is a system suggested path, based on users' local environment.
 

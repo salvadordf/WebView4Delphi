@@ -227,11 +227,24 @@ type
       /// </summary>
       function    NavigateToString(const aHTMLContent : wvstring) : boolean;
       /// <summary>
-      /// Navigates using a constructed ICoreWebView2WebResourceRequest object. This lets you
+      /// <para>Navigates using a constructed 'ICoreWebView2WebResourceRequest' object. This lets you
       /// provide post data or additional request headers during navigation.
-      /// The headers in aRequest override headers added by WebView2 runtime except for Cookie headers.
-      /// Method can only be either "GET" or "POST". Provided post data will only
-      /// be sent only if the method is "POST" and the uri scheme is HTTP(S).
+      /// The headers in the 'ICoreWebView2WebResourceRequest' override headers
+      /// added by WebView2 runtime except for Cookie headers.</para>
+      /// <para>Method can only be either "GET" or "POST". Provided post data will only
+      /// be sent if the method is "POST" and the uri scheme is HTTP(S).</para>
+      ///
+      /// <para>The headers are sent with the initial request and with every redirect,
+      /// including redirects to a different origin. They are also stored with the
+      /// navigation history entry, so reload and back or forward navigations send
+      /// them again.</para>
+      /// <para>Do not include credentials, such as an 'Authorization' header, unless you
+      /// trust every server to which the navigation might be redirected.</para>
+      /// <para>To control which origins receive a header, omit it from the
+      /// 'ICoreWebView2WebResourceRequest' and add it for trusted origins in a
+      /// 'WebResourceRequested' event handler. Alternatively, use
+      /// 'WebResourceRequested' to remove the header when a redirect targets an
+      /// untrusted origin.</para>
       /// </summary>
       function    NavigateWithWebResourceRequest(const aRequest : ICoreWebView2WebResourceRequest) : boolean;
       /// <summary>
@@ -246,30 +259,30 @@ type
       /// </summary>
       function    Stop : boolean;
       /// <summary>
-      /// An app may call the 'TrySuspend' API to have the WebView2 consume less memory.
-      /// This is useful when a Win32 app becomes invisible, or when a Universal Windows
+      /// <para>An app may call the 'TrySuspend' API to have the WebView2 consume less memory.</para>
+      /// <para>This is useful when a Win32 app becomes invisible, or when a Universal Windows
       /// Platform app is being suspended, during the suspended event handler before completing
-      /// the suspended event.
-      /// The CoreWebView2Controller's IsVisible property must be false when the API is called.
-      /// Otherwise, the API fails with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
-      /// Suspending is similar to putting a tab to sleep in the Edge browser. Suspending pauses
+      /// the suspended event.</para>
+      /// <para>The 'ICoreWebView2Controller.IsVisible' property must be 'FALSE' when the API is called.
+      /// Otherwise, the API fails with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.</para>
+      /// <para>Suspending is similar to putting a tab to sleep in the Edge browser. Suspending pauses
       /// WebView script timers and animations, minimizes CPU usage for the associated
       /// browser renderer process and allows the operating system to reuse the memory that was
-      /// used by the renderer process for other processes.
-      /// Note that Suspend is best effort and considered completed successfully once the request
+      /// used by the renderer process for other processes.</para>
+      /// <para>Note that Suspend is best effort and considered completed successfully once the request
       /// is sent to browser renderer process. If there is a running script, the script will continue
-      /// to run and the renderer process will be suspended after that script is done.
-      /// See [Sleeping Tabs FAQ](https://techcommunity.microsoft.com/t5/articles/sleeping-tabs-faq/m-p/1705434)
+      /// to run and the renderer process will be suspended after that script is done.</para>
+      /// <para>See [Sleeping Tabs FAQ](https://techcommunity.microsoft.com/t5/articles/sleeping-tabs-faq/m-p/1705434)
       /// for conditions that might prevent WebView from being suspended. In those situations,
       /// the completed handler will be invoked with isSuccessful as false and errorCode as S_OK.
       /// The WebView will be automatically resumed when it becomes visible. Therefore, the
-      /// app normally does not have to call 'Resume' explicitly.
-      /// The app can call 'Resume' and then 'TrySuspend' periodically for an invisible WebView so that
+      /// app normally does not have to call 'Resume' explicitly.</para>
+      /// <para>The app can call 'Resume' and then 'TrySuspend' periodically for an invisible WebView so that
       /// the invisible WebView can sync up with latest data and the page ready to show fresh content
-      /// when it becomes visible.
-      /// All WebView APIs can still be accessed when a WebView is suspended. Some APIs like Navigate
+      /// when it becomes visible.</para>
+      /// <para>All WebView APIs can still be accessed when a WebView is suspended. Some APIs like Navigate
       /// will auto resume the WebView. To avoid unexpected auto resume, check 'IsSuspended' property
-      /// before calling APIs that might change WebView state.
+      /// before calling APIs that might change WebView state.</para>
       /// </summary>
       function    TrySuspend(const aHandler: ICoreWebView2TrySuspendCompletedHandler) : boolean;
       /// <summary>
@@ -437,23 +450,29 @@ type
       /// </summary>
       function    PostWebMessageAsString(const aWebMessageAsString : wvstring) : boolean;
       /// <summary>
-      /// <para>Runs an asynchronous 'DevToolsProtocol' method.  For more information
-      /// about available methods, navigate to
+      /// <para>Runs an asynchronous 'DevToolsProtocol' method.</para>
+      ///
+      /// <para>For more information about available methods, navigate to
       /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot).</para>
+      ///
       /// <para>The 'methodName' parameter is the full name of the method in the
       /// '{domain}.{method}' format.  The 'parametersAsJson' parameter is a JSON
       /// formatted string containing the parameters for the corresponding method.</para>
+      ///
       /// <para>The 'Invoke' method of the 'handler' is run when the method
       /// asynchronously completes.  'Invoke' is run with the return object of the
-      /// method as a JSON string.  This function returns E_INVALIDARG if the 'methodName' is
-      /// unknown or the 'parametersAsJson' has an error.  In the case of such an error, the
+      /// method as a JSON string.  If the 'methodName' is
+      /// unknown or the 'parametersAsJson' has an error, 'Invoke' is run with 'E_INVALIDARG'
+      /// as the 'errorCode' and the
       /// 'returnObjectAsJson' parameter of the handler will include information
       /// about the error.</para>
+      ///
       /// <para>Note even though WebView2 dispatches the CDP messages in the order called,
       /// CDP method calls may be processed out of order.
       /// If you require CDP methods to run in a particular order, you should wait
       /// for the previous method's completed handler to run before calling the
       /// next method.</para>
+      ///
       /// <para>If the method is to run in add_NewWindowRequested handler it should be called
       /// before the new window is set if the cdp message should affect the initial navigation. If
       /// called after setting the NewWindow property, the cdp messages
@@ -477,7 +496,7 @@ type
       /// For more information about targets and sessions, navigate to
       /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot/Target).
       /// For more information about available methods, navigate to
-      /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot)
+      /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot).
       /// The 'sessionId' parameter is the sessionId for an attached target.
       /// nullptr or empty string is treated as the session for the default target for the top page.
       /// The 'methodName' parameter is the full name of the method in the
@@ -485,8 +504,9 @@ type
       /// formatted string containing the parameters for the corresponding method.
       /// The 'Invoke' method of the 'handler' is run when the method
       /// asynchronously completes.  'Invoke' is run with the return object of the
-      /// method as a JSON string.  This function returns E_INVALIDARG if the 'methodName' is
-      /// unknown or the 'parametersAsJson' has an error.  In the case of such an error, the
+      /// method as a JSON string.  If the 'methodName' is
+      /// unknown or the 'parametersAsJson' has an error, 'Invoke' is run with 'E_INVALIDARG'
+      /// as the 'errorCode' and the
       /// 'returnObjectAsJson' parameter of the handler will include information
       /// about the error.
       /// </summary>
@@ -554,10 +574,10 @@ type
       /// <para>Add the provided host object to script running in the WebView with the
       /// specified name.  Host objects are exposed as host object proxies using
       /// 'window.chrome.webview.hostObjects.{name}'.  Host object proxies are
-      /// promises and resolves to an object representing the host object.  The
-      /// promise is rejected if the app has not added an object with the name.</para>
-      /// <para>When JavaScript code access a property or method of the object, a promise
-      ///  is return, which resolves to the value returned from the host for the
+      /// promises and resolve to an object representing the host object.  The
+      /// promise is rejected if the app has not added an object with the name.
+      /// When JavaScript code accesses a property or method of the object, a promise
+      ///  is returned, which resolves to the value returned from the host for the
       /// property or method, or rejected in case of error, for example, no
       /// property or method on the object or parameters are not valid.</para>
       ///
@@ -570,6 +590,7 @@ type
       /// 'DISPID'.  Such callback method invocations will return immediately and will
       /// not wait for the JavaScript function to run and so will not provide the return
       /// value of the JavaScript function.</para>
+      ///
       /// <para>Nested arrays are supported up to a depth of 3.  Arrays of by
       /// reference types are not supported. 'VT_EMPTY' and 'VT_NULL' are mapped
       /// into JavaScript as 'null'.  In JavaScript, 'null' and undefined are
@@ -587,7 +608,7 @@ type
       /// <para>Synchronous host object proxies and asynchronous host object proxies may
       /// both use a proxy to the same host object.  Remote changes made by one
       /// proxy propagates to any other proxy of that same host object whether
-      /// the other proxies and synchronous or asynchronous.</para>
+      /// the other proxies are synchronous or asynchronous.</para>
       ///
       /// <para>While JavaScript is blocked on a synchronous run to native code, that
       /// native code is unable to run back to JavaScript.  Attempts to do so fail
@@ -607,6 +628,7 @@ type
       ///
       /// <para>The 'chrome.webview.hostObjects.options' object provides the ability to
       /// change some functionality of host objects.</para>
+      ///
       /// <code>
       /// Options property | Details
       /// ---|---
@@ -614,12 +636,14 @@ type
       /// 'log' | This is a callback that will be called with debug information. For example, you can set this to 'console.log.bind(console)' to have it print debug information to the console to help when troubleshooting host object usage. By default this is null.
       /// 'shouldSerializeDates' | By default this is false, and javascript Date objects will be sent to host objects as a string using 'JSON.stringify'. You can set this property to true to have Date objects properly serialize as a 'VT_DATE' when sending to the native host object, and have 'VT_DATE' properties and return values create a javascript Date object.
       /// 'defaultSyncProxy' | When calling a method on a synchronous proxy, the result should also be a synchronous proxy. But in some cases, the sync/async context is lost (for example, when providing to native code a reference to a function, and then calling that function in native code). In these cases, the proxy will be asynchronous, unless this property is set.
-      /// 'forceAsyncMethodMatches ' | This is an array of regular expressions. When calling a method on a synchronous proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array. Setting this value to 'Async' will make any method that ends with Async be an asynchronous method call. If an async method doesn't match here and isn't forced to be asynchronous, the method will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise, rather than returning a promise.
+      /// 'forceAsyncMethodMatches' | This is an array of regular expressions. When calling a method on a synchronous proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array. Setting this value to 'Async' will make any method that ends with Async be an asynchronous method call. If an async method doesn't match here and isn't forced to be asynchronous, the method will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise, rather than returning a promise.
       /// 'ignoreMemberNotFoundError' | By default, an exception is thrown when attempting to get the value of a proxy property that doesn't exist on the corresponding native class. Setting this property to 'true' switches the behavior to match Chakra WinRT projection (and general JavaScript) behavior of returning 'undefined' with no error.
       /// 'shouldPassTypedArraysAsArrays' | By default, typed arrays are passed to the host as 'IDispatch'. To instead pass typed arrays to the host as 'array', set this to 'true'.
       /// </code>
+      ///
       /// <para>Host object proxies additionally have the following methods which run
       /// locally.</para>
+      ///
       /// <code>
       /// Method name | Details
       /// ---|---
@@ -627,8 +651,9 @@ type
       ///'getLocalProperty', 'setLocalProperty' | Perform property get, or property set locally.  Use the methods to force getting or setting a property on the host object proxy rather than on the host object it represents. For instance, 'proxy.unknownProperty' gets the property named 'unknownProperty' from the host proxied object.  But proxy.getLocalProperty('unknownProperty') gets the value of the property 'unknownProperty' on the proxy object.
       ///'sync' | Asynchronous host object proxies expose a sync method which returns a promise for a synchronous host object proxy for the same host object.  For example, 'chrome.webview.hostObjects.sample.methodCall()' returns an asynchronous host object proxy.  Use the 'sync' method to obtain a synchronous host object proxy instead: 'const syncProxy = await chrome.webview.hostObjects.sample.methodCall().sync()'.
       ///'async' | Synchronous host object proxies expose an async method which blocks and returns an asynchronous host object proxy for the same host object.  For example, 'chrome.webview.hostObjects.sync.sample.methodCall()' returns a synchronous host object proxy.  Running the 'async' method on this blocks and then returns an asynchronous host object proxy for the same host object: 'const asyncProxy = chrome.webview.hostObjects.sync.sample.methodCall().async()'.
-      ///'then' | Asynchronous host object proxies have a 'then' method.  Allows proxies to be awaitable.  'then' returns a promise that resolves with a representation of the host object.  If the proxy represents a JavaScript literal, a copy of that is returned locally.  If the proxy represents a function, a non-awaitable proxy is returned.  If the proxy represents a JavaScript object with a mix of literal properties and function properties, the a copy of the object is returned with some properties as host object proxies.
+      ///'then' | Asynchronous host object proxies have a 'then' method.  Allows proxies to be awaitable.  'then' returns a promise that resolves with a representation of the host object.  If the proxy represents a JavaScript literal, a copy of that is returned locally.  If the proxy represents a function, a non-awaitable proxy is returned.  If the proxy represents a JavaScript object with a mix of literal properties and function properties, a copy of the object is returned with some properties as host object proxies.
       /// </code>
+      ///
       /// <para>All other property and method invocations (other than the above Remote
       /// object proxy methods, 'forceLocalProperties' list, and properties on
       /// Function and Object prototypes) are run remotely.  Asynchronous host
@@ -644,8 +669,23 @@ type
       /// value that is set.  This is a requirement of the JavaScript Proxy object.
       /// If you need to asynchronously wait for the property set to complete, use
       /// the 'setHostProperty' method which returns a promise as described above.
-      /// Synchronous object property set property synchronously blocks until the
+      /// Synchronous object property set synchronously blocks until the
       /// property is set.</para>
+      ///
+      /// <para>For example, suppose you have a COM object with the following interface.</para>
+      ///
+      /// <para>Add an instance of this interface into your JavaScript with
+      /// 'AddHostObjectToScript'.  In this case, name it 'sample'.</para>
+      ///
+      /// <para>In the HTML document, use the COM object using
+      /// 'chrome.webview.hostObjects.sample'.
+      /// Note that 'ICoreWebView2::AddHostObjectToScript' only applies to the
+      /// top-level document and not to frames. To add host objects to frames use
+      /// 'ICoreWebView2Frame::AddHostObjectToScript'.</para>
+      ///
+      /// <para>Exposing host objects to script has security risk.  For more information
+      /// about best practices, navigate to
+      /// [Best practices for developing secure WebView2 applications](/microsoft-edge/webview2/concepts/security).</para>
       /// </summary>
       function    AddHostObjectToScript(const aName : wvstring; const aObject : OleVariant): boolean;
       /// <summary>
@@ -720,26 +760,29 @@ type
       function    GetFavicon(aFormat: TWVFaviconImageFormat; const aBrowserComponent : TComponent) : boolean;
       /// <summary>
       /// <para>Print the current web page asynchronously to the specified printer with the provided settings.
-      /// See 'ICoreWebView2PrintSettings' for description of settings. Passing
-      /// nullptr for 'printSettings' results in default print settings used.</para>
+      /// See 'ICoreWebView2PrintSettings' for description of settings.
+      /// Passing nullptr for 'printSettings' results in default print settings used.</para>
+      ///
       /// <para>The handler will return 'errorCode' as 'S_OK' and 'printStatus' as COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE
       /// if 'printerName' doesn't match with the name of any installed printers on the user OS. The handler
       /// will return 'errorCode' as 'E_INVALIDARG' and 'printStatus' as COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR
       /// if the caller provides invalid settings for a given printer.</para>
+      ///
       /// <para>The async 'Print' operation completes when it finishes printing to the printer.
       /// At this time the 'ICoreWebView2PrintCompletedHandler' is invoked.
-      /// Only one 'Printing' operation can be in progress at a time. If 'Print' is called while a 'Print' or 'PrintToPdf'
+      /// Only one printing operation can be in progress at a time. If 'Print' is called while a 'Print' or 'PrintToPdf'
       /// or 'PrintToPdfStream' or 'ShowPrintUI' job is in progress, the completed handler is immediately invoked
       /// with 'E_ABORT' and 'printStatus' is COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR.
       /// This is only for printing operation on one webview.</para>
+      ///
       /// <code>
       /// |       errorCode     |      printStatus                              |               Notes                                                                           |
       /// | --- | --- | --- |
       /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_SUCCEEDED           | Print operation succeeded.                                                                    |
       /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE | If specified printer is not found or printer status is not available, offline or error state. |
-      /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation is failed.                                                                    |
+      /// |        S_OK         | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation failed.                                                                    |
       /// |     E_INVALIDARG    | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | If the caller provides invalid settings for the specified printer.                            |
-      /// |       E_ABORT       | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation is failed as printing job already in progress.                                |
+      /// |       E_ABORT       | COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR         | Print operation failed as printing job already in progress.                                |
       /// </code>
       /// </summary>
       function    Print(const aPrintSettings: ICoreWebView2PrintSettings; const aHandler: ICoreWebView2PrintCompletedHandler): boolean;
@@ -757,7 +800,7 @@ type
       /// nullptr for 'printSettings' results in default print settings used.</para>
       /// <para>The async 'PrintToPdfStream' operation completes when it finishes
       /// writing to the stream. At this time the 'ICoreWebView2PrintToPdfStreamCompletedHandler'
-      /// is invoked. Only one 'Printing' operation can be in progress at a time. If
+      /// is invoked. Only one printing operation can be in progress at a time. If
       /// 'PrintToPdfStream' is called while a 'PrintToPdfStream' or 'PrintToPdf' or 'Print'
       /// or 'ShowPrintUI' job is in progress, the completed handler is immediately invoked with 'E_ABORT'.
       /// This is only for printing operation on one webview.</para>
@@ -789,7 +832,7 @@ type
       /// <summary>
       /// Run JavaScript code from the JavaScript parameter in the current
       /// top-level document rendered in the WebView.
-      /// The result of the execution is returned asynchronously in the CoreWebView2ExecuteScriptResult object
+      /// The result of the execution is returned asynchronously in the ICoreWebView2ExecuteScriptResult object
       /// which has methods and properties to obtain the successful result of script execution as well as any
       /// unhandled JavaScript exceptions.
       /// If this method is
@@ -836,17 +879,17 @@ type
       /// [COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS](/microsoft-edge/webview2/reference/win32/icorewebview2#corewebview2_web_resource_request_source_kinds).
       ///
       /// Because service workers and shared workers run separately from any one
-      /// HTML document their WebResourceRequested may be raised for any
-      /// CoreWebView2 that has appropriate filters added in the same
-      /// CoreWebView2Profile. WebResourceRequested is not raised for requests
+      /// HTML document their 'WebResourceRequested' may be raised for any
+      /// 'ICoreWebView2' that has appropriate filters added in the same
+      /// 'ICoreWebView2Profile'. 'WebResourceRequested' is not raised for requests
       /// from service workers or shared workers that belong to a different
-      /// CoreWebView2Profile, including an InPrivate profile, even if both
-      /// profiles share the same CoreWebView2Environment. You should only add
-      /// a WebResourceRequested filter for
-      /// COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER or
-      /// COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER on
-      /// one CoreWebView2 per CoreWebView2Profile to avoid handling the same
-      /// WebResourceRequested event multiple times.
+      /// 'ICoreWebView2Profile', including an InPrivate profile, even if both
+      /// profiles share the same 'ICoreWebView2Environment'. You should only add
+      /// a 'WebResourceRequested' filter for
+      /// 'COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER' or
+      /// 'COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER' on
+      /// one 'ICoreWebView2' per 'ICoreWebView2Profile' to avoid handling the same
+      /// 'WebResourceRequested' event multiple times.
       ///
       /// | URI Filter String | Request URI | Match | Notes |
       /// | ---- | ---- | ---- | ---- |
@@ -999,7 +1042,7 @@ type
       /// </remarks>
       property CookieManager                        : ICoreWebView2CookieManager                read GetCookieManager;
       /// <summary>
-      /// Exposes the CoreWebView2Environment used to create this CoreWebView2.
+      /// Exposes the 'ICoreWebView2Environment' used to create this 'ICoreWebView2'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_2#get_environment">See the ICoreWebView2_2 article.</see></para>
@@ -1015,14 +1058,14 @@ type
       /// </remarks>
       property IsSuspended                          : boolean                                   read GetIsSuspended;
       /// <summary>
-      /// Indicates whether all audio output from this CoreWebView2 is muted or not.
+      /// Indicates whether all audio output from this ICoreWebView2 is muted or not.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_8#get_ismuted">See the ICoreWebView2_8 article.</see></para>
       /// </remarks>
       property IsMuted                              : boolean                                   read GetIsMuted                               write SetIsMuted;
       /// <summary>
-      /// Indicates whether any audio output from this CoreWebView2 is playing.
+      /// Indicates whether any audio output from this ICoreWebView2 is playing.
       /// This property will be true if audio is playing even if IsMuted is true.
       /// </summary>
       /// <remarks>
@@ -1061,10 +1104,10 @@ type
       /// </remarks>
       property StatusBarText                        : wvstring                                  read GetStatusBarText;
       /// <summary>
-      /// The associated 'ICoreWebView2Profile' object. If this CoreWebView2 was created with a
-      /// CoreWebView2ControllerOptions, the CoreWebView2Profile will match those specified options.
-      /// Otherwise if this CoreWebView2 was created without a CoreWebView2ControllerOptions, then
-      /// this will be the default CoreWebView2Profile for the corresponding CoreWebView2Environment.
+      /// The associated 'ICoreWebView2Profile' object. If this 'ICoreWebView2' was created with a
+      /// 'ICoreWebView2ControllerOptions', the 'ICoreWebView2Profile' will match those specified options.
+      /// Otherwise if this 'ICoreWebView2' was created without a 'ICoreWebView2ControllerOptions', then
+      /// this will be the default 'ICoreWebView2Profile' for the corresponding 'ICoreWebView2Environment'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_13#get_profile">See the ICoreWebView2_13 article.</see></para>
@@ -1080,8 +1123,39 @@ type
       /// </remarks>
       property FaviconURI                           : wvstring                                  read GetFaviconURI;
       /// <summary>
-      /// 'MemoryUsageTargetLevel' indicates desired memory consumption level of
-      /// WebView.
+      /// <para>'MemoryUsageTargetLevel' indicates desired memory consumption level of
+      /// WebView.</para>
+      /// <para>An app may set 'MemoryUsageTargetLevel' to indicate desired memory
+      /// consumption level of WebView. Scripts will not be impacted and continue
+      /// to run. This is useful for inactive apps that still want to run scripts
+      /// and/or keep network connections alive and therefore could not call
+      /// 'TrySuspend' and 'Resume' to reduce memory consumption. These apps can
+      /// set memory usage target level to 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW'
+      /// when the app becomes inactive, and set back to
+      /// 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL' when the app becomes
+      /// active. It is not necessary to set 'ICoreWebView2Controller.IsVisible'
+      /// property to 'FALSE' when setting the property.</para>
+      /// <para>It is a best effort operation to change memory usage level, and the
+      /// API will return before the operation completes.</para>
+      /// <para>Setting the level to 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW'
+      /// could potentially cause memory for some WebView browser processes to be
+      /// swapped out to disk in some circumstances.</para>
+      /// <para>It is a best effort to reduce memory usage as much as possible. If a script
+      /// runs after its related memory has been swapped out, the memory will be swapped
+      /// back in to ensure the script can still run, but performance might be impacted.
+      /// Therefore, the app should set the level back to
+      /// 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL' when the app becomes
+      /// active again. Setting memory usage target level back to normal will not happen
+      /// automatically.</para>
+      /// <para>An app should choose to use either the combination of 'TrySuspend' and 'Resume'
+      /// or the combination of setting MemoryUsageTargetLevel to low and normal. It is
+      /// not advisable to mix them.</para>
+      /// <para>Trying to set 'MemoryUsageTargetLevel' while suspended will be ignored.
+      /// The 'TrySuspend' and 'Resume' methods will change the 'MemoryUsageTargetLevel'.</para>
+      /// <para>'TrySuspend' will automatically set 'MemoryUsageTargetLevel' to low while
+      /// 'Resume' on suspended WebView will automatically set 'MemoryUsageTargetLevel'
+      /// to normal. Calling 'Resume' when the WebView is not suspended would not change
+      /// 'MemoryUsageTargetLevel'.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_19#get_memoryusagetargetlevel">See the ICoreWebView2_19 article.</see></para>

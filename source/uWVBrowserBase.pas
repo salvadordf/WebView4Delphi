@@ -679,21 +679,21 @@ type
       /// </remarks>
       function    NavigateToString(const aHTMLContent: wvstring) : boolean;
       /// <summary>
-      /// <para>Navigates using a constructed WebResourceRequest object. This lets you
+      /// <para>Navigates using a constructed 'ICoreWebView2WebResourceRequest' object. This lets you
       /// provide post data or additional request headers during navigation.
-      /// The headers in the WebResourceRequest override headers
-      /// added by WebView2 runtime except for Cookie headers.
-      /// Method can only be either "GET" or "POST". Provided post data will only
-      /// be sent only if the method is "POST" and the uri scheme is HTTP(S).</para>
+      /// The headers in the 'ICoreWebView2WebResourceRequest' override headers
+      /// added by WebView2 runtime except for Cookie headers.</para>
+      /// <para>Method can only be either "GET" or "POST". Provided post data will only
+      /// be sent if the method is "POST" and the uri scheme is HTTP(S).</para>
       ///
       /// <para>The headers are sent with the initial request and with every redirect,
       /// including redirects to a different origin. They are also stored with the
       /// navigation history entry, so reload and back or forward navigations send
       /// them again.</para>
       /// <para>Do not include credentials, such as an 'Authorization' header, unless you
-      /// trust every server to which the navigation might be redirected.
-      /// To control which origins receive a header, omit it from the
-      /// 'WebResourceRequest' and add it for trusted origins in a
+      /// trust every server to which the navigation might be redirected.</para>
+      /// <para>To control which origins receive a header, omit it from the
+      /// 'ICoreWebView2WebResourceRequest' and add it for trusted origins in a
       /// 'WebResourceRequested' event handler. Alternatively, use
       /// 'WebResourceRequested' to remove the header when a redirect targets an
       /// untrusted origin.</para>
@@ -714,20 +714,32 @@ type
       function    SubscribeToDevToolsProtocolEvent(const aEventName : wvstring; aEventID : integer = 0) : boolean;
       /// <summary>
       /// <para>Runs an asynchronous 'DevToolsProtocol' method.</para>
+      ///
+      /// <para>For more information about available methods, navigate to
+      /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot).</para>
+      ///
+      /// <para>The 'aMethodName' parameter is the full name of the method in the
+      /// '{domain}.{method}' format.  The 'aParametersAsJson' parameter is a JSON
+      /// formatted string containing the parameters for the corresponding method.</para>
+      ///
       /// <para>The TWVBrowserBase.OnCallDevToolsProtocolMethodCompleted event is triggered
-      /// when it finishes executing. This function returns E_INVALIDARG if the 'aMethodName' is
-      /// unknown or the 'aParametersAsJson' has an error.  In the case of such an error, the
-      /// 'aReturnObjectAsJson' parameter of the event will include information
+      /// when it finishes executing. OnCallDevToolsProtocolMethodCompleted is run with the return object of the
+      /// method as a JSON string.  If the 'aMethodName' is unknown or the 'aParametersAsJson' has an error,
+      /// OnCallDevToolsProtocolMethodCompleted is run with 'E_INVALIDARG'
+      /// as the 'errorCode' and the 'returnObjectAsJson' parameter will include information
       /// about the error.</para>
+      ///
       /// <para>Note even though WebView2 dispatches the CDP messages in the order called,
       /// CDP method calls may be processed out of order.
       /// If you require CDP methods to run in a particular order, you should wait
-      /// for the previous method is finished before calling the next method.</para>
+      /// for the previous method's completed handler to run before calling the
+      /// next method.</para>
+      ///
       /// <para>If the method is to run in add_NewWindowRequested handler it should be called
       /// before the new window is set if the cdp message should affect the initial navigation. If
       /// called after setting the NewWindow property, the cdp messages
       /// may or may not apply to the initial navigation and may only apply to the subsequent navigation.
-      /// For more details see 'ICoreWebView2NewWindowRequestedEventArgs::put_NewWindow'.</para>
+      /// For more details see 'ICoreWebView2NewWindowRequestedEventArgs.put_NewWindow'.</para>
       /// </summary>
       /// <param name="aMethodName">The DevTools protocol full method name.</param>
       /// <param name="aParametersAsJson">JSON formatted string containing the parameters for the corresponding method.</param>
@@ -740,25 +752,32 @@ type
       /// <summary>
       /// <para>Runs an asynchronous 'DevToolsProtocol' method for a specific session of
       /// an attached target.</para>
-      /// <para>There could be multiple 'DevToolsProtocol' targets in a WebView.
-      /// Besides the top level page, iframes from different origin and web workers
-      /// are also separate targets. Attaching to these targets allows interaction with them.
-      /// When the DevToolsProtocol is attached to a target, the connection is identified
+      /// <para>There could be multiple 'DevToolsProtocol' targets in a WebView.</para>
+      /// <para>Besides the top level page, iframes from different origin and web workers
+      /// are also separate targets. Attaching to these targets allows interaction with them.</para>
+      /// <para>When the DevToolsProtocol is attached to a target, the connection is identified
       /// by a sessionId.</para>
       /// <para>To use this API, you must set the 'flatten' parameter to true when calling
-      /// 'Target.attachToTarget' or 'Target.setAutoAttach' 'DevToolsProtocol' method.
-      /// Using 'Target.setAutoAttach' is recommended as that would allow you to attach
+      /// 'Target.attachToTarget' or 'Target.setAutoAttach' 'DevToolsProtocol' method.</para>
+      /// <para>Using 'Target.setAutoAttach' is recommended as that would allow you to attach
       /// to dedicated worker targets, which are not discoverable via other APIs like
       /// 'Target.getTargets'.</para>
-      /// <para>The TWVBrowserBase.OnCallDevToolsProtocolMethodCompleted event is triggered
-      /// when it finishes executing. This function returns E_INVALIDARG if the 'aMethodName' is
-      /// unknown or the 'aParametersAsJson' has an error.  In the case of such an error, the
-      /// 'aReturnObjectAsJson' parameter of the event will include information
+      /// <para>For more information about targets and sessions, navigate to
+      /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot/Target).
+      /// For more information about available methods, navigate to
+      /// [DevTools Protocol Viewer](https://chromedevtools.github.io/devtools-protocol/tot).</para>
+      /// <para>The 'aSessionId' parameter is the sessionId for an attached target.</para>
+      /// <para>nullptr or empty string is treated as the session for the default target for the top page.</para>
+      /// <para>The 'aMethodName' parameter is the full name of the method in the
+      /// '{domain}.{method}' format.  The 'aParametersAsJson' parameter is a JSON
+      /// formatted string containing the parameters for the corresponding method.</para>
+      /// <para>The 'Invoke' method of the 'handler' is run when the method
+      /// asynchronously completes.  'Invoke' is run with the return object of the
+      /// method as a JSON string.  If the 'aMethodName' is
+      /// unknown or the 'aParametersAsJson' has an error, 'Invoke' is run with 'E_INVALIDARG'
+      /// as the 'errorCode' and the
+      /// 'returnObjectAsJson' parameter of the handler will include information
       /// about the error.</para>
-      /// <para>Note even though WebView2 dispatches the CDP messages in the order called,
-      /// CDP method calls may be processed out of order.
-      /// If you require CDP methods to run in a particular order, you should wait
-      /// for the previous method is finished before calling the next method.</para>
       /// </summary>
       /// <param name="aSessionId">The sessionId for an attached target. An empty string is treated as the session for the default target for the top page.</param>
       /// <param name="aMethodName">The DevTools protocol full method name.</param>
@@ -792,7 +811,7 @@ type
       /// </remarks>
       function    FocusPrevious : boolean;
       /// <summary>
-      /// <para>Run JavaScript code from the JavaScript parameter in the current
+      /// <para>Run JavaScript code from the aJavaScript parameter in the current
       /// top-level document rendered in the WebView.</para>
       /// <para>The TWVBrowserBase.OnExecuteScriptWithResultCompleted event is triggered
       /// when it finishes executing.</para>
@@ -802,7 +821,7 @@ type
       /// <para>If this method is run after the NavigationStarting event during a navigation, the script
       /// runs in the new document when loading it, around the time
       /// ContentLoading is run. This operation executes the script even if
-      /// ICoreWebView2Settings.IsScriptEnabled is set to FALSE.</para>
+      /// TWVBrowserBase.ScriptEnabled is set to FALSE.</para>
       /// </summary>
       /// <param name="aJavaScript">The JavaScript code.</param>
       /// <param name="aExecutionID">A custom event ID that will be passed as a parameter in the TWVBrowserBase event.</param>
@@ -811,21 +830,25 @@ type
       /// </remarks>
       function    ExecuteScriptWithResult(const aJavaScript: wvstring; aExecutionID : integer = 0): boolean;
       /// <summary>
-      /// <para>Run JavaScript code from the aJavaScript parameter in the current
+      /// <para>Run JavaScript code from the 'aJavaScript' parameter in the current
       /// top-level document rendered in the WebView.</para>
+      ///
       /// <para>The TWVBrowserBase.OnExecuteScriptCompleted event is triggered
       /// when it finishes executing.</para>
-      /// <para>The result of evaluating the provided JavaScript is available in the
-      /// aResultObjectAsJson parameter of the TWVBrowserBase.OnExecuteScriptCompleted
-      /// event as a JSON encoded string.  If the result is undefined, contains a reference
-      /// cycle, or otherwise is not able to be encoded into JSON, then the result
-      /// is considered to be null, which is encoded in JSON as the string "null".
-      /// If the script that was run throws an unhandled exception, then the result is
-      /// also "null".</para>
-      /// <para>If the method is run after the 'NavigationStarting' event during a navigation,
-      /// the script runs in the new document when loading it, around the time
+      ///
+      /// <para>The result of evaluating the provided JavaScript is passed to
+      /// the completion handler. The result value is a JSON encoded string.
+      /// If the result is undefined, contains a reference cycle, or otherwise
+      /// is not able to be encoded into JSON, then the result is considered to
+      /// be null, which is encoded in JSON as the string "null".</para>
+      ///
+      /// <para>A function that has no explicit return value returns undefined. If the
+      /// script that was run throws an unhandled exception, then the result is
+      /// also "null".  This method is applied asynchronously. If the method is
+      /// run after the 'NavigationStarting' event during a navigation, the script
+      /// runs in the new document when loading it, around the time
       /// 'ContentLoading' is run.  This operation executes the script even if
-      /// 'ICoreWebView2Settings.IsScriptEnabled' is set to 'FALSE'.</para>
+      /// TWVBrowserBase.ScriptEnabled is set to 'FALSE'.</para>
       /// </summary>
       /// <param name="aJavaScript">The JavaScript code.</param>
       /// <param name="aExecutionID">A custom event ID that will be passed as a parameter in the TWVBrowserBase event.</param>
@@ -864,13 +887,13 @@ type
       /// <para>Sets permission state for the given permission kind and origin
       /// asynchronously. The change persists across sessions until it is changed by
       /// another call to 'SetPermissionState', or by setting the 'State' property
-      /// in 'PermissionRequestedEventArgs'.</para>
+      /// in 'ICoreWebView2PermissionRequestedEventArgs'.</para>
       /// <para>Setting the state to 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT' will
       /// erase any state saved in the profile and restore the default behavior.</para>
       /// <para>The origin should have a valid scheme and host (e.g. "https://www.example.com"),
       /// otherwise the method fails with 'E_INVALIDARG'. Additional URI parts like
-      /// path and fragment are ignored. For example, "https://wwww.example.com/app1/index.html/"
-      /// is treated the same as "https://wwww.example.com".</para>
+      /// path and fragment are ignored. For example, "https://www.example.com/app1/index.html/"
+      /// is treated the same as "https://www.example.com".</para>
       /// <para>This function triggers the TWVBrowserBase.OnSetPermissionStateCompleted event.</para>
       /// </summary>
       /// <remarks>
@@ -895,10 +918,10 @@ type
       /// <para>The extension folder path is the topmost folder of an unpacked browser extension and
       /// contains the browser extension manifest file.</para>
       /// <para>If the 'extensionFolderPath' is an invalid path or doesn't contain the extension manifest.json
-      /// file, this function will return 'ERROR_FILE_NOT_FOUND' to callers.</para>
-      /// <para>Installed extension will default 'IsEnabled' to true.</para>
+      /// file, this function will return 'HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)' to callers.</para>
+      /// <para>Installed extension will default 'IsEnabled' to 'TRUE'.</para>
       /// <para>When 'AreBrowserExtensionsEnabled' is 'FALSE', 'AddBrowserExtension' will fail and return
-      /// HRESULT 'ERROR_NOT_SUPPORTED'.</para>
+      /// HRESULT 'HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)'.</para>
       /// <para>During installation, the content of the extension is not copied to the user data folder.
       /// Once the extension is installed, changing the content of the extension will cause the
       /// extension to be removed from the installed profile.</para>
@@ -956,19 +979,20 @@ type
       /// </remarks>
       function    DeleteProfile: boolean;
       /// <summary>
-      /// <para>An app may call the 'TrySuspend' API to have the WebView2 consume less memory.
-      /// This is useful when a Win32 app becomes invisible, or when a Universal Windows
+      /// <para>An app may call the 'TrySuspend' API to have the WebView2 consume less memory.</para>
+      /// <para>This is useful when a Win32 app becomes invisible, or when a Universal Windows
       /// Platform app is being suspended, during the suspended event handler before completing
       /// the suspended event.</para>
-      /// <para>The IsVisible property must be false when the API is called.
-      /// Otherwise, the API fails with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.
-      /// Suspending is similar to putting a tab to sleep in the Edge browser. Suspending pauses
+      /// <para>The 'ICoreWebView2Controller.IsVisible' property must be 'FALSE' when the API is called.
+      /// Otherwise, the API fails with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.</para>
+      /// <para>Suspending is similar to putting a tab to sleep in the Edge browser. Suspending pauses
       /// WebView script timers and animations, minimizes CPU usage for the associated
       /// browser renderer process and allows the operating system to reuse the memory that was
       /// used by the renderer process for other processes.</para>
       /// <para>Note that Suspend is best effort and considered completed successfully once the request
       /// is sent to browser renderer process. If there is a running script, the script will continue
-      /// to run and the renderer process will be suspended after that script is done.
+      /// to run and the renderer process will be suspended after that script is done.</para>
+      /// <para>See [Sleeping Tabs FAQ](https://techcommunity.microsoft.com/t5/articles/sleeping-tabs-faq/m-p/1705434)
       /// for conditions that might prevent WebView from being suspended. In those situations,
       /// the completed handler will be invoked with isSuccessful as false and errorCode as S_OK.
       /// The WebView will be automatically resumed when it becomes visible. Therefore, the
@@ -979,6 +1003,7 @@ type
       /// <para>All WebView APIs can still be accessed when a WebView is suspended. Some APIs like Navigate
       /// will auto resume the WebView. To avoid unexpected auto resume, check 'IsSuspended' property
       /// before calling APIs that might change WebView state.</para>
+      ///
       /// <para>This function is asynchronous and it triggers the TWVBrowserBase.OnTrySuspendCompleted event when it finishes executing.</para>
       /// </summary>
       /// <remarks>
@@ -1085,25 +1110,23 @@ type
       /// </remarks>
       function    OpenTaskManagerWindow : boolean;
       /// <summary>
-      /// <para>Post the specified webMessage to the top level document in this WebView.
-      /// The main page receives the message by subscribing to the 'message' event of the
-      /// 'window.chrome.webview' of the page document.</para>
+      /// <para>Posts the specified 'aWebMessageAsJson' to the frame.
+      /// The frame receives the message by subscribing to the 'message' event of
+      /// the 'window.chrome.webview' of the frame document.</para>
       /// <code>
-      /// '''cpp
       /// window.chrome.webview.addEventListener('message', handler)
       /// window.chrome.webview.removeEventListener('message', handler)
-      /// '''
       /// </code>
-      /// <para>The event args is an instance of 'MessageEvent'.  The
+      /// <para>The event args is an instance of 'MessageEvent'. The
       /// 'ICoreWebView2Settings.IsWebMessageEnabled' setting must be 'TRUE' or
-      /// the web message will not be sent. The 'data' property of the event
-      /// arg is the 'webMessage' string parameter parsed as a JSON string into a
-      /// JavaScript object.  The 'source' property of the event arg is a reference
-      ///  to the 'window.chrome.webview' object.  For information about sending
+      /// the message will not be sent. The 'data' property of the event
+      /// args is the 'aWebMessageAsJson' string parameter parsed as a JSON string into a
+      /// JavaScript object. The 'source' property of the event args is a reference
+      /// to the 'window.chrome.webview' object.  For information about sending
       /// messages from the HTML document in the WebView to the host, navigate to
       /// [add_WebMessageReceived](/microsoft-edge/webview2/reference/win32/icorewebview2#add_webmessagereceived).
-      /// The message is delivered asynchronously.  If a navigation occurs before
-      /// the message is posted to the page, the message is discarded.</para>
+      /// The message is delivered asynchronously. If a navigation occurs before the
+      /// message is posted to the page, the message is discarded.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2#postwebmessageasjson">See the ICoreWebView2 article.</see></para>
@@ -1207,18 +1230,18 @@ type
       /// 'requestSourceKinds' equals to zero. For more information about request
       /// source kinds, navigate to
       /// [COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS](/microsoft-edge/webview2/reference/win32/icorewebview2#corewebview2_web_resource_request_source_kinds).</para>
-      /// <para>Because service workers and shared workers run separately from
-      /// any one HTML document their WebResourceRequested may be raised for any
-      /// CoreWebView2 that has appropriate filters added in the same
-      /// CoreWebView2Profile. WebResourceRequested is not raised for requests
+      /// <para>Because service workers and shared workers run separately from any one
+      /// HTML document their 'WebResourceRequested' may be raised for any
+      /// 'ICoreWebView2' that has appropriate filters added in the same
+      /// 'ICoreWebView2Profile'. 'WebResourceRequested' is not raised for requests
       /// from service workers or shared workers that belong to a different
-      /// CoreWebView2Profile, including an InPrivate profile, even if both
-      /// profiles share the same CoreWebView2Environment. You should only add
-      /// a WebResourceRequested filter for
-      /// COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER or
-      /// COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER on
-      /// one CoreWebView2 per CoreWebView2Profile to avoid handling the same
-      /// WebResourceRequested event multiple times.</para>
+      /// 'ICoreWebView2Profile', including an InPrivate profile, even if both
+      /// profiles share the same 'ICoreWebView2Environment'. You should only add
+      /// a 'WebResourceRequested' filter for
+      /// 'COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER' or
+      /// 'COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER' on
+      /// one 'ICoreWebView2' per 'ICoreWebView2Profile' to avoid handling the same
+      /// 'WebResourceRequested' event multiple times.</para>
       /// <code>
       /// | URI Filter String | Request URI | Match | Notes |
       /// | ---- | ---- | ---- | ---- |
@@ -1293,10 +1316,10 @@ type
       /// <para>Add the provided host object to script running in the WebView with the
       /// specified name.  Host objects are exposed as host object proxies using
       /// 'window.chrome.webview.hostObjects.{name}'.  Host object proxies are
-      /// promises and resolves to an object representing the host object.  The
-      /// promise is rejected if the app has not added an object with the name.</para>
-      /// <para>When JavaScript code access a property or method of the object, a promise
-      ///  is return, which resolves to the value returned from the host for the
+      /// promises and resolve to an object representing the host object.  The
+      /// promise is rejected if the app has not added an object with the name.
+      /// When JavaScript code accesses a property or method of the object, a promise
+      ///  is returned, which resolves to the value returned from the host for the
       /// property or method, or rejected in case of error, for example, no
       /// property or method on the object or parameters are not valid.</para>
       ///
@@ -1309,6 +1332,7 @@ type
       /// 'DISPID'.  Such callback method invocations will return immediately and will
       /// not wait for the JavaScript function to run and so will not provide the return
       /// value of the JavaScript function.</para>
+      ///
       /// <para>Nested arrays are supported up to a depth of 3.  Arrays of by
       /// reference types are not supported. 'VT_EMPTY' and 'VT_NULL' are mapped
       /// into JavaScript as 'null'.  In JavaScript, 'null' and undefined are
@@ -1326,7 +1350,7 @@ type
       /// <para>Synchronous host object proxies and asynchronous host object proxies may
       /// both use a proxy to the same host object.  Remote changes made by one
       /// proxy propagates to any other proxy of that same host object whether
-      /// the other proxies and synchronous or asynchronous.</para>
+      /// the other proxies are synchronous or asynchronous.</para>
       ///
       /// <para>While JavaScript is blocked on a synchronous run to native code, that
       /// native code is unable to run back to JavaScript.  Attempts to do so fail
@@ -1346,6 +1370,7 @@ type
       ///
       /// <para>The 'chrome.webview.hostObjects.options' object provides the ability to
       /// change some functionality of host objects.</para>
+      ///
       /// <code>
       /// Options property | Details
       /// ---|---
@@ -1353,12 +1378,14 @@ type
       /// 'log' | This is a callback that will be called with debug information. For example, you can set this to 'console.log.bind(console)' to have it print debug information to the console to help when troubleshooting host object usage. By default this is null.
       /// 'shouldSerializeDates' | By default this is false, and javascript Date objects will be sent to host objects as a string using 'JSON.stringify'. You can set this property to true to have Date objects properly serialize as a 'VT_DATE' when sending to the native host object, and have 'VT_DATE' properties and return values create a javascript Date object.
       /// 'defaultSyncProxy' | When calling a method on a synchronous proxy, the result should also be a synchronous proxy. But in some cases, the sync/async context is lost (for example, when providing to native code a reference to a function, and then calling that function in native code). In these cases, the proxy will be asynchronous, unless this property is set.
-      /// 'forceAsyncMethodMatches ' | This is an array of regular expressions. When calling a method on a synchronous proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array. Setting this value to 'Async' will make any method that ends with Async be an asynchronous method call. If an async method doesn't match here and isn't forced to be asynchronous, the method will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise, rather than returning a promise.
+      /// 'forceAsyncMethodMatches' | This is an array of regular expressions. When calling a method on a synchronous proxy, the method call will be performed asynchronously if the method name matches a string or regular expression in this array. Setting this value to 'Async' will make any method that ends with Async be an asynchronous method call. If an async method doesn't match here and isn't forced to be asynchronous, the method will be invoked synchronously, blocking execution of the calling JavaScript and then returning the resolution of the promise, rather than returning a promise.
       /// 'ignoreMemberNotFoundError' | By default, an exception is thrown when attempting to get the value of a proxy property that doesn't exist on the corresponding native class. Setting this property to 'true' switches the behavior to match Chakra WinRT projection (and general JavaScript) behavior of returning 'undefined' with no error.
       /// 'shouldPassTypedArraysAsArrays' | By default, typed arrays are passed to the host as 'IDispatch'. To instead pass typed arrays to the host as 'array', set this to 'true'.
       /// </code>
+      ///
       /// <para>Host object proxies additionally have the following methods which run
       /// locally.</para>
+      ///
       /// <code>
       /// Method name | Details
       /// ---|---
@@ -1366,8 +1393,9 @@ type
       ///'getLocalProperty', 'setLocalProperty' | Perform property get, or property set locally.  Use the methods to force getting or setting a property on the host object proxy rather than on the host object it represents. For instance, 'proxy.unknownProperty' gets the property named 'unknownProperty' from the host proxied object.  But proxy.getLocalProperty('unknownProperty') gets the value of the property 'unknownProperty' on the proxy object.
       ///'sync' | Asynchronous host object proxies expose a sync method which returns a promise for a synchronous host object proxy for the same host object.  For example, 'chrome.webview.hostObjects.sample.methodCall()' returns an asynchronous host object proxy.  Use the 'sync' method to obtain a synchronous host object proxy instead: 'const syncProxy = await chrome.webview.hostObjects.sample.methodCall().sync()'.
       ///'async' | Synchronous host object proxies expose an async method which blocks and returns an asynchronous host object proxy for the same host object.  For example, 'chrome.webview.hostObjects.sync.sample.methodCall()' returns a synchronous host object proxy.  Running the 'async' method on this blocks and then returns an asynchronous host object proxy for the same host object: 'const asyncProxy = chrome.webview.hostObjects.sync.sample.methodCall().async()'.
-      ///'then' | Asynchronous host object proxies have a 'then' method.  Allows proxies to be awaitable.  'then' returns a promise that resolves with a representation of the host object.  If the proxy represents a JavaScript literal, a copy of that is returned locally.  If the proxy represents a function, a non-awaitable proxy is returned.  If the proxy represents a JavaScript object with a mix of literal properties and function properties, the a copy of the object is returned with some properties as host object proxies.
+      ///'then' | Asynchronous host object proxies have a 'then' method.  Allows proxies to be awaitable.  'then' returns a promise that resolves with a representation of the host object.  If the proxy represents a JavaScript literal, a copy of that is returned locally.  If the proxy represents a function, a non-awaitable proxy is returned.  If the proxy represents a JavaScript object with a mix of literal properties and function properties, a copy of the object is returned with some properties as host object proxies.
       /// </code>
+      ///
       /// <para>All other property and method invocations (other than the above Remote
       /// object proxy methods, 'forceLocalProperties' list, and properties on
       /// Function and Object prototypes) are run remotely.  Asynchronous host
@@ -1383,8 +1411,23 @@ type
       /// value that is set.  This is a requirement of the JavaScript Proxy object.
       /// If you need to asynchronously wait for the property set to complete, use
       /// the 'setHostProperty' method which returns a promise as described above.
-      /// Synchronous object property set property synchronously blocks until the
+      /// Synchronous object property set synchronously blocks until the
       /// property is set.</para>
+      ///
+      /// <para>For example, suppose you have a COM object with the following interface.</para>
+      ///
+      /// <para>Add an instance of this interface into your JavaScript with
+      /// 'AddHostObjectToScript'.  In this case, name it 'sample'.</para>
+      ///
+      /// <para>In the HTML document, use the COM object using
+      /// 'chrome.webview.hostObjects.sample'.
+      /// Note that 'ICoreWebView2::AddHostObjectToScript' only applies to the
+      /// top-level document and not to frames. To add host objects to frames use
+      /// 'ICoreWebView2Frame::AddHostObjectToScript'.</para>
+      ///
+      /// <para>Exposing host objects to script has security risk.  For more information
+      /// about best practices, navigate to
+      /// [Best practices for developing secure WebView2 applications](/microsoft-edge/webview2/concepts/security).</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2#addhostobjecttoscript">See the ICoreWebView2 article.</see></para>
@@ -1423,7 +1466,7 @@ type
       /// Remove the corresponding JavaScript added using
       /// 'AddScriptToExecuteOnDocumentCreated' with the specified script ID. The
       /// script ID should be the one returned by the 'AddScriptToExecuteOnDocumentCreated'.
-      /// Both use 'AddScriptToExecuteOnDocumentCreated' and this method in 'NewWindowRequested'
+      /// Using both 'AddScriptToExecuteOnDocumentCreated' and this method in 'NewWindowRequested'
       /// event handler at the same time sometimes causes trouble.  Since invalid scripts will
       /// be ignored, the script IDs you got may not be valid anymore.
       /// </summary>
@@ -1691,10 +1734,10 @@ type
       function    SendPointerInput(aEventKind : TWVPointerEventKind; const aPointerInfo : ICoreWebView2PointerInfo) : boolean;
       /// <summary>
       /// <para>This function is only available in "Windowless mode" and corresponds to
-      /// [IDropTarget::DragEnter](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragenter).</para>
+      /// [IDropTarget.DragEnter](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragenter).</para>
       /// <para>This function has a dependency on AllowExternalDrop property of
-      /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-      /// operation is not allowed if AllowExternalDrop property is set to false.</para>
+      /// ICoreWebView2Controller4 and returns E_FAIL to callers to indicate this
+      /// operation is not allowed if AllowExternalDrop property is set to FALSE.</para>
       /// <para>The hosting application must register as an IDropTarget and implement
       /// and forward DragEnter calls to this function.</para>
       /// <para>point parameter must be modified to include the WebView's offset and be in
@@ -1706,10 +1749,10 @@ type
       function    DragEnter(const dataObject: IDataObject; keyState: LongWord; point: TPoint; out effect: LongWord) : HResult;
       /// <summary>
       /// <para>This function is only available in "Windowless mode" and corresponds to
-      /// [IDropTarget::DragLeave](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragleave).</para>
+      /// [IDropTarget.DragLeave](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragleave).</para>
       /// <para>This function has a dependency on AllowExternalDrop property of
-      /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-      /// operation is not allowed if AllowExternalDrop property is set to false.</para>
+      /// ICoreWebView2Controller and returns E_FAIL to callers to indicate this
+      /// operation is not allowed if AllowExternalDrop property is set to FALSE.</para>
       /// <para>The hosting application must register as an IDropTarget and implement
       /// and forward DragLeave calls to this function.</para>
       /// </summary>
@@ -1719,10 +1762,10 @@ type
       function    DragLeave : HResult;
       /// <summary>
       /// <para>This function is only available in "Windowless mode" and corresponds to
-      /// [IDropTarget::DragOver](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragover).</para>
+      /// [IDropTarget.DragOver](/windows/win32/api/oleidl/nf-oleidl-idroptarget-dragover).</para>
       /// <para>This function has a dependency on AllowExternalDrop property of
-      /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-      /// operation is not allowed if AllowExternalDrop property is set to false.</para>
+      /// ICoreWebView2Controller and returns E_FAIL to callers to indicate this
+      /// operation is not allowed if AllowExternalDrop property is set to FALSE.</para>
       /// <para>The hosting application must register as an IDropTarget and implement
       /// and forward DragOver calls to this function.</para>
       /// <para>point parameter must be modified to include the WebView's offset and be in
@@ -1734,10 +1777,10 @@ type
       function    DragOver(keyState: LongWord; point: TPoint; out effect: LongWord) : HResult;
       /// <summary>
       /// <para>This function is only available in "Windowless mode" and corresponds to
-      /// [IDropTarget::Drop](/windows/win32/api/oleidl/nf-oleidl-idroptarget-drop).</para>
+      /// [IDropTarget.Drop](/windows/win32/api/oleidl/nf-oleidl-idroptarget-drop).</para>
       /// <para>This function has a dependency on AllowExternalDrop property of
-      /// CoreWebView2Controller and return E_FAIL to callers to indicate this
-      /// operation is not allowed if AllowExternalDrop property is set to false.</para>
+      /// ICoreWebView2Controller and returns E_FAIL to callers to indicate this
+      /// operation is not allowed if AllowExternalDrop property is set to FALSE.</para>
       /// <para>The hosting application must register as an IDropTarget and implement
       /// and forward Drop calls to this function.</para>
       /// <para>point parameter must be modified to include the WebView's offset and be in
@@ -1748,7 +1791,7 @@ type
       /// </remarks>
       function    Drop(const dataObject: IDataObject; keyState: LongWord; point: TPoint; out effect: LongWord) : HResult;
       /// <summary>
-      /// <para>If you are hosting a WebView2 using CoreWebView2CompositionController, you can call
+      /// <para>If you are hosting a WebView2 using ICoreWebView2CompositionController, you can call
       /// this method in your Win32 WndProc to determine if the mouse is moving over or
       /// clicking on WebView2 web content that should be considered part of a non-client region.</para>
       /// <para>The point parameter is expected to be in the client coordinate space of WebView2.
@@ -1773,7 +1816,7 @@ type
       /// This method is used to get the collection of rects that correspond
       /// to a particular TWVNonClientRegionKind. This is to be used in
       /// the callback of add_NonClientRegionChanged whose event args object contains
-      /// a region property of type TWVNonClientRegionKind.
+      /// a RegionKind property of type TWVNonClientRegionKind.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2compositioncontroller4#querynonclientregion">See the ICoreWebView2CompositionController4 article.</see></para>
@@ -1846,16 +1889,19 @@ type
       /// </remarks>
       function    GetFavicon(aFormat: TWVFaviconImageFormat = COREWEBVIEW2_FAVICON_IMAGE_FORMAT_PNG) : boolean;
       /// <summary>
-      /// Create a shared memory based buffer with the specified size in bytes.
-      /// The buffer can be shared with web contents in WebView by calling
-      /// 'PostSharedBufferToScript' on 'CoreWebView2' or 'CoreWebView2Frame' object.
-      /// Once shared, the same content of the buffer will be accessible from both
+      /// <para>Create a shared memory based buffer with the specified size in bytes.</para>
+      /// <para>The buffer can be shared with web contents in WebView by calling
+      /// 'PostSharedBufferToScript' on 'ICoreWebView2_17' or 'ICoreWebView2Frame4' object.</para>
+      /// <para>Once shared, the same content of the buffer will be accessible from both
       /// the app process and script in WebView. Modification to the content will be visible
-      /// to all parties that have access to the buffer.
-      /// The shared buffer is presented to the script as ArrayBuffer. All JavaScript APIs
-      /// that work for ArrayBuffer including Atomics APIs can be used on it.
-      /// There is currently a limitation that only size less than 2GB is supported.
+      /// to all parties that have access to the buffer.</para>
+      /// <para>The shared buffer is presented to the script as ArrayBuffer. All JavaScript APIs
+      /// that work for ArrayBuffer including Atomics APIs can be used on it.</para>
+      /// <para>There is currently a limitation that only size less than 2GB is supported.</para>
       /// </summary>
+      /// <param name="aSize">Buffer size in bytes.</param>
+      /// <param name="aSharedBuffer">The new ICoreWebView2SharedBuffer instance.</param>
+      /// <returns>True if successfull.</return>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment12#createsharedbuffer">See the ICoreWebView2Environment12 article.</see></para>
       /// </remarks>
@@ -1872,7 +1918,7 @@ type
       /// <summary>
       /// <para>Gets a snapshot collection of 'ProcessExtendedInfo's corresponding to all
       /// currently running processes associated with this 'ICoreWebView2Environment'
-      /// excludes crashpad process.</para>
+      /// except for crashpad process.</para>
       /// <para>This provides the same list of 'ProcessInfo's as what's provided in
       /// 'GetProcessInfos', but additionally provides a list of associated 'FrameInfo's
       /// which are actively running (showing or hiding UI elements) in the renderer
@@ -1898,51 +1944,68 @@ type
       /// </remarks>
       function    ShowSaveAsUI : boolean;
       /// <summary>
-      /// Initiates a find using the specified find options asynchronously.
-      /// Displays the Find bar and starts the find session. If a find session was already ongoing, it will be stopped and replaced with this new instance.
-      /// If called with an empty string, the Find bar is displayed but no finding occurs. Changing the FindOptions object after initiation won't affect the ongoing find session.
-      /// To change the ongoing find session, Start must be called again with a new or modified FindOptions object.
-      /// Start supports HTML and TXT document queries. In general, this API is designed for text-based find sessions.
-      /// If you start a find session programmatically on another file format that doesn't have text fields, the find session will try to execute but will fail to find any matches. (It will silently fail)
-      /// Note: The asynchronous action completes when the UI has been displayed with the find term in the UI bar, and the matches have populated on the counter on the find bar.
-      /// There may be a slight latency between the UI display and the matches populating in the counter.
-      /// The MatchCountChanged and ActiveMatchIndexChanged events are only raised after Start has completed; otherwise, they will have their default values (-1 for active match index and 0 for match count).
-      /// To start a new find session (beginning the search from the first match), call 'Stop' before invoking 'Start'.
-      /// If 'Start' is called consecutively with the same options and without calling 'Stop', the find session
-      /// will continue from the current position in the existing session.
-      /// Calling 'Start' without altering its parameters will behave either as 'FindNext' or 'FindPrevious', depending on the most recent search action performed.
-      /// Start will default to forward if neither have been called.
-      /// However, calling Start again during an ongoing find session does not resume from the point
-      /// of the current active match. For example, given the text "1 1 A 1 1" and initiating a find session for "A",
-      /// then starting another find session for "1", it will start searching from the beginning of the document,
-      /// regardless of the previous active match. This behavior indicates that changing the find query initiates a
-      /// completely new find session, rather than continuing from the previous match index.
+      /// <para>Initiates a find using the specified find options asynchronously.</para>
+      ///
+      /// <para>Initiates a find operation using the specified options asynchronously.
+      /// Starting find is an asynchronous operation and can be configured with
+      /// notification handlers to know when the starting find operation has
+      /// completed. The Find dialog will appear after the StartAsync operation
+      /// completes. Note that the async behavior only applies to starting the
+      /// find, not to the entire find dialog session.</para>
+      ///
+      /// <para>Displays the Find bar and starts the find session, replacing any
+      /// existing session. Shows the Find bar even with empty search strings
+      /// (no actual finding occurs). Supports HTML and TXT document queries;
+      /// silently fails on unsupported formats. FindOptions changes after
+      /// initiation don't affect the active session.</para>
+      ///
+      /// <para>The async action completes when the Find bar UI displays the search term
+      /// and the match counter populates (may have slight latency). The
+      /// 'MatchCountChanged' and 'ActiveMatchIndexChanged' events fire only after
+      /// completion with default values of -1 for active match index and 0 for
+      /// match count before completion.</para>
+      ///
+      /// <para>To start a new session from the first match, call '%Stop()' before
+      /// '%Start()'. Consecutive calls with the same options continue from the
+      /// current position. Without parameters, it behaves as 'FindNext' or
+      /// 'FindPrevious' based on the last action (defaults to forward). Different
+      /// search terms always start a new session from the document beginning.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2find#start">See the ICoreWebView2Find article.</see></para>
       /// </remarks>
       function    FindStart(const aFindTerm : wvstring) : boolean;
       /// <summary>
-      /// Navigates to the next match in the document.
-      /// If there are no matches to find, FindNext will wrap around to the first match's index.
-      /// If called when there is no find session active, FindNext will silently fail.
+      /// <para>Navigates to the next match in the document.</para>
+      /// <para>If there are no more matches to find, FindNext will wrap around to the
+      /// first match's index.</para>
+      ///
+      /// <para>If called when there is no find session active, 'FindNext' returns
+      /// 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2find#findnext">See the ICoreWebView2Find article.</see></para>
       /// </remarks>
       function    FindNext : boolean;
       /// <summary>
-      /// Navigates to the previous match in the document.
-      /// If there are no matches to find, FindPrevious will wrap around to the last match's index.
-      /// If called when there is no find session active, FindPrevious will silently fail.
+      /// <para>Navigates to the previous match in the document.</para>
+      /// <para>If there are no more matches to find, FindPrevious will wrap around to
+      /// the last match's index.</para>
+      ///
+      /// <para>If called when there is no find session active, 'FindPrevious' returns
+      /// 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2find#findprevious">See the ICoreWebView2Find article.</see></para>
       /// </remarks>
       function    FindPrevious : boolean;
       /// <summary>
-      /// Stops the current 'Find' session and hides the Find bar.
-      /// If called with no Find session active, it will silently do nothing.
+      /// <para>Stops the current 'Find' session and hides the 'Find' bar. Stopping
+      /// 'Find' is an asynchronous operation and can be configured with
+      /// notification handlers to know when stopping find operation has
+      /// completed. The 'Find' dialog will disappear before the Stop operation
+      /// completes.</para>
+      /// <para>If called with no Find session active, it will silently do nothing.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2find#stopt">See the ICoreWebView2Find article.</see></para>
@@ -2005,10 +2068,10 @@ type
       /// </remarks>
       property CoreWebView2                                    : TCoreWebView2                                         read FCoreWebView2;
       /// <summary>
-      /// The associated 'ICoreWebView2Profile' object. If this CoreWebView2 was created with a
-      /// CoreWebView2ControllerOptions, the CoreWebView2Profile will match those specified options.
-      /// Otherwise if this CoreWebView2 was created without a CoreWebView2ControllerOptions, then
-      /// this will be the default CoreWebView2Profile for the corresponding CoreWebView2Environment.
+      /// The associated 'ICoreWebView2Profile' object. If this 'ICoreWebView2' was created with a
+      /// 'ICoreWebView2ControllerOptions', the 'ICoreWebView2Profile' will match those specified options.
+      /// Otherwise if this 'ICoreWebView2' was created without a 'ICoreWebView2ControllerOptions', then
+      /// this will be the default 'ICoreWebView2Profile' for the corresponding 'ICoreWebView2Environment'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_13#get_profile">See the ICoreWebView2_13 article.</see></para>
@@ -2327,7 +2390,7 @@ type
       /// </remarks>
       property IsSuspended                                     : boolean                                               read GetIsSuspended;
       /// <summary>
-      /// Indicates whether any audio output from this CoreWebView2 is playing.
+      /// Indicates whether any audio output from this ICoreWebView2 is playing.
       /// This property will be true if audio is playing even if IsMuted is true.
       /// </summary>
       /// <remarks>
@@ -2335,7 +2398,7 @@ type
       /// </remarks>
       property IsDocumentPlayingAudio                          : boolean                                               read GetIsDocumentPlayingAudio;
       /// <summary>
-      /// Indicates whether all audio output from this CoreWebView2 is muted or not.
+      /// Indicates whether all audio output from this ICoreWebView2 is muted or not.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_8#get_ismuted">See the ICoreWebView2_8 article.</see></para>
@@ -2374,7 +2437,7 @@ type
       property StatusBarText                                   : wvstring                                              read GetStatusBarText;
       /// <summary>
       /// Get the current Uri of the favicon as a string.
-      /// If the value is null, then the return value is 'E_POINTER', otherwise it is 'S_OK'.
+      /// If 'value' is null, then the return value is 'E_POINTER', otherwise it is 'S_OK'.
       /// If a page has no favicon then the value is an empty string.
       /// </summary>
       /// <remarks>
@@ -2382,8 +2445,39 @@ type
       /// </remarks>
       property FaviconURI                                      : wvstring                                              read GetFaviconURI;
       /// <summary>
-      /// 'MemoryUsageTargetLevel' indicates desired memory consumption level of
-      /// WebView.
+      /// <para>'MemoryUsageTargetLevel' indicates desired memory consumption level of
+      /// WebView.</para>
+      /// <para>An app may set 'MemoryUsageTargetLevel' to indicate desired memory
+      /// consumption level of WebView. Scripts will not be impacted and continue
+      /// to run. This is useful for inactive apps that still want to run scripts
+      /// and/or keep network connections alive and therefore could not call
+      /// 'TrySuspend' and 'Resume' to reduce memory consumption. These apps can
+      /// set memory usage target level to 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW'
+      /// when the app becomes inactive, and set back to
+      /// 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL' when the app becomes
+      /// active. It is not necessary to set 'ICoreWebView2Controller.IsVisible'
+      /// property to 'FALSE' when setting the property.</para>
+      /// <para>It is a best effort operation to change memory usage level, and the
+      /// API will return before the operation completes.</para>
+      /// <para>Setting the level to 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW'
+      /// could potentially cause memory for some WebView browser processes to be
+      /// swapped out to disk in some circumstances.</para>
+      /// <para>It is a best effort to reduce memory usage as much as possible. If a script
+      /// runs after its related memory has been swapped out, the memory will be swapped
+      /// back in to ensure the script can still run, but performance might be impacted.
+      /// Therefore, the app should set the level back to
+      /// 'COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL' when the app becomes
+      /// active again. Setting memory usage target level back to normal will not happen
+      /// automatically.</para>
+      /// <para>An app should choose to use either the combination of 'TrySuspend' and 'Resume'
+      /// or the combination of setting MemoryUsageTargetLevel to low and normal. It is
+      /// not advisable to mix them.</para>
+      /// <para>Trying to set 'MemoryUsageTargetLevel' while suspended will be ignored.
+      /// The 'TrySuspend' and 'Resume' methods will change the 'MemoryUsageTargetLevel'.</para>
+      /// <para>'TrySuspend' will automatically set 'MemoryUsageTargetLevel' to low while
+      /// 'Resume' on suspended WebView will automatically set 'MemoryUsageTargetLevel'
+      /// to normal. Calling 'Resume' when the WebView is not suspended would not change
+      /// 'MemoryUsageTargetLevel'.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_19#get_memoryusagetargetlevel">See the ICoreWebView2_19 article.</see></para>
@@ -2561,8 +2655,9 @@ type
       /// dialog box (Specifically those displayed by the JavaScript alert,
       /// confirm, prompt functions and 'beforeunload' event).  Instead, if an
       /// event handler is set using 'add_ScriptDialogOpening', WebView sends an
-      /// event that contains all of the information for the dialog and allow the
-      /// host app to show a custom UI. The default value is 'TRUE'.
+      /// event that contains all of the information for the dialog and allows the
+      /// host app to show a custom UI.
+      /// The default value is 'TRUE'.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2settings#get_aredefaultscriptdialogsenabled">See the ICoreWebView2Settings article.</see></para>
@@ -2599,7 +2694,7 @@ type
       /// <summary>
       /// Controls if running JavaScript is enabled in all future navigations in
       /// the WebView.  This only affects scripts in the document.  Scripts
-      /// injected with 'ExecuteScript' runs even if script is disabled.
+      /// injected with 'ExecuteScript' run even if script is disabled.
       /// The default value is 'TRUE'.
       /// </summary>
       /// <remarks>
@@ -2682,12 +2777,12 @@ type
       /// appear and clicking on one will populate the form fields. It will take effect
       /// immediately after setting. The default value is 'TRUE'.</para>
       /// <para>This property has the same value as
-      /// 'CoreWebView2Profile.IsGeneralAutofillEnabled', and changing one will
-      /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-      /// will share the same value for this property, so for the 'CoreWebView2's
+      /// 'ICoreWebView2Profile.IsGeneralAutofillEnabled', and changing one will
+      /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+      /// will share the same value for this property, so for the 'ICoreWebView2's
       /// with the same profile, their
-      /// 'CoreWebView2Settings.IsGeneralAutofillEnabled' and
-      /// 'CoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
+      /// 'ICoreWebView2Settings.IsGeneralAutofillEnabled' and
+      /// 'ICoreWebView2Profile.IsGeneralAutofillEnabled' will always have the same
       /// value.</para>
       /// </summary>
       /// <remarks>
@@ -2707,12 +2802,12 @@ type
       /// is saved, and a Save/Update Password prompt is displayed.
       /// It will take effect immediately after setting. The default value is 'FALSE'.</para>
       /// <para>This property has the same value as
-      /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled', and changing one will
-      /// change the other. All 'CoreWebView2's with the same 'CoreWebView2Profile'
-      /// will share the same value for this property, so for the 'CoreWebView2's
+      /// 'ICoreWebView2Profile.IsPasswordAutosaveEnabled', and changing one will
+      /// change the other. All 'ICoreWebView2's with the same 'ICoreWebView2Profile'
+      /// will share the same value for this property, so for the 'ICoreWebView2's
       /// with the same profile, their
-      /// 'CoreWebView2Settings.IsPasswordAutosaveEnabled' and
-      /// 'CoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
+      /// 'ICoreWebView2Settings.IsPasswordAutosaveEnabled' and
+      /// 'ICoreWebView2Profile.IsPasswordAutosaveEnabled' will always have the same
       /// value.</para>
       /// </summary>
       /// <remarks>
@@ -2956,7 +3051,7 @@ type
       /// WebView2s associated with this profile. This sets the color scheme for
       /// WebView2 UI like dialogs, prompts, and context menus by setting the
       /// media feature 'prefers-color-scheme' for websites to respond to.</para>
-      /// <para>The default value for this is COREWEBVIEW2_PREFERRED_COLOR_AUTO,
+      /// <para>The default value for this is COREWEBVIEW2_PREFERRED_COLOR_SCHEME_AUTO,
       /// which will follow whatever theme the OS is currently set to.</para>
       /// <para>Returns the value of the 'PreferredColorScheme' property.</para>
       /// </summary>
@@ -2971,13 +3066,13 @@ type
       /// <para>See 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL' for descriptions of levels.</para>
       /// <para>If tracking prevention feature is enabled when creating the WebView2 environment, you can also disable tracking
       /// prevention later using this property and 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE' value but that doesn't
-      /// improves runtime performance.</para>
+      /// improve runtime performance.</para>
       /// <para>There is 'ICoreWebView2EnvironmentOptions5.EnableTrackingPrevention' property to enable/disable tracking prevention feature
       /// for all the WebView2's created in the same environment. If enabled, 'PreferredTrackingPreventionLevel' is set to
       /// 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BALANCED' by default for all the WebView2's and profiles created in the same
       /// environment or is set to the level whatever value was last changed/persisted to the profile. If disabled
       /// 'PreferredTrackingPreventionLevel' is not respected by WebView2. If 'PreferredTrackingPreventionLevel' is set when the
-      /// feature is disabled, the property value get changed and persisted but it will takes effect only if
+      /// feature is disabled, the property value gets changed and persisted but it will takes effect only if
       /// 'ICoreWebView2EnvironmentOptions5.EnableTrackingPrevention' is true.</para>
       /// </summary>
       /// <remarks>
@@ -3487,8 +3582,10 @@ type
       /// <para>'OnAcceleratorKeyPressed' runs when an accelerator key or key combo is
       /// pressed or released while the WebView is focused.  A key is considered an
       ///  accelerator if either of the following conditions are true.</para>
-      /// <para>*   Ctrl or Alt is currently being held.</para>
-      /// <para>*   The pressed key does not map to a character.</para>
+      /// <code>
+      /// *   Ctrl or Alt is currently being held.
+      /// *   The pressed key does not map to a character.
+      /// </code>
       /// <para>A few specific keys are never considered accelerators, such as Shift.
       /// The 'Escape' key is always considered an accelerator.</para>
       /// <para>Auto-repeated key events caused by holding the key down also triggers
@@ -3525,15 +3622,17 @@ type
       /// </remarks>
       property OnMoveFocusRequested                            : TOnMoveFocusRequestedEvent                            read FOnMoveFocusRequested                            write FOnMoveFocusRequested;
       /// <summary>
-      /// 'OnZoomFactorChanged' runs when the 'ZoomFactor' property of the WebView
-      /// changes.  The event may run because the 'ZoomFactor' property was
-      /// modified, or due to the user manually modifying the zoom.  When it is
-      /// modified using the 'ZoomFactor' property, the internal zoom factor is
-      /// updated immediately and no 'OnZoomFactorChanged' event is triggered.
-      /// WebView associates the last used zoom factor for each site.  It is
+      /// <para>'OnZoomFactorChanged' runs when the 'ZoomFactor' property of the WebView
+      /// changes.  The event may run because the user manually modified the zoom,
+      /// or because the 'ZoomFactor' property was set to a value outside the
+      /// supported zoom factor range and normalized by WebView.  When it is
+      /// modified using the 'ZoomFactor' property to an in-range value, the
+      /// internal zoom factor is updated immediately and no 'OnZoomFactorChanged'
+      /// event is triggered.</para>
+      /// <para>WebView associates the last used zoom factor for each site.  It is
       /// possible for the zoom factor to change when navigating to a different
       /// page.  When the zoom factor changes due to a navigation change, the
-      /// 'OnZoomFactorChanged' event runs right after the 'ContentLoading' event.
+      /// 'OnZoomFactorChanged' event runs right after the 'ContentLoading' event.</para>
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2controller#add_zoomfactorchanged">See the ICoreWebView2Controller article.</see></para>

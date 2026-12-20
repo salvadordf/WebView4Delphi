@@ -337,7 +337,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- The status of a permission request, (for example is the request is granted). The default value is 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT'. </p>
+ The status of a permission request, (for example, whether the request is granted). The default value is 'COREWEBVIEW2_PERMISSION_STATE_DEFAULT'. </p>
 <p>
 
 
@@ -401,9 +401,9 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>By default, both the 'OnPermissionRequested' event handlers on the 'CoreWebView2Frame' and the 'CoreWebView2' will be invoked, with the 'CoreWebView2Frame' event handlers invoked first. The host may set this flag to 'TRUE' within the 'CoreWebView2Frame' event handlers to prevent the remaining 'CoreWebView2' event handlers from being invoked.
+<p>By default, both the 'PermissionRequested' event handlers on the 'ICoreWebView2Frame' and the 'ICoreWebView2' will be invoked, with the 'ICoreWebView2Frame' event handlers invoked first. The host may set this flag to 'TRUE' within the 'ICoreWebView2Frame' event handlers to prevent the remaining 'ICoreWebView2' event handlers from being invoked.
 
-<p>If a deferral is taken on the event args, then you must synchronously set 'Handled' to TRUE prior to taking your deferral to prevent the 'CoreWebView2's event handlers from being invoked.
+<p>If a deferral is taken on the event args, then you must synchronously set 'Handled' to TRUE prior to taking your deferral to prevent the 'ICoreWebView2''s event handlers from being invoked.
 
 <p></p>
 <p>

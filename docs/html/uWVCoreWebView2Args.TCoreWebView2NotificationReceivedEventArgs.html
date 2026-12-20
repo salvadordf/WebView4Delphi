@@ -213,7 +213,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- The notification that was received. You can access the properties on the Notification object to show your own notification. </p>
+ The notification that was received. You can access the properties on the 'ICoreWebView2Notification' object to show your own notification. </p>
 </td></tr>
 </table>
 <table class="detail visibility-public wide_list">
@@ -227,7 +227,7 @@ body { margin: 0.5em; }
 
 <p>Sets whether the 'NotificationReceived' event is handled by the host after the event handler completes or if there is a deferral then after the deferral is completed.
 
-<p>If 'Handled' is set to TRUE then WebView will not display the notification with the default UI, and the host will be responsible for handling the notification and for letting the web content know that the notification has been displayed, clicked, or closed. You must set 'Handled' to 'TRUE' before you call 'ReportShown', 'ReportClicked', 'ReportClickedWithActionIndex' and 'ReportClosed', otherwise they will fail with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'. If after the event handler or deferral completes 'Handled' is set to FALSE then WebView will display the default notification UI. Note that you cannot un-handle this event once you have set 'Handled' to be 'TRUE'. The initial value is FALSE.
+<p>If 'Handled' is set to TRUE then WebView will not display the notification with the default UI, and the host will be responsible for handling the notification and for letting the web content know that the notification has been displayed, clicked, or closed. You must set 'Handled' to 'TRUE' before you call 'ReportShown', 'ReportClicked' and 'ReportClosed', otherwise they will fail with 'HRESULT_FROM_WIN32(ERROR_INVALID_STATE)'. If after the event handler or deferral completes 'Handled' is set to FALSE then WebView will display the default notification UI. Note that you cannot un-handle this event once you have set 'Handled' to be 'TRUE'. The initial value is FALSE.
 
 <p></p>
 </td></tr>

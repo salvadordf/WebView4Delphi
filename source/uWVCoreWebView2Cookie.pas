@@ -128,7 +128,7 @@ type
       /// </remarks>
       property IsSecure       : boolean                     read GetIsSecure         write SetIsSecure;
       /// <summary>
-      /// Whether this is a session cookie. The default is false.
+      /// Whether this is a session cookie. The default is true.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2cookie#get_issession">See the ICoreWebView2Cookie article.</see></para>
@@ -287,9 +287,10 @@ function TCoreWebView2Cookie.GetIsSession : boolean;
 var
   TempResult : integer;
 begin
-  Result := Initialized and
-            succeeded(FBaseIntf.Get_IsSession(TempResult)) and
-            (TempResult <> 0);
+  if Initialized then
+    Result := succeeded(FBaseIntf.Get_IsSession(TempResult)) and (TempResult <> 0)
+   else
+    Result := True;
 end;
 
 procedure TCoreWebView2Cookie.SetValue(const aValue : wvstring);

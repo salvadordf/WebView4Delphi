@@ -98,7 +98,7 @@ type
       /// origin will be checked that it belongs to this list;</para>
       /// <para>3. list with "*" element - host object will be available for iframe for
       /// all origins. We suggest not to use this feature without understanding
-      /// security implications of giving access to host object from from iframes
+      /// security implications of giving access to host object from iframes
       /// with unknown origins.</para>
       /// <para>4. list with "file://" element - host object will be available for iframes
       /// loaded via file protocol.</para>
@@ -124,7 +124,7 @@ type
       /// </remarks>
       function    RemoveHostObjectFromScript(const aName : wvstring) : boolean;
       /// <summary>
-      /// <para>Run JavaScript code from the javascript parameter in the current frame.
+      /// <para>Run JavaScript code from the aJavaScript parameter in the current frame.
       /// The result of evaluating the provided JavaScript is passed to the completion handler.
       /// The result value is a JSON encoded string. If the result is undefined,
       /// contains a reference cycle, or otherwise is not able to be encoded into
@@ -141,22 +141,19 @@ type
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2frame2#executescript">See the ICoreWebView2Frame2 article.</see></para>
       /// </remarks>
-      function    ExecuteScript(const JavaScript : wvstring; aExecutionID : integer; const aBrowserComponent : TComponent) : boolean;
+      function    ExecuteScript(const aJavaScript : wvstring; aExecutionID : integer; const aBrowserComponent : TComponent) : boolean;
       /// <summary>
-      /// <para>Posts the specified webMessage to the frame.
+      /// <para>Posts the specified 'aWebMessageAsJson' to the frame.
       /// The frame receives the message by subscribing to the 'message' event of
       /// the 'window.chrome.webview' of the frame document.</para>
-      /// <para>
       /// <code>
-      /// '''cpp
       /// window.chrome.webview.addEventListener('message', handler)
       /// window.chrome.webview.removeEventListener('message', handler)
-      /// '''</code>
-      /// </para>
-      /// <para>The event args is an instances of 'MessageEvent'. The
-      /// 'ICoreWebView2Settings::IsWebMessageEnabled' setting must be 'TRUE' or
+      /// </code>
+      /// <para>The event args is an instance of 'MessageEvent'. The
+      /// 'ICoreWebView2Settings.IsWebMessageEnabled' setting must be 'TRUE' or
       /// the message will not be sent. The 'data' property of the event
-      /// args is the 'webMessage' string parameter parsed as a JSON string into a
+      /// args is the 'aWebMessageAsJson' string parameter parsed as a JSON string into a
       /// JavaScript object. The 'source' property of the event args is a reference
       /// to the 'window.chrome.webview' object.  For information about sending
       /// messages from the HTML document in the WebView to the host, navigate to
@@ -182,29 +179,43 @@ type
       /// </remarks>
       function    PostWebMessageAsString(const aWebMessageAsString : wvstring) : boolean;
       /// <summary>
-      /// <para>Share a shared buffer object with script of the iframe in the WebView.
-      /// The script will receive a 'sharedbufferreceived' event from chrome.webview.
-      /// The event arg for that event will have the following methods and properties:</para>
-      /// <para>  'getBuffer()': return an ArrayBuffer object with the backing content from the shared buffer.</para>
-      /// <para>  'additionalData': an object as the result of parsing 'additionalDataAsJson' as JSON string.
-      ///           This property will be 'undefined' if 'additionalDataAsJson' is nullptr or empty string.</para>
-      /// <para>  'source': with a value set as 'chrome.webview' object.</para>
+      /// <para>Share a shared buffer object with script of the iframe in the WebView.</para>
+      /// <para>The script will receive a 'sharedbufferreceived' event from chrome.webview.</para>
+      /// <para>The event arg for that event will have the following methods and properties:</para>
+      /// <code>
+      ///   'getBuffer()': return an ArrayBuffer object with the backing content from the shared buffer.
+      ///   'additionalData': an object as the result of parsing 'additionalDataAsJson' as JSON string.
+      ///           This property will be 'undefined' if 'additionalDataAsJson' is nullptr or empty string.
+      ///   'source': with a value set as 'chrome.webview' object.
+      /// </code>
       /// <para>If a string is provided as 'additionalDataAsJson' but it is not a valid JSON string,
       /// the API will fail with 'E_INVALIDARG'.</para>
       /// <para>If 'access' is COREWEBVIEW2_SHARED_BUFFER_ACCESS_READ_ONLY, the script will only have read access to the buffer.</para>
       /// <para>If the script tries to modify the content in a read only buffer, it will cause an access
       /// violation in WebView renderer process and crash the renderer process.</para>
       /// <para>If the shared buffer is already closed, the API will fail with 'RO_E_CLOSED'.</para>
+      ///
       /// <para>The script code should call 'chrome.webview.releaseBuffer' with
       /// the shared buffer as the parameter to release underlying resources as soon
       /// as it does not need access to the shared buffer any more.</para>
+      ///
       /// <para>The application can post the same shared buffer object to multiple web pages or iframes, or
       /// post to the same web page or iframe multiple times. Each 'PostSharedBufferToScript' will
       /// create a separate ArrayBuffer object with its own view of the memory and is separately
       /// released. The underlying shared memory will be released when all the views are released.</para>
+      ///
       /// <para>For example, if we want to send data to script for one time read only consumption.</para>
+      ///
+      /// \snippet ScenarioSharedBuffer.cpp OneTimeShareBuffer
+      ///
+      /// <para>In the HTML document,</para>
+      ///
+      /// \snippet assets\ScenarioSharedBuffer.html ShareBufferScriptCode_1
+      ///
+      /// \snippet assets\ScenarioSharedBuffer.html ShareBufferScriptCode_2
+      ///
       /// <para>Sharing a buffer to script has security risk. You should only share buffer with trusted site.
-      /// If a buffer is shared to a untrusted site, possible sensitive information could be leaked.
+      /// If a buffer is shared to an untrusted site, possible sensitive information could be leaked.
       /// If a buffer is shared as modifiable by the script and the script modifies it in an unexpected way,
       /// it could result in corrupted data that might even crash the application.</para>
       /// </summary>
@@ -223,7 +234,7 @@ type
       property BaseIntf            : ICoreWebView2Frame              read FBaseIntf;
       /// <summary>
       /// The unique identifier of the current frame. It's the same kind of ID as
-      /// with the 'FrameId' in 'ICoreWebView2' and via 'CoreWebView2FrameInfo'.
+      /// with the 'FrameId' in 'ICoreWebView2' and via 'ICoreWebView2FrameInfo'.
       /// </summary>
       property FrameID             : cardinal                        read GetFrameID;
       /// <summary>
@@ -605,16 +616,16 @@ begin
             succeeded(FBaseIntf.RemoveHostObjectFromScript(PWideChar(aName)));
 end;
 
-function TCoreWebView2Frame.ExecuteScript(const JavaScript: wvstring; aExecutionID : integer; const aBrowserComponent : TComponent) : boolean;
+function TCoreWebView2Frame.ExecuteScript(const aJavaScript: wvstring; aExecutionID : integer; const aBrowserComponent : TComponent) : boolean;
 var
   TempHandler : ICoreWebView2ExecuteScriptCompletedHandler;
 begin
   Result := False;
 
-  if assigned(FBaseIntf2) and (length(JavaScript) > 0) then
+  if assigned(FBaseIntf2) and (length(aJavaScript) > 0) then
     try
       TempHandler := TCoreWebView2ExecuteScriptCompletedHandler.Create(TWVBrowserBase(aBrowserComponent), aExecutionID);
-      Result      := succeeded(FBaseIntf2.ExecuteScript(PWideChar(JavaScript), TempHandler));
+      Result      := succeeded(FBaseIntf2.ExecuteScript(PWideChar(aJavaScript), TempHandler));
     finally
       TempHandler := nil;
     end;

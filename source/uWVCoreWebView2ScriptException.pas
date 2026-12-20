@@ -12,7 +12,7 @@ uses
 type
   /// <summary>
   /// This interface represents a JavaScript exception.
-  /// If the CoreWebView2.ExecuteScriptWithResult result has Succeeded as false,
+  /// If the ICoreWebView2_21.ExecuteScriptWithResult result has Succeeded as false,
   /// you can use the result's Exception property to get the script exception.
   /// </summary>
   /// <remarks>

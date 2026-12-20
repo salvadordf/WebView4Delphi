@@ -311,7 +311,7 @@ ICoreWebView2EnvironmentOptions</p>
 <p class="inheritdescription">This item has no description. Showing description inherited from <a class="normal" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions.html#Set_AdditionalBrowserArguments-PWideChar-">ICoreWebView2EnvironmentOptions.Set_AdditionalBrowserArguments</a>.</p><p>
  Sets the 'AdditionalBrowserArguments' property.
 
-<p>Please note that calling this API twice will replace the previous value rather than appending to it. If there are multiple switches, there should be a space in between them. The one exception is if multiple features are being enabled/disabled for a single switch, in which case the features should be comma-seperated. Ex. &quot;&ndash;disable-features=feature1,feature2 &ndash;some-other-switch &ndash;do-something&quot; </p>
+<p>Please note that calling this API twice will replace the previous value rather than appending to it. If there are multiple switches, there should be a space in between them. The one exception is if multiple features are being enabled/disabled for a single switch, in which case the features should be comma-separated. Ex. &quot;&ndash;disable-features=feature1,feature2 &ndash;some-other-switch &ndash;do-something&quot; </p>
 </td></tr>
 </table>
 <table class="detail visibility-protected wide_list">
@@ -365,7 +365,7 @@ ICoreWebView2EnvironmentOptions</p>
 </tr>
 <tr><td colspan="2">
 <p class="inheritdescription">This item has no description. Showing description inherited from <a class="normal" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions.html#Get_AllowSingleSignOnUsingOSPrimaryAccount-Integer-">ICoreWebView2EnvironmentOptions.Get_AllowSingleSignOnUsingOSPrimaryAccount</a>.</p><p>
- The 'AllowSingleSignOnUsingOSPrimaryAccount' property is used to enable single sign on with Azure Active Directory (AAD) and personal Microsoft Account (MSA) resources inside WebView. All AAD accounts, connected to Windows and shared for all apps, are supported. For MSA, SSO is only enabled for the account associated for Windows account login, if any. Default is disabled. Universal Windows Platform apps must also declare 'enterpriseCloudSSO' [Restricted capabilities](/windows/uwp/packaging/app-capability-declarations\#restricted-capabilities) for the single sign on (SSO) to work. </p>
+ The 'AllowSingleSignOnUsingOSPrimaryAccount' property is used to enable single sign on with Azure Active Directory (AAD) and personal Microsoft Account (MSA) resources inside WebView. All AAD accounts, connected to Windows and shared for all apps, are supported. For MSA, SSO is only enabled for the account associated for Windows account login, if any. Default is disabled. Universal Windows Platform apps must also declare 'enterpriseCloudSSO' [Restricted capabilities](/windows/uwp/packaging/app-capability-declarations#restricted-capabilities) for the single sign on (SSO) to work. </p>
 </td></tr>
 </table>
 <table class="detail visibility-protected wide_list">
@@ -455,7 +455,17 @@ ICoreWebView2EnvironmentOptions5</p>
 </tr>
 <tr><td colspan="2">
 <p class="inheritdescription">This item has no description. Showing description inherited from <a class="normal" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions5.html#Set_EnableTrackingPrevention-Integer-">ICoreWebView2EnvironmentOptions5.Set_EnableTrackingPrevention</a>.</p><p>
- Sets the 'EnableTrackingPrevention' property. </p>
+ The 'EnableTrackingPrevention' property is used to enable/disable tracking prevention feature in WebView2. This property enables/disables tracking prevention for all the WebView2's created in the same environment. By default this feature is enabled to block potentially harmful trackers and trackers from sites that aren't visited before and set to 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BALANCED' or whatever value was last changed/persisted on the profile.
+
+<p>You can set this property to false to disable the tracking prevention feature if the app only renders content in the WebView2 that is known to be safe. Disabling this feature when creating environment also improves runtime performance by skipping related code.
+
+<p>You shouldn't disable this property if WebView2 is being used as a &quot;full browser&quot; with arbitrary navigation and should protect end user privacy.
+
+<p>There is 'ICoreWebView2Profile3::PreferredTrackingPreventionLevel' property to control levels of tracking prevention of the WebView2's associated with a same profile. However, you can also disable tracking prevention later using 'ICoreWebView2Profile3::PreferredTrackingPreventionLevel' property and 'COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE' value but that doesn't improve runtime performance.
+
+<p>See 'ICoreWebView2Profile3::PreferredTrackingPreventionLevel' for more details.
+
+<p>Tracking prevention protects users from online tracking by restricting the ability of trackers to access browser-based storage as well as the network. See [Tracking prevention](/microsoft-edge/web-platform/tracking-prevention). </p>
 </td></tr>
 </table>
 <table class="detail visibility-protected wide_list">
@@ -497,7 +507,7 @@ ICoreWebView2EnvironmentOptions7</p>
 <p class="inheritdescription">This item has no description. Showing description inherited from <a class="normal" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions7.html#Set_ChannelSearchKind-COREWEBVIEW2_CHANNEL_SEARCH_KIND-">ICoreWebView2EnvironmentOptions7.Set_ChannelSearchKind</a>.</p><p>
 
 
-<p>The 'ChannelSearchKind' property is 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_MOST_STABLE' by default; environment creation searches for a release channel on the machine from most to least stable using the first channel found. The default search order is: WebView2 Runtime -&amp;gt; Beta -&amp;gt; Dev -&amp;gt; Canary. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so that environment creation searches for a channel from least to most stable. If 'ReleaseChannels' has been provided, the loader will only search for channels in the set. See 'COREWEBVIEW2_RELEASE_CHANNELS' for more details on channels.
+<p>The 'ChannelSearchKind' property is 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_MOST_STABLE' by default; environment creation searches for a release channel on the machine from most to least stable using the first channel found. The default search order is: WebView2 Runtime -&gt; Beta -&gt; Dev -&gt; Canary. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so that environment creation searches for a channel from least to most stable. If 'ReleaseChannels' has been provided, the loader will only search for channels in the set. See 'COREWEBVIEW2_RELEASE_CHANNELS' for more details on channels.
 
 <p>This property can be overridden by the corresponding registry key 'ChannelSearchKind' or the environment variable 'WEBVIEW2_CHANNEL_SEARCH_KIND'. Set the value to '1' to set the search kind to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE'. See 'CreateCoreWebView2EnvironmentWithOptions' for more details on overrides.
 
@@ -523,7 +533,7 @@ ICoreWebView2EnvironmentOptions7</p>
 <p class="inheritdescription">This item has no description. Showing description inherited from <a class="normal" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions7.html#Set_ReleaseChannels-COREWEBVIEW2_RELEASE_CHANNELS-">ICoreWebView2EnvironmentOptions7.Set_ReleaseChannels</a>.</p><p>
 
 
-<p>Sets the 'ReleaseChannels', which is a mask of one or more 'COREWEBVIEW2_RELEASE_CHANNELS' indicating which channels environment creation should search for. OR operation(s) can be applied to multiple 'COREWEBVIEW2_RELEASE_CHANNELS' to create a mask. The default value is a a mask of all the channels. By default, environment creation searches for channels from most to least stable, using the first channel found on the device. When 'ReleaseChannels' is provided, environment creation will only search for the channels specified in the set. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so environment creation searches for least stable build first. See 'COREWEBVIEW2_RELEASE_CHANNELS' for descriptions of each channel.
+<p>Sets the 'ReleaseChannels', which is a mask of one or more 'COREWEBVIEW2_RELEASE_CHANNELS' indicating which channels environment creation should search for. OR operation(s) can be applied to multiple 'COREWEBVIEW2_RELEASE_CHANNELS' to create a mask. The default value is a mask of all the channels. By default, environment creation searches for channels from most to least stable, using the first channel found on the device. When 'ReleaseChannels' is provided, environment creation will only search for the channels specified in the set. Passing only 'COREWEBVIEW2_RELEASE_CHANNELS_NONE' is treated as if 'ReleaseChannels' were not set, so all channels are searched. Set 'ChannelSearchKind' to 'COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE' to reverse the search order so environment creation searches for least stable build first. See 'COREWEBVIEW2_RELEASE_CHANNELS' for descriptions of each channel.
 
 <p>'CreateCoreWebView2EnvironmentWithOptions' fails with 'HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)' if environment creation is unable to find any channel from the 'ReleaseChannels' installed on the device. Use 'GetAvailableCoreWebView2BrowserVersionStringWithOptions' on 'ICoreWebView2Environment' to verify which channel is used when this option is set.
 
@@ -532,10 +542,10 @@ ICoreWebView2EnvironmentOptions7</p>
 <pre class="preformatted">
 |   ReleaseChannels   |   Channel Search Kind: Most Stable (default)   |   Channel Search Kind: Least Stable   |
 | --- | --- | --- |
-|COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&amp;gt; Beta | Beta -&amp;gt; WebView2 Runtime|
-|COREWEBVIEW2_RELEASE_CHANNELS_CANARY \| COREWEBVIEW2_RELEASE_CHANNELS_DEV \| COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&amp;gt; Beta -&amp;gt; Dev -&amp;gt; Canary | Canary -&amp;gt; Dev -&amp;gt; Beta -&amp;gt; WebView2 Runtime |
+|COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&gt; Beta | Beta -&gt; WebView2 Runtime|
+|COREWEBVIEW2_RELEASE_CHANNELS_CANARY \\| COREWEBVIEW2_RELEASE_CHANNELS_DEV \\| COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE| WebView2 Runtime -&gt; Beta -&gt; Dev -&gt; Canary | Canary -&gt; Dev -&gt; Beta -&gt; WebView2 Runtime |
 |COREWEBVIEW2_RELEASE_CHANNELS_CANARY| Canary | Canary |
-|COREWEBVIEW2_RELEASE_CHANNELS_BETA \| COREWEBVIEW2_RELEASE_CHANNELS_CANARY \| COREWEBVIEW2_RELEASE_CHANNELS_STABLE | WebView2 Runtime -&amp;gt; Beta -&amp;gt; Canary | Canary -&amp;gt; Beta -&amp;gt; WebView2 Runtime |</pre>
+|COREWEBVIEW2_RELEASE_CHANNELS_BETA \\| COREWEBVIEW2_RELEASE_CHANNELS_CANARY \\| COREWEBVIEW2_RELEASE_CHANNELS_STABLE | WebView2 Runtime -&gt; Beta -&gt; Canary | Canary -&gt; Beta -&gt; WebView2 Runtime |</pre>
 
 <p>
 

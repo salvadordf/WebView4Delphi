@@ -16,10 +16,10 @@ uses
 
 type
   /// <summary>
-  /// The owner of the 'CoreWebView2' object that provides support for resizing,
+  /// The owner of the 'ICoreWebView2' object that provides support for resizing,
   /// showing and hiding, focusing, and other functionality related to
-  /// windowing and composition.  The 'CoreWebView2Controller' owns the
-  /// 'CoreWebView2', and if all references to the 'CoreWebView2Controller' go
+  /// windowing and composition.  The 'ICoreWebView2Controller' owns the
+  /// 'ICoreWebView2', and if all references to the 'ICoreWebView2Controller' go
   /// away, the WebView is closed.
   /// </summary>
   /// <remarks>
@@ -82,18 +82,18 @@ type
       /// <summary>
       /// Moves focus into WebView.  WebView gets focus and focus is set to
       /// correspondent element in the page hosted in the WebView.  For
-      /// Programmatic reason, focus is set to previously focused element or the
-      /// default element if no previously focused element exists.  For 'Next'
-      /// reason, focus is set to the first element.  For 'Previous' reason, focus
+      /// 'COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC' reason, focus is set to previously focused element or the
+      /// default element if no previously focused element exists.  For 'COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT'
+      /// reason, focus is set to the first element.  For 'COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS' reason, focus
       /// is set to the last element.  WebView changes focus through user
       /// interaction including selecting into a WebView or Tab into it.  For
-      /// tabbing, the app runs MoveFocus with Next or Previous to align with Tab
+      /// tabbing, the app runs MoveFocus with 'COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT' or 'COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS' to align with Tab
       /// and Shift+Tab respectively when it decides the WebView is the next
       /// element that may exist in a tab.  Or, the app runs 'IsDialogMessage'
       /// as part of the associated message loop to allow the platform to auto
       /// handle tabbing.  The platform rotates through all windows with
-      /// 'WS_TABSTOP'.  When the WebView gets focus from 'IsDialogMessage', it is
-      /// internally put the focus on the first or last element for tab and
+      /// 'WS_TABSTOP'.  When the WebView gets focus from 'IsDialogMessage', it
+      /// internally puts the focus on the first or last element for tab and
       /// Shift+Tab respectively.
       /// </summary>
       function    MoveFocus(aReason : TWVMoveFocusReason) : boolean;
@@ -107,7 +107,7 @@ type
       /// running.  Specifically, the WebView releases the associated references to
       /// any associated event handlers when 'Close' is run.
       ///
-      /// 'Close' is implicitly run when the 'CoreWebView2Controller' loses the
+      /// 'Close' is implicitly run when the 'ICoreWebView2Controller' loses the
       /// final reference and is destructed.  But it is best practice to
       /// explicitly run 'Close' to avoid any accidental cycle of references
       /// between the WebView and the app code.  Specifically, if you capture a
@@ -181,12 +181,15 @@ type
       /// <summary>
       /// <para>The WebView bounds. Bounds are relative to the parent 'HWND'.  The app
       /// has two ways to position a WebView.</para>
-      /// <para>*   Create a child 'HWND' that is the WebView parent 'HWND'.  Position
+      /// <code>
+      /// *   Create a child 'HWND' that is the WebView parent 'HWND'.  Position
       ///     the window where the WebView should be.  Use '(0, 0)' for the
-      ///     top-left corner (the offset) of the 'Bounds' of the WebView.</para>
-      /// <para>*   Use the top-most window of the app as the WebView parent HWND.  For
+      ///     top-left corner (the offset) of the 'Bounds' of the WebView.
+      /// *   Use the top-most window of the app as the WebView parent HWND.  For
       ///     example, to position WebView correctly in the app, set the top-left
-      ///     corner of the Bound of the WebView.</para>
+      ///     corner of the 'Bounds' of the WebView to the desired offset in the
+      ///     parent window.
+      /// </code>
       /// <para>The values of 'Bounds' are limited by the coordinate space of the host.</para>
       /// </summary>
       /// <remarks>

@@ -73,19 +73,19 @@ type
       /// <summary>
       /// Gets or sets the state of whether all matches are highlighted.
       /// Returns TRUE if all matches are highlighted, FALSE otherwise.
-      /// Note: Changes to this property take effect only when Start, FindNext, or FindPrevious is called.
-      /// Preferences for the session cannot be updated unless another call to the Start function on the server-side is made.
-      /// Therefore, changes will not take effect until one of these functions is called.
+      ///
+      /// Note: Changes to this property take effect only when 'Start' is called.
+      /// Preferences for the session cannot be updated unless another call to 'Start' is made.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2findoptions#put_shouldhighlightallmatches">See the ICoreWebView2FindOptions article.</see></para>
       /// </remarks>
       property ShouldHighlightAllMatches  : boolean                        read GetShouldHighlightAllMatches  write SetShouldHighlightAllMatches;
       /// <summary>
+      /// Determines if only whole words should be matched during the find session. Returns TRUE if only whole words should be matched, FALSE otherwise.
       /// Similar to case sensitivity, word matching also can vary by locale, which may be influenced by both the browser's UI locale and the document's language settings. The browser's UI locale
       /// typically provides a default handling approach, while the document's language settings (e.g., specified using the HTML lang attribute) can override these defaults to apply locale-specific rules. This dual consideration
       /// ensures that text is processed in a manner consistent with user expectations and the linguistic context of the content.
-      /// ShouldMatchWord determines if only whole words should be matched during the find session. Returns TRUE if only whole words should be matched, FALSE otherwise.
       /// </summary>
       /// <remarks>
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2findoptions#put_shouldmatchword">See the ICoreWebView2FindOptions article.</see></para>

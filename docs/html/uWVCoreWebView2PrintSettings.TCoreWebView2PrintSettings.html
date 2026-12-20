@@ -909,7 +909,51 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Page range to print. </p>
+
+
+<p>Page range to print. Defaults to empty string, which means print all pages. If the Page range is empty string or null, then it applies the default.
+
+<p>The PageRanges property is a list of page ranges specifying one or more pages that should be printed separated by commas. Any whitespace between page ranges is ignored.
+
+<p>A valid page range is either a single integer identifying the page to print, or a range in the form '[start page]-[last page]' where 'start page' and 'last page' are integers identifying the first and last inclusive pages respectively to print.
+
+<p>Every page identifier is an integer greater than 0 unless wildcards are used (see below examples). The first page is 1.
+
+<p>In a page range of the form '[start page]-[last page]' the start page number must be larger than 0 and less than or equal to the document's total page count.
+
+<p>If the 'start page' is not present, then 1 is used as the 'start page'.
+
+<p>The 'last page' must be larger than or equal to the 'start page'.
+
+<p>If the 'last page' is not present, then the document total page count is used as the 'last page'.
+
+<p>Repeating a page does not print it multiple times. To print multiple times, use the 'Copies' property.
+
+<p>The pages are always printed in ascending order, even if specified in non-ascending order.
+
+<p>If page range is not valid or if a page is greater than document total page count, 'ICoreWebView2PrintCompletedHandler' or 'ICoreWebView2PrintToPdfStreamCompletedHandler' handler will return 'E_INVALIDARG'.
+
+<p>The following examples assume a document with 20 total pages.
+
+<p></p>
+
+<pre class="preformatted">
+|       Example         |       Result      |               Notes                                              |
+| --- | --- | --- |
+| &quot;2&quot;                   |  Page 2           |                                                                  |
+| &quot;1-4, 9, 3-6, 10, 11&quot; |  Pages 1-6, 9-11  |                                                                  |
+| &quot;1-4, -6&quot;             |  Pages 1-6        | The &quot;-6&quot; is interpreted as &quot;1-6&quot;.                                |
+| &quot;2-&quot;                  |  Pages 2-20       | The &quot;2-&quot; is interpreted as &quot;pages 2 to the end of the document&quot;. |
+| &quot;4-2, 11, -6&quot;         |  Invalid          | &quot;4-2&quot; is an invalid range.                                       |
+| &quot;-&quot;                   |  Pages 1-20       | The &quot;-&quot; is interpreted as &quot;page 1 to the end of the document&quot;.   |
+| &quot;1-4dsf, 11&quot;          |  Invalid          |                                                                  |
+| &quot;2-2&quot;                 |  Page 2           |                                                                  |</pre>
+
+<p>
+
+<p>The caller must free the returned string with 'CoTaskMemFree'. See [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings)
+
+<p></p>
 <p>
 
 
@@ -923,7 +967,25 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Prints multiple pages of a document on a single piece of paper. Choose from 1, 2, 4, 6, 9 or 16. The default value is 1. </p>
+
+
+<p>Prints multiple pages of a document on a single piece of paper. Choose from 1, 2, 4, 6, 9 or 16. The default value is 1.
+
+<p>Below examples show print output for PagesPerSide and Duplex.
+
+<p></p>
+
+<pre class="preformatted">
+|  PagesPerSide   |    Total pages   | Two-sided printing |              Result                                               |
+| --- | --- | --- | --- |
+|      1          |      1           |        -           | 1 page on the front side.                                         |
+|      2          |      1           |        Yes         | 1 page on the front side.                                         |
+|      2          |      4           |        -           | 2 pages on the first paper and 2 pages on the next paper.         |
+|      2          |      4           |        Yes         | 2 pages on the front side and 2 pages on back side.               |
+|      4          |      4           |        Yes         | 4 pages on the front side.                                        |
+|      4          |      8           |        Yes         | 4 pages on the front side and 4 pages on the back side.           |</pre>
+
+<p> </p>
 <p>
 
 

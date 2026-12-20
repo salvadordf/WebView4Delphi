@@ -37,9 +37,9 @@ var
   /// <summary>
   /// <para>Creates an evergreen WebView2 Environment using the installed WebView2
   /// Runtime version.  This is equivalent to running
-  /// 'CreateCoreWebView2EnvironmentWithOptions' with 'nullptr' for
-  /// 'browserExecutableFolder', 'userDataFolder', 'additionalBrowserArguments'.</para>
-  /// <para>For more information, navigate to 'CreateCoreWebView2EnvironmentWithOptions'.</para>
+  /// `CreateCoreWebView2EnvironmentWithOptions` with `nullptr` for
+  /// `browserExecutableFolder`, `userDataFolder`, `environmentOptions`.</para>
+  /// <para>For more information, navigate to `CreateCoreWebView2EnvironmentWithOptions`.</para>
   /// </summary>
   /// <remarks>
   /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl#createcorewebview2environment">See the Globals article.</see></para>

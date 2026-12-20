@@ -177,7 +177,7 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_CHECK_BOX">COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_CHECK_BOX</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Specifies a check box menu item kind. ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the check box. </p></td>
+<td class="itemdesc"><p> Specifies a check box menu item kind. ICoreWebView2ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the check box. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_COMMAND">COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_COMMAND</a></td>
@@ -187,17 +187,17 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_RADIO">COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_RADIO</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Specifies a radio button menu item kind. ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the radio button. </p></td>
+<td class="itemdesc"><p> Specifies a radio button menu item kind. ICoreWebView2ContextMenuItem objects of this kind will need the IsChecked property to determine current state of the radio button. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SEPARATOR">COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SEPARATOR</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Specifies a separator menu item kind. ContextMenuItem objects of this kind are used to signal a visual separator with no functionality. </p></td>
+<td class="itemdesc"><p> Specifies a separator menu item kind. ICoreWebView2ContextMenuItem objects of this kind are used to signal a visual separator with no functionality. </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SUBMENU">COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SUBMENU</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Specifies a submenu menu item kind. ContextMenuItem objects of this kind will contain a ContextMenuItemCollection of its children ContextMenuItem objects. </p></td>
+<td class="itemdesc"><p> Specifies a submenu menu item kind. ICoreWebView2ContextMenuItem objects of this kind will contain an ICoreWebView2ContextMenuItemCollection of its children ICoreWebView2ContextMenuItem objects. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_AUDIO">COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_AUDIO</a></td>
@@ -347,7 +347,7 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NONE">COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NONE</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> No reason. </p></td>
+<td class="itemdesc"><p> No interrupt reason. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_BAD_CONTENT">COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_BAD_CONTENT</a></td>
@@ -647,12 +647,12 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON1">COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON1</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> First X button is down, MK_XBUTTON1 </p></td>
+<td class="itemdesc"><p> First X button is down, MK_XBUTTON1. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON2">COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON2</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Second X button is down, MK_XBUTTON2 </p></td>
+<td class="itemdesc"><p> Second X button is down, MK_XBUTTON2. </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT">COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT</a></td>
@@ -672,17 +672,17 @@ body { margin: 0.5em; }
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_NAVIGATION_KIND_BACK_OR_FORWARD">COREWEBVIEW2_NAVIGATION_KIND_BACK_OR_FORWARD</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> A navigation back or forward to a different entry in the session navigation history, like via CoreWebView2.Back(), location.back(), the end user pressing Alt+Left or other UX, or other mechanisms to navigate back or forward in the current session navigation history. </p></td>
+<td class="itemdesc"><p> A navigation back or forward to a different entry in the session navigation history, like via 'ICoreWebView2::GoBack', 'history.back()', the end user pressing Alt+Left or other UX, or other mechanisms to navigate back or forward in the current session navigation history. </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_NAVIGATION_KIND_NEW_DOCUMENT">COREWEBVIEW2_NAVIGATION_KIND_NEW_DOCUMENT</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> A navigation to another document, which can be caused by CoreWebView2.Navigate(), window.location.href = ..., or other WebView2 or DOM APIs that navigate to a new URI. </p></td>
+<td class="itemdesc"><p> A navigation to another document, which can be caused by 'ICoreWebView2::Navigate', window.location.href = ..., or other WebView2 or DOM APIs that navigate to a new URI. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_NAVIGATION_KIND_RELOAD">COREWEBVIEW2_NAVIGATION_KIND_RELOAD</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> A navigation caused by CoreWebView2.Reload(), location.reload(), the end user using F5 or other UX, or other reload mechanisms to reload the current document without modifying the navigation history. </p></td>
+<td class="itemdesc"><p> A navigation caused by 'ICoreWebView2::Reload', 'location.reload()', the end user using F5 or other UX, or other reload mechanisms to reload the current document without modifying the navigation history. </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_NON_CLIENT_REGION_KIND_CAPTION">COREWEBVIEW2_NON_CLIENT_REGION_KIND_CAPTION</a></td>
@@ -813,6 +813,16 @@ body { margin: 0.5em; }
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_LOCAL_FONTS">COREWEBVIEW2_PERMISSION_KIND_LOCAL_FONTS</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p> Indicates permission to use fonts on the device. Permission is requested when developers use the [Local Font Access API](<a href="https://wicg.github.io/local-font-access/">https://wicg.github.io/local-font-access/</a>) to query the system fonts available for styling web content. </p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK">COREWEBVIEW2_PERMISSION_KIND_LOCAL_NETWORK</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p> Indicates permission to access the local network, independently of loopback access. Eligible document requests dispatch 'PermissionRequested'. Service and shared workers require a stored permission grant for their origin set through 'SetPermissionState'. A grant does not bypass CORS, secure contexts, or Permissions Policy. </p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK">COREWEBVIEW2_PERMISSION_KIND_LOOPBACK_NETWORK</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p> Indicates permission to access the loopback network, such as localhost, 127.0.0.1, or ::1. This permission is independent of local network permission and uses the same worker restrictions. </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PERMISSION_KIND_MICROPHONE">COREWEBVIEW2_PERMISSION_KIND_MICROPHONE</a></td>
@@ -997,7 +1007,7 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR">COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Indicates that the print operation is failed. </p></td>
+<td class="itemdesc"><p> Indicates that the print operation failed. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE">COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE</a></td>
@@ -1007,7 +1017,7 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PRINT_STATUS_SUCCEEDED">COREWEBVIEW2_PRINT_STATUS_SUCCEEDED</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Indicates that the print operation is succeeded. </p></td>
+<td class="itemdesc"><p> Indicates that the print operation succeeded. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED">COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED</a></td>
@@ -1170,7 +1180,7 @@ body { margin: 0.5em; }
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_RELEASE_CHANNELS_NONE">COREWEBVIEW2_RELEASE_CHANNELS_NONE</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> No release channel. Passing only this value to 'ReleaseChannels' results in HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND). </p></td>
+<td class="itemdesc"><p> No release channel. Passing only this value to 'ReleaseChannels' is treated as if 'ReleaseChannels' were not set, so all channels are searched. </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_RELEASE_CHANNELS_STABLE">COREWEBVIEW2_RELEASE_CHANNELS_STABLE</a></td>
@@ -1420,12 +1430,12 @@ body { margin: 0.5em; }
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_ERROR_STATUS_VALID_AUTHENTICATION_CREDENTIALS_REQUIRED">COREWEBVIEW2_WEB_ERROR_STATUS_VALID_AUTHENTICATION_CREDENTIALS_REQUIRED</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Indicates that user is prompted with a login, waiting on user action. Initial navigation to a login site will always return this even if app provides credential using BasicAuthenticationRequested. HTTP response status code in this case is 401. See status code reference here: <a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>. </p></td>
+<td class="itemdesc"><p> Indicates that user is prompted with a login, waiting on user action. Initial navigation to a login site will always return this even if app provides credential using 'BasicAuthenticationRequested'. HTTP response status code in this case is 401. See [status code reference](<a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>). </p></td>
 </tr>
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_ERROR_STATUS_VALID_PROXY_AUTHENTICATION_REQUIRED">COREWEBVIEW2_WEB_ERROR_STATUS_VALID_PROXY_AUTHENTICATION_REQUIRED</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Indicates that user lacks proper authentication credentials for a proxy server. HTTP response status code in this case is 407. See status code reference here: <a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>. </p></td>
+<td class="itemdesc"><p> Indicates that user lacks proper authentication credentials for a proxy server. HTTP response status code in this case is 407. See [status code reference](<a href="https://developer.mozilla.org/docs/Web/HTTP/Status">https://developer.mozilla.org/docs/Web/HTTP/Status</a>). </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL">COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL</a></td>
@@ -1475,7 +1485,7 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_RESOURCE_CONTEXT_OTHER">COREWEBVIEW2_WEB_RESOURCE_CONTEXT_OTHER</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Specifies an other resource. </p></td>
+<td class="itemdesc"><p> Specifies another resource. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_RESOURCE_CONTEXT_PING">COREWEBVIEW2_WEB_RESOURCE_CONTEXT_PING</a></td>
@@ -1525,7 +1535,7 @@ body { margin: 0.5em; }
 <tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_NONE">COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_NONE</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
-<td class="itemdesc"><p> Indicates that no web resource is requested. </p></td>
+<td class="itemdesc"><p> No request source kinds. </p></td>
 </tr>
 <tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER">COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER</a></td>

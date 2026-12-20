@@ -820,13 +820,13 @@ body { margin: 0.5em; }
 <p>
 
 
-<p>Create a custom 'ContextMenuItem' object to insert into the WebView context menu. CoreWebView2 will rewind the icon stream before decoding.
+<p>Create a custom 'ICoreWebView2ContextMenuItem' object to insert into the WebView context menu. CoreWebView2 will rewind the icon stream before decoding.
 
 <p>There is a limit of 1000 active custom context menu items at a given time. Attempting to create more before deleting existing ones will fail with ERROR_NOT_ENOUGH_QUOTA.
 
 <p>It is recommended to reuse ContextMenuItems across ContextMenuRequested events for performance.
 
-<p>The returned ContextMenuItem object's 'IsEnabled' property will default to 'TRUE' and 'IsChecked' property will default to 'FALSE'. A 'CommandId' will be assigned to the ContextMenuItem object that's unique across active custom context menu items, but command ID values of deleted ContextMenuItems can be reassigned.
+<p>The returned 'ICoreWebView2ContextMenuItem' object's 'IsEnabled' property will default to 'TRUE' and 'IsChecked' property will default to 'FALSE'. A 'CommandId' will be assigned to the 'ICoreWebView2ContextMenuItem' object that's unique across active custom context menu items, but command ID values of deleted ContextMenuItems can be reassigned.
 
 <p></p>
 <p>
@@ -956,7 +956,19 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Create a shared memory based buffer with the specified size in bytes. The buffer can be shared with web contents in WebView by calling 'PostSharedBufferToScript' on 'CoreWebView2' or 'CoreWebView2Frame' object. Once shared, the same content of the buffer will be accessible from both the app process and script in WebView. Modification to the content will be visible to all parties that have access to the buffer. The shared buffer is presented to the script as ArrayBuffer. All JavaScript APIs that work for ArrayBuffer including Atomics APIs can be used on it. There is currently a limitation that only size less than 2GB is supported. </p>
+
+
+<p>Create a shared memory based buffer with the specified size in bytes.
+
+<p>The buffer can be shared with web contents in WebView by calling 'PostSharedBufferToScript' on 'ICoreWebView2_17' or 'ICoreWebView2Frame4' object.
+
+<p>Once shared, the same content of the buffer will be accessible from both the app process and script in WebView. Modification to the content will be visible to all parties that have access to the buffer.
+
+<p>The shared buffer is presented to the script as ArrayBuffer. All JavaScript APIs that work for ArrayBuffer including Atomics APIs can be used on it.
+
+<p>There is currently a limitation that only size less than 2GB is supported.
+
+<p></p>
 <p>
  
 
@@ -982,7 +994,13 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Gets a snapshot collection of 'ProcessExtendedInfo's corresponding to all currently running processes associated with this 'ICoreWebView2Environment' excludes crashpad process. This provides the same list of 'ProcessInfo's as what's provided in 'GetProcessInfos', but additionally provides a list of associated 'FrameInfo's which are actively running (showing or hiding UI elements) in the renderer process. See 'AssociatedFrameInfos' for more information. </p>
+
+
+<p>Gets a snapshot collection of 'ProcessExtendedInfo's corresponding to all currently running processes associated with this 'ICoreWebView2Environment' except for crashpad process.
+
+<p>This provides the same list of 'ProcessInfo's as what's provided in 'GetProcessInfos', but additionally provides a list of associated 'FrameInfo's which are actively running (showing or hiding UI elements) in the renderer process. See 'AssociatedFrameInfos' for more information.
+
+<p></p>
 <p>
  
 
@@ -1008,15 +1026,11 @@ body { margin: 0.5em; }
 
 <p>Create a 'ICoreWebView2FileSystemHandle' object from a path that represents a Web [FileSystemFileHandle](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle">https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle</a>).
 
-<p>The 'path' is the path pointed by the file and must be a syntactically correct fully qualified path, but it is not checked here whether it currently points to a file. If an invalid path is passed, an E_INVALIDARG will be returned and the object will fail to create. Any other state validation will be done when this handle is accessed from web content and will cause the DOM exceptions described in [FileSystemFileHandle methods](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle#instance_methods">https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryHandle#instance_methods</a>) if access operations fail.
+<p>The 'path' is the path pointed by the file and must be a syntactically correct fully qualified path, but it is not checked here whether it currently points to a file. If an invalid path is passed, an E_INVALIDARG will be returned and the object will fail to create. Any other state validation will be done when this handle is accessed from web content and will cause the DOM exceptions described in [FileSystemFileHandle methods](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle#instance_methods">https://developer.mozilla.org/docs/Web/API/FileSystemFileHandle#instance_methods</a>) if access operations fail.
 
 <p>'Permission' property is used to specify whether the Handle should be created with a Read-only or Read-and-write web permission. For the 'permission' value specified here, the DOM [PermissionStatus](<a href="https://developer.mozilla.org/docs/Web/API/PermissionStatus">https://developer.mozilla.org/docs/Web/API/PermissionStatus</a>) property will be [granted](<a href="https://developer.mozilla.org/docs/Web/API/PermissionStatus/state">https://developer.mozilla.org/docs/Web/API/PermissionStatus/state</a>) and the unspecified permission will be [prompt](<a href="https://developer.mozilla.org/docs/Web/API/PermissionStatus/state">https://developer.mozilla.org/docs/Web/API/PermissionStatus/state</a>). Therefore, the web content then does not need to call [requestPermission](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission">https://developer.mozilla.org/docs/Web/API/FileSystemHandle/requestPermission</a>) for the permission that was specified before attempting the permitted operation, but if it does, the promise will immediately be resolved with 'granted' PermissionStatus without firing the WebView2 [PermissionRequested](/microsoft-edge/webview2/reference/win32/icorewebview2permissionrequestedeventargs) event or prompting the user for permission. Otherwise, 'requestPermission' will behave as the status of permission is currently 'prompt', which means the 'PermissionRequested' event will fire or the user will be prompted.
 
-<p>Additionally, the app must have the same OS permissions that have propagated to the [WebView2 browser process](/microsoft-edge/webview2/concepts/process-model) for the path it wishes to give the web content to read/write the file.
-
-<p>Specifically, the WebView2 browser process will run in same user, package identity, and app container of the app, but other means such as security context impersonations do not get propagated, so such permissions that the app has, will not be effective in WebView2.
-
-<p>Note: An exception to this is, if there is a parent directory handle that has broader permissions in the same page context than specified in here, the handle will automatically inherit the most permissive permission of the parent handle when posted to that page context. i.e. If there is already a 'FileSystemDirectoryHandle' to 'C:\example' that has write permission on a page, even though a WebFileSystemHandle to file 'C:\example\file.txt' is created with 'COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION_READ_ONLY' permission, when posted to that page, write permission will be automatically granted to the created handle.
+<p>Additionally, the app must have the same OS permissions that have propagated to the [WebView2 browser process](/microsoft-edge/webview2/concepts/process-model) for the path it wishes to give the web content to read/write the file. Specifically, the WebView2 browser process will run in same user, package identity, and app container of the app, but other means such as security context impersonations do not get propagated, so such permissions that the app has, will not be effective in WebView2. Note: An exception to this is, if there is a parent directory handle that has broader permissions in the same page context than specified in here, the handle will automatically inherit the most permissive permission of the parent handle when posted to that page context. i.e. If there is already a 'FileSystemDirectoryHandle' to 'C:\example' that has write permission on a page, even though a WebFileSystemHandle to file 'C:\example\file.txt' is created with 'COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION_READ_ONLY' permission, when posted to that page, write permission will be automatically granted to the created handle.
 
 <p>An app needs to be mindful that this object, when posted to the web content, provides it with unusual access to OS file system via the Web FileSystem API! The app should therefore only post objects for paths that it wants to allow access to the web content and it is not recommended that the web content &quot;asks&quot; for this path. The app should also check the source property of the target to ensure that it is sending to the web content of intended origin.
 
@@ -1128,7 +1142,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Creates a new instance of a CoreWebView2FindOptions object. This find options object can be used to define parameters for a find session. Returns the newly created FindOptions object. </p>
+ Creates a new instance of an 'ICoreWebView2FindOptions' object. This find options object can be used to define parameters for a find session. Returns the newly created 'ICoreWebView2FindOptions' object. </p>
 <p>
 
 

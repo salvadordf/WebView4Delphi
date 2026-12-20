@@ -39,7 +39,7 @@ type
       /// Removes this browser extension from its WebView2 Profile. The browser extension is removed
       /// immediately including from all currently running HTML documents associated with this
       /// WebView2 Profile. The removal is persisted and future uses of this profile will not have this
-      /// extension installed. After an extension is removed, calling 'Remove' again will cause an exception.
+      /// extension installed. After an extension is removed, calling 'Remove' again will fail.
       /// </summary>
       /// <remarks>
       /// <para>The TWVBrowserBase.OnBrowserExtensionRemoveCompleted event is triggered when this function finishes.</para>
@@ -71,7 +71,7 @@ type
       property ID             : wvstring                              read GetID;
       /// <summary>
       /// This is the browser extension's name. This value is defined in this browser extension's
-      /// manifest.json file. If manifest.json define extension's localized name, this value will
+      /// manifest.json file. If manifest.json defines the extension's localized name, this value will
       /// be the localized version of the name.
       /// Please see [Manifest.json name](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name)
       /// for more details.
@@ -79,11 +79,11 @@ type
       /// </summary>
       property Name           : wvstring                              read GetName;
       /// <summary>
-      /// If 'isEnabled' is true then the Extension is enabled and running in WebView instances.
+      /// If 'IsEnabled' is true then the Extension is enabled and running in WebView instances.
       /// If it is false then the Extension is disabled and not running in WebView instances.
-      /// When a Extension is first installed, 'IsEnable' are default to be 'TRUE'.
-      /// 'isEnabled' is persisted per profile.
-      /// After an extension is removed, calling 'isEnabled' will return the value at the time it was removed.
+      /// When an Extension is first installed, 'IsEnabled' defaults to 'TRUE'.
+      /// 'IsEnabled' is persisted per profile.
+      /// After an extension is removed, calling 'IsEnabled' will return the value at the time it was removed.
       /// </summary>
       property IsEnabled      : boolean                               read GetIsEnabled;
   end;

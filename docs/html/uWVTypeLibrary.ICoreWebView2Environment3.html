@@ -59,7 +59,7 @@ body { margin: 0.5em; }
 
 <p>HWND_MESSAGE is not a valid parameter for 'parentWindow' for visual hosting. The underlying implementation of supporting HWND_MESSAGE would break accessibility for visual hosting. This is supported in windowed WebViews - see CreateCoreWebView2Controller.
 
-<p>Use put_RootVisualTarget on the created CoreWebView2CompositionController to provide a visual to host the browser's visual tree.
+<p>Use put_RootVisualTarget on the created ICoreWebView2CompositionController to provide a visual to host the browser's visual tree.
 
 <p>It is recommended that the application set Application User Model ID for the process or the application window. If none is set, during WebView creation a generated Application User Model ID is set to root window of parentWindow. \snippet AppWindow.cpp CreateCoreWebView2Controller
 

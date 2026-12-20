@@ -67,7 +67,7 @@ body { margin: 0.5em; }
 </tr>
 <tr><td colspan="2">
 <p>
- Run JavaScript code from the JavaScript parameter in the current top-level document rendered in the WebView. The result of the execution is returned asynchronously in the CoreWebView2ExecuteScriptResult object which has methods and properties to obtain the successful result of script execution as well as any unhandled JavaScript exceptions. If this method is run after the NavigationStarting event during a navigation, the script runs in the new document when loading it, around the time ContentLoading is run. This operation executes the script even if ICoreWebView2Settings::IsScriptEnabled is set to FALSE.
+ Run JavaScript code from the 'javaScript' parameter in the current top-level document rendered in the WebView. The result of the execution is returned asynchronously in the 'ICoreWebView2ExecuteScriptResult' object which has methods and properties to obtain the successful result of script execution as well as any unhandled JavaScript exceptions. If this method is run after the NavigationStarting event during a navigation, the script runs in the new document when loading it, around the time ContentLoading is run. This operation executes the script even if ICoreWebView2Settings::IsScriptEnabled is set to FALSE.
 
 <p>\snippet ScriptComponent.cpp ExecuteScriptWithResult </p>
 <h6 class="description_section">Attributes</h6>

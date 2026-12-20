@@ -34,7 +34,7 @@ type
       /// The return value description is as follows
       /// 1. S_OK: Execution succeeds.
       /// 2. E_POINTER: When the 'stringResult' or 'value' is nullptr.
-      /// NOTE: If the 'value' returns 'FALSE', the 'stringResult' will be set to a empty string.
+      /// NOTE: If the 'value' returns 'FALSE', the 'stringResult' will be set to an empty string.
       /// </summary>
       function TryGetResultAsString(var stringResult: wvstring; var value: boolean): boolean;
 
@@ -55,21 +55,26 @@ type
       /// </summary>
       property Succeeded_            : boolean                           read GetSucceeded;
       /// <summary>
-      /// A function that has no explicit return value returns undefined. If the
+      /// <para>A JSON encoded string that represents the result of running the provided
+      /// JavaScript. If the result is undefined, contains a reference cycle, or
+      /// otherwise is not able to be encoded into JSON, then the result is
+      /// considered to be null, which is encoded in JSON as the string "null".</para>
+      /// <para>A function that has no explicit return value returns undefined. If the
       /// script that was run throws an unhandled exception, then the result is
       /// also "null". This method is applied asynchronously. If the method is
       /// run before 'ContentLoading', the script will not be executed
-      /// and the string "null" will be returned.
-      /// The return value description is as follows
+      /// and the string "null" will be returned.</para>
+      /// <para>The return value description is as follows</para>
+      /// <code>
       /// 1. S_OK: Execution succeeds.
       /// 2. E_POINTER: When the 'jsonResult' is nullptr.
+      /// </code>
       /// </summary>
       property ResultAsJson          : wvstring                          read GetResultAsJson;
       /// <summary>
-      /// If Succeeded is false, you can use this property to get the unhandled exception thrown by script execution
-      /// Note that due to the compatibility of the WinRT/.NET interface,
-      /// S_OK will be returned even if the acquisition fails.
-      /// We can determine whether the acquisition is successful by judging whether the 'exception' is nullptr.
+      /// If 'Succeeded' is 'FALSE', you can use this property to get the
+      /// unhandled exception thrown by script execution. If 'Succeeded' is
+      /// 'TRUE', getting this property fails with 'E_INVALIDARG'.
       /// </summary>
       property Exception             : ICoreWebView2ScriptException      read GetException;
   end;

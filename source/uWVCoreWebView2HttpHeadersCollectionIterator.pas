@@ -38,7 +38,7 @@ type
       function    GetCurrentHeader(var aName, aValue: wvstring): boolean;
       /// <summary>
       /// <para>Move the iterator to the next HTTP header in the collection.</para>
-      /// <para>\> [!NOTE]\n \> If no more HTTP headers exist, the 'hasNext' parameter is set to
+      /// <para>NOTE: If no more HTTP headers exist, the 'hasNext' parameter is set to
       /// 'FALSE'.  After this occurs the 'GetCurrentHeader' method fails.</para>
       /// </summary>
       /// <remarks>
