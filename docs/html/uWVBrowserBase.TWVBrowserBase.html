@@ -723,6 +723,10 @@ body { margin: 0.5em; }
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code><strong><a href="uWVBrowserBase.TWVBrowserBase.html#FOnSharedWorkerDestroying">FOnSharedWorkerDestroying</a></strong>: <a href="uWVEvents.html#TOnSharedWorkerDestroyingEvent">TOnSharedWorkerDestroyingEvent</a>;</code></td>
 </tr>
+<tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code><strong><a href="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">FOnDiagnosticReceived</a></strong>: <a href="uWVEvents.html#TOnDiagnosticReceivedEvent">TOnDiagnosticReceivedEvent</a>;</code></td>
+</tr>
 </table>
 <span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
 <table class="summary wide_list">
@@ -1692,467 +1696,475 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
-<td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnInitializationError-HRESULT-wvstring-">doOnInitializationError</a></strong>(aErrorCode: HRESULT; const aErrorMessage: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
+<td class="itemcode"><code>function <strong><a href="uWVBrowserBase.TWVBrowserBase.html#DiagnosticReceivedEventHandler_Invoke-ICoreWebView2DiagnosticMonitor-ICoreWebView2DiagnosticReceivedEventArgs-cardinal-">DiagnosticReceivedEventHandler_Invoke</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>; aMonitorID: cardinal): HRESULT;</code></td>
 </tr>
 <tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnInitializationError-HRESULT-wvstring-">doOnInitializationError</a></strong>(aErrorCode: HRESULT; const aErrorMessage: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
+</tr>
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnEnvironmentCompleted">doOnEnvironmentCompleted</a></strong>; virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnControllerCompleted">doOnControllerCompleted</a></strong>; virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnAfterCreated">doOnAfterCreated</a></strong>; virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnExecuteScriptCompleted-HRESULT-wvstring-integer-">doOnExecuteScriptCompleted</a></strong>(aErrorCode: HRESULT; const aResultObjectAsJson: <a href="uWVTypes.html#wvstring">wvstring</a>; aExecutionID : integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doCapturePreviewCompleted-HRESULT-">doCapturePreviewCompleted</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnNavigationStarting-ICoreWebView2-ICoreWebView2NavigationStartingEventArgs-">doOnNavigationStarting</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs.html">ICoreWebView2NavigationStartingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnNavigationCompleted-ICoreWebView2-ICoreWebView2NavigationCompletedEventArgs-">doOnNavigationCompleted</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NavigationCompletedEventArgs.html">ICoreWebView2NavigationCompletedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameNavigationStarting-ICoreWebView2-ICoreWebView2NavigationStartingEventArgs-">doOnFrameNavigationStarting</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs.html">ICoreWebView2NavigationStartingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameNavigationCompleted-ICoreWebView2-ICoreWebView2NavigationCompletedEventArgs-">doOnFrameNavigationCompleted</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NavigationCompletedEventArgs.html">ICoreWebView2NavigationCompletedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSourceChanged-ICoreWebView2-ICoreWebView2SourceChangedEventArgs-">doOnSourceChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2SourceChangedEventArgs.html">ICoreWebView2SourceChangedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnHistoryChanged-ICoreWebView2-">doOnHistoryChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnContentLoading-ICoreWebView2-ICoreWebView2ContentLoadingEventArgs-">doOnContentLoading</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ContentLoadingEventArgs.html">ICoreWebView2ContentLoadingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDocumentTitleChanged-ICoreWebView2-">doOnDocumentTitleChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnNewWindowRequested-ICoreWebView2-ICoreWebView2NewWindowRequestedEventArgs-">doOnNewWindowRequested</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NewWindowRequestedEventArgs.html">ICoreWebView2NewWindowRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnWebResourceRequested-ICoreWebView2-ICoreWebView2WebResourceRequestedEventArgs-">doOnWebResourceRequested</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2WebResourceRequestedEventArgs.html">ICoreWebView2WebResourceRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnScriptDialogOpening-ICoreWebView2-ICoreWebView2ScriptDialogOpeningEventArgs-">doOnScriptDialogOpening</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ScriptDialogOpeningEventArgs.html">ICoreWebView2ScriptDialogOpeningEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnPermissionRequested-ICoreWebView2-ICoreWebView2PermissionRequestedEventArgs-">doOnPermissionRequested</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2PermissionRequestedEventArgs.html">ICoreWebView2PermissionRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnProcessFailed-ICoreWebView2-ICoreWebView2ProcessFailedEventArgs-">doOnProcessFailed</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ProcessFailedEventArgs.html">ICoreWebView2ProcessFailedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnWebMessageReceived-ICoreWebView2-ICoreWebView2WebMessageReceivedEventArgs-">doOnWebMessageReceived</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs.html">ICoreWebView2WebMessageReceivedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnContainsFullScreenElementChanged-ICoreWebView2-">doOnContainsFullScreenElementChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnWindowCloseRequested-ICoreWebView2-">doOnWindowCloseRequested</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDevToolsProtocolEventReceived-ICoreWebView2-ICoreWebView2DevToolsProtocolEventReceivedEventArgs-wvstring-integer-">doOnDevToolsProtocolEventReceived</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DevToolsProtocolEventReceivedEventArgs.html">ICoreWebView2DevToolsProtocolEventReceivedEventArgs</a>; const aEventName : <a href="uWVTypes.html#wvstring">wvstring</a>; aEventID : integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnZoomFactorChanged-ICoreWebView2Controller-">doOnZoomFactorChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Controller.html">ICoreWebView2Controller</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnMoveFocusRequested-ICoreWebView2Controller-ICoreWebView2MoveFocusRequestedEventArgs-">doOnMoveFocusRequested</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Controller.html">ICoreWebView2Controller</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2MoveFocusRequestedEventArgs.html">ICoreWebView2MoveFocusRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnAcceleratorKeyPressed-ICoreWebView2Controller-ICoreWebView2AcceleratorKeyPressedEventArgs-">doOnAcceleratorKeyPressed</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Controller.html">ICoreWebView2Controller</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2AcceleratorKeyPressedEventArgs.html">ICoreWebView2AcceleratorKeyPressedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGotFocus-ICoreWebView2Controller-">doOnGotFocus</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Controller.html">ICoreWebView2Controller</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnLostFocus-ICoreWebView2Controller-">doOnLostFocus</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Controller.html">ICoreWebView2Controller</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnCompositionControllerCompleted">doOnCompositionControllerCompleted</a></strong>; virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnCursorChangedEvent-ICoreWebView2CompositionController-">doOnCursorChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2CompositionController.html">ICoreWebView2CompositionController</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnBrowserProcessExitedEvent-ICoreWebView2Environment-ICoreWebView2BrowserProcessExitedEventArgs-">doOnBrowserProcessExitedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Environment.html">ICoreWebView2Environment</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2BrowserProcessExitedEventArgs.html">ICoreWebView2BrowserProcessExitedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnRasterizationScaleChangedEvent-ICoreWebView2Controller-">doOnRasterizationScaleChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Controller.html">ICoreWebView2Controller</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnWebResourceResponseReceivedEvent-ICoreWebView2-ICoreWebView2WebResourceResponseReceivedEventArgs-">doOnWebResourceResponseReceivedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2WebResourceResponseReceivedEventArgs.html">ICoreWebView2WebResourceResponseReceivedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDOMContentLoadedEvent-ICoreWebView2-ICoreWebView2DOMContentLoadedEventArgs-">doOnDOMContentLoadedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DOMContentLoadedEventArgs.html">ICoreWebView2DOMContentLoadedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnWebResourceResponseViewGetContentCompletedEvent-HResult-IStream-integer-">doOnWebResourceResponseViewGetContentCompletedEvent</a></strong>(errorCode: HResult; const result_: IStream; aResourceID : integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetCookiesCompletedEvent-HResult-ICoreWebView2CookieList-">doOnGetCookiesCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2CookieList.html">ICoreWebView2CookieList</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnTrySuspendCompletedEvent-HResult-Integer-">doOnTrySuspendCompletedEvent</a></strong>(errorCode: HResult; result_: Integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameCreatedEvent-ICoreWebView2-ICoreWebView2FrameCreatedEventArgs-">doOnFrameCreatedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2FrameCreatedEventArgs.html">ICoreWebView2FrameCreatedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDownloadStartingEvent-ICoreWebView2-ICoreWebView2DownloadStartingEventArgs-">doOnDownloadStartingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DownloadStartingEventArgs.html">ICoreWebView2DownloadStartingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnClientCertificateRequestedEvent-ICoreWebView2-ICoreWebView2ClientCertificateRequestedEventArgs-">doOnClientCertificateRequestedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ClientCertificateRequestedEventArgs.html">ICoreWebView2ClientCertificateRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnPrintToPdfCompletedEvent-HResult-Integer-">doOnPrintToPdfCompletedEvent</a></strong>(errorCode: HResult; result_: Integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnBytesReceivedChangedEventEvent-ICoreWebView2DownloadOperation-IUnknown-integer-">doOnBytesReceivedChangedEventEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DownloadOperation.html">ICoreWebView2DownloadOperation</a>; const args: IUnknown; aDownloadID : integer); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnEstimatedEndTimeChangedEvent-ICoreWebView2DownloadOperation-IUnknown-integer-">doOnEstimatedEndTimeChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DownloadOperation.html">ICoreWebView2DownloadOperation</a>; const args: IUnknown; aDownloadID : integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnStateChangedEvent-ICoreWebView2DownloadOperation-IUnknown-integer-">doOnStateChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DownloadOperation.html">ICoreWebView2DownloadOperation</a>; const args: IUnknown; aDownloadID : integer); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameNameChangedEvent-ICoreWebView2Frame-IUnknown-cardinal-">doOnFrameNameChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: IUnknown; aFrameID : cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameDestroyedEvent-ICoreWebView2Frame-IUnknown-cardinal-">doOnFrameDestroyedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: IUnknown; aFrameID : cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnCallDevToolsProtocolMethodCompletedEvent-HRESULT-wvstring-integer-">doOnCallDevToolsProtocolMethodCompletedEvent</a></strong>(aErrorCode: HRESULT; const aResult: <a href="uWVTypes.html#wvstring">wvstring</a>; aExecutionID : integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnAddScriptToExecuteOnDocumentCreatedCompletedEvent-HRESULT-wvstring-">doOnAddScriptToExecuteOnDocumentCreatedCompletedEvent</a></strong>(aErrorCode: HRESULT; const aResult : <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnRetrieveHTMLCompleted-HRESULT-wvstring-">doOnRetrieveHTMLCompleted</a></strong>(aErrorCode: HRESULT; const aResultObjectAsJson: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnRetrieveTextCompleted-HRESULT-wvstring-">doOnRetrieveTextCompleted</a></strong>(aErrorCode: HRESULT; const aResultObjectAsJson: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnRetrieveMHTMLCompleted-HRESULT-wvstring-">doOnRetrieveMHTMLCompleted</a></strong>(aErrorCode: HRESULT; const aReturnObjectAsJson: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnClearCacheCompleted-HRESULT-">doOnClearCacheCompleted</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnClearDataForOriginCompleted-HRESULT-">doOnClearDataForOriginCompleted</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnOfflineCompleted-HRESULT-">doOnOfflineCompleted</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnIgnoreCertificateErrorsCompleted-HRESULT-">doOnIgnoreCertificateErrorsCompleted</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnRefreshIgnoreCacheCompleted-HRESULT-wvstring-">doOnRefreshIgnoreCacheCompleted</a></strong>(aErrorCode: HRESULT; const aResultObjectAsJson: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSimulateKeyEventCompleted-HRESULT-">doOnSimulateKeyEventCompleted</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnIsMutedChanged-ICoreWebView2-">doOnIsMutedChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnIsDocumentPlayingAudioChanged-ICoreWebView2-">doOnIsDocumentPlayingAudioChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnIsDefaultDownloadDialogOpenChanged-ICoreWebView2-">doOnIsDefaultDownloadDialogOpenChanged</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnProcessInfosChangedEvent-ICoreWebView2Environment-">doOnProcessInfosChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Environment.html">ICoreWebView2Environment</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameNavigationStarting2-ICoreWebView2Frame-ICoreWebView2NavigationStartingEventArgs-cardinal-">doOnFrameNavigationStarting2</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs.html">ICoreWebView2NavigationStartingEventArgs</a>; aFrameID : cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameNavigationCompleted2-ICoreWebView2Frame-ICoreWebView2NavigationCompletedEventArgs-cardinal-">doOnFrameNavigationCompleted2</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NavigationCompletedEventArgs.html">ICoreWebView2NavigationCompletedEventArgs</a>; aFrameID : cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameContentLoadingEvent-ICoreWebView2Frame-ICoreWebView2ContentLoadingEventArgs-cardinal-">doOnFrameContentLoadingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ContentLoadingEventArgs.html">ICoreWebView2ContentLoadingEventArgs</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameDOMContentLoadedEvent-ICoreWebView2Frame-ICoreWebView2DOMContentLoadedEventArgs-cardinal-">doOnFrameDOMContentLoadedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DOMContentLoadedEventArgs.html">ICoreWebView2DOMContentLoadedEventArgs</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameWebMessageReceivedEvent-ICoreWebView2Frame-ICoreWebView2WebMessageReceivedEventArgs-cardinal-">doOnFrameWebMessageReceivedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs.html">ICoreWebView2WebMessageReceivedEventArgs</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnBasicAuthenticationRequestedEvent-ICoreWebView2-ICoreWebView2BasicAuthenticationRequestedEventArgs-">doOnBasicAuthenticationRequestedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2BasicAuthenticationRequestedEventArgs.html">ICoreWebView2BasicAuthenticationRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnContextMenuRequestedEvent-ICoreWebView2-ICoreWebView2ContextMenuRequestedEventArgs-">doOnContextMenuRequestedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ContextMenuRequestedEventArgs.html">ICoreWebView2ContextMenuRequestedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnCustomItemSelectedEvent-ICoreWebView2ContextMenuItem-IUnknown-">doOnCustomItemSelectedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2ContextMenuItem.html">ICoreWebView2ContextMenuItem</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnStatusBarTextChangedEvent-ICoreWebView2-IUnknown-">doOnStatusBarTextChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFramePermissionRequestedEvent-ICoreWebView2Frame-ICoreWebView2PermissionRequestedEventArgs2-cardinal-">doOnFramePermissionRequestedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2PermissionRequestedEventArgs2.html">ICoreWebView2PermissionRequestedEventArgs2</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnClearBrowsingDataCompletedEvent-HRESULT-">doOnClearBrowsingDataCompletedEvent</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServerCertificateErrorActionsCompletedEvent-HRESULT-">doOnServerCertificateErrorActionsCompletedEvent</a></strong>(aErrorCode: HRESULT); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServerCertificateErrorDetectedEvent-ICoreWebView2-ICoreWebView2ServerCertificateErrorDetectedEventArgs-">doOnServerCertificateErrorDetectedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ServerCertificateErrorDetectedEventArgs.html">ICoreWebView2ServerCertificateErrorDetectedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFaviconChangedEvent-ICoreWebView2-IUnknown-">doOnFaviconChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetFaviconCompletedEvent-HResult-IStream-">doOnGetFaviconCompletedEvent</a></strong>(errorCode: HResult; const result_: IStream); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnPrintCompletedEvent-HResult-COREWEBVIEW2_PRINT_STATUS-">doOnPrintCompletedEvent</a></strong>(errorCode: HResult; result_: <a href="uWVTypeLibrary.html#COREWEBVIEW2_PRINT_STATUS">COREWEBVIEW2_PRINT_STATUS</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnPrintToPdfStreamCompletedEvent-HResult-IStream-">doOnPrintToPdfStreamCompletedEvent</a></strong>(errorCode: HResult; const result_: IStream); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetCustomSchemes-TWVCustomSchemeRegistrationArray-">doOnGetCustomSchemes</a></strong>(var aSchemeRegistrations : <a href="uWVTypes.html#TWVCustomSchemeRegistrationArray">TWVCustomSchemeRegistrationArray</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetNonDefaultPermissionSettingsCompleted-HResult-ICoreWebView2PermissionSettingCollectionView-">doOnGetNonDefaultPermissionSettingsCompleted</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2PermissionSettingCollectionView.html">ICoreWebView2PermissionSettingCollectionView</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSetPermissionStateCompleted-HResult-">doOnSetPermissionStateCompleted</a></strong>(errorCode: HResult); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnLaunchingExternalUriSchemeEvent-ICoreWebView2-ICoreWebView2LaunchingExternalUriSchemeEventArgs-">doOnLaunchingExternalUriSchemeEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2LaunchingExternalUriSchemeEventArgs.html">ICoreWebView2LaunchingExternalUriSchemeEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetProcessExtendedInfosCompletedEvent-HResult-ICoreWebView2ProcessExtendedInfoCollection-">doOnGetProcessExtendedInfosCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2ProcessExtendedInfoCollection.html">ICoreWebView2ProcessExtendedInfoCollection</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnBrowserExtensionRemoveCompletedEvent-HResult-wvstring-">doOnBrowserExtensionRemoveCompletedEvent</a></strong>(errorCode: HResult; const aExtensionID: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnBrowserExtensionEnableCompletedEvent-HResult-wvstring-">doOnBrowserExtensionEnableCompletedEvent</a></strong>(errorCode: HResult; const aExtensionID: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnProfileAddBrowserExtensionCompletedEvent-HResult-ICoreWebView2BrowserExtension-">doOnProfileAddBrowserExtensionCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2BrowserExtension.html">ICoreWebView2BrowserExtension</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnProfileGetBrowserExtensionsCompletedEvent-HResult-ICoreWebView2BrowserExtensionList-">doOnProfileGetBrowserExtensionsCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2BrowserExtensionList.html">ICoreWebView2BrowserExtensionList</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnProfileDeletedEvent-ICoreWebView2Profile-IUnknown-">doOnProfileDeletedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Profile.html">ICoreWebView2Profile</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnExecuteScriptWithResultCompletedEvent-HResult-ICoreWebView2ExecuteScriptResult-integer-">doOnExecuteScriptWithResultCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2ExecuteScriptResult.html">ICoreWebView2ExecuteScriptResult</a>; aExecutionID : integer); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnNonClientRegionChangedEvent-ICoreWebView2CompositionController-ICoreWebView2NonClientRegionChangedEventArgs-">doOnNonClientRegionChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2CompositionController.html">ICoreWebView2CompositionController</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NonClientRegionChangedEventArgs.html">ICoreWebView2NonClientRegionChangedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnNotificationReceivedEvent-ICoreWebView2-ICoreWebView2NotificationReceivedEventArgs-">doOnNotificationReceivedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2NotificationReceivedEventArgs.html">ICoreWebView2NotificationReceivedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnNotificationCloseRequestedEvent-ICoreWebView2Notification-IUnknown-">doOnNotificationCloseRequestedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Notification.html">ICoreWebView2Notification</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSaveAsUIShowingEvent-ICoreWebView2-ICoreWebView2SaveAsUIShowingEventArgs-">doOnSaveAsUIShowingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2SaveAsUIShowingEventArgs.html">ICoreWebView2SaveAsUIShowingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnShowSaveAsUICompletedEvent-HResult-COREWEBVIEW2_SAVE_AS_UI_RESULT-">doOnShowSaveAsUICompletedEvent</a></strong>(errorCode: HResult; result_: <a href="uWVTypeLibrary.html#COREWEBVIEW2_SAVE_AS_UI_RESULT">COREWEBVIEW2_SAVE_AS_UI_RESULT</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSaveFileSecurityCheckStartingEvent-ICoreWebView2-ICoreWebView2SaveFileSecurityCheckStartingEventArgs-">doOnSaveFileSecurityCheckStartingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2SaveFileSecurityCheckStartingEventArgs.html">ICoreWebView2SaveFileSecurityCheckStartingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnScreenCaptureStartingEvent-ICoreWebView2-ICoreWebView2ScreenCaptureStartingEventArgs-">doOnScreenCaptureStartingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ScreenCaptureStartingEventArgs.html">ICoreWebView2ScreenCaptureStartingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameScreenCaptureStartingEvent-ICoreWebView2Frame-ICoreWebView2ScreenCaptureStartingEventArgs-cardinal-">doOnFrameScreenCaptureStartingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ScreenCaptureStartingEventArgs.html">ICoreWebView2ScreenCaptureStartingEventArgs</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameChildFrameCreatedEvent-ICoreWebView2Frame-ICoreWebView2FrameCreatedEventArgs-cardinal-">doOnFrameChildFrameCreatedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2FrameCreatedEventArgs.html">ICoreWebView2FrameCreatedEventArgs</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFindActiveMatchIndexChangedEvent-ICoreWebView2Find-IUnknown-">doOnFindActiveMatchIndexChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Find.html">ICoreWebView2Find</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFindMatchCountChangedEvent-ICoreWebView2Find-IUnknown-">doOnFindMatchCountChangedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Find.html">ICoreWebView2Find</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFindStartCompletedEvent-HResult-">doOnFindStartCompletedEvent</a></strong>(errorCode: HResult); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDragStartingEvent-ICoreWebView2CompositionController-ICoreWebView2DragStartingEventArgs-">doOnDragStartingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2CompositionController.html">ICoreWebView2CompositionController</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DragStartingEventArgs.html">ICoreWebView2DragStartingEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDedicatedWorkerCreatedEvent-ICoreWebView2-ICoreWebView2DedicatedWorkerCreatedEventArgs-">doOnDedicatedWorkerCreatedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2.html">ICoreWebView2</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DedicatedWorkerCreatedEventArgs.html">ICoreWebView2DedicatedWorkerCreatedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDedicatedWorkerCreatedEvent2-ICoreWebView2DedicatedWorker-ICoreWebView2DedicatedWorkerCreatedEventArgs-cardinal-">doOnDedicatedWorkerCreatedEvent2</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DedicatedWorker.html">ICoreWebView2DedicatedWorker</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DedicatedWorkerCreatedEventArgs.html">ICoreWebView2DedicatedWorkerCreatedEventArgs</a>; aWorkerID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDedicatedWorkerDestroyingEvent-ICoreWebView2DedicatedWorker-IUnknown-cardinal-">doOnDedicatedWorkerDestroyingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DedicatedWorker.html">ICoreWebView2DedicatedWorker</a>; const args: IUnknown; aWorkerID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDedicatedWorkerWebMessageReceivedEvent-ICoreWebView2DedicatedWorker-ICoreWebView2WebMessageReceivedEventArgs-cardinal-">doOnDedicatedWorkerWebMessageReceivedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DedicatedWorker.html">ICoreWebView2DedicatedWorker</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs.html">ICoreWebView2WebMessageReceivedEventArgs</a>; aWorkerID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnFrameDedicatedWorkerCreatedEvent-ICoreWebView2Frame-ICoreWebView2DedicatedWorkerCreatedEventArgs-cardinal-">doOnFrameDedicatedWorkerCreatedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2Frame.html">ICoreWebView2Frame</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DedicatedWorkerCreatedEventArgs.html">ICoreWebView2DedicatedWorkerCreatedEventArgs</a>; aFrameID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServiceWorkerDestroyingEvent-ICoreWebView2ServiceWorker-IUnknown-cardinal-">doOnServiceWorkerDestroyingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorker.html">ICoreWebView2ServiceWorker</a>; const args: IUnknown; aWorkerID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServiceWorkerWebMessageReceivedEvent-ICoreWebView2ServiceWorker-ICoreWebView2WebMessageReceivedEventArgs-cardinal-">doOnServiceWorkerWebMessageReceivedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorker.html">ICoreWebView2ServiceWorker</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs.html">ICoreWebView2WebMessageReceivedEventArgs</a>; aWorkerID: cardinal); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServiceWorkerRegisteredEvent-ICoreWebView2ServiceWorkerManager-ICoreWebView2ServiceWorkerRegisteredEventArgs-">doOnServiceWorkerRegisteredEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorkerManager.html">ICoreWebView2ServiceWorkerManager</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegisteredEventArgs.html">ICoreWebView2ServiceWorkerRegisteredEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetServiceWorkerRegistrationsCompletedEvent-HResult-ICoreWebView2ServiceWorkerRegistrationCollectionView-">doOnGetServiceWorkerRegistrationsCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegistrationCollectionView.html">ICoreWebView2ServiceWorkerRegistrationCollectionView</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServiceWorkerActivatedEvent-ICoreWebView2ServiceWorkerRegistration-ICoreWebView2ServiceWorkerActivatedEventArgs-">doOnServiceWorkerActivatedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegistration.html">ICoreWebView2ServiceWorkerRegistration</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorkerActivatedEventArgs.html">ICoreWebView2ServiceWorkerActivatedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnServiceWorkerRegistrationUnregisteringEvent-ICoreWebView2ServiceWorkerRegistration-IUnknown-">doOnServiceWorkerRegistrationUnregisteringEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegistration.html">ICoreWebView2ServiceWorkerRegistration</a>; const args: IUnknown); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSharedWorkerCreatedEvent-ICoreWebView2SharedWorkerManager-ICoreWebView2SharedWorkerCreatedEventArgs-">doOnSharedWorkerCreatedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2SharedWorkerManager.html">ICoreWebView2SharedWorkerManager</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2SharedWorkerCreatedEventArgs.html">ICoreWebView2SharedWorkerCreatedEventArgs</a>); virtual;</code></td>
 </tr>
-<tr class="list2 visibility-protected">
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnGetSharedWorkersCompletedEvent-HResult-ICoreWebView2SharedWorkerCollectionView-">doOnGetSharedWorkersCompletedEvent</a></strong>(errorCode: HResult; const result_: <a href="uWVTypeLibrary.ICoreWebView2SharedWorkerCollectionView.html">ICoreWebView2SharedWorkerCollectionView</a>); virtual;</code></td>
 </tr>
-<tr class="list visibility-protected">
+<tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnSharedWorkerDestroyingEvent-ICoreWebView2SharedWorker-IUnknown-cardinal-">doOnSharedWorkerDestroyingEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2SharedWorker.html">ICoreWebView2SharedWorker</a>; const args: IUnknown; aWorkerID: cardinal); virtual;</code></td>
+</tr>
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>procedure <strong><a href="uWVBrowserBase.TWVBrowserBase.html#doOnDiagnosticReceivedEvent-ICoreWebView2DiagnosticMonitor-ICoreWebView2DiagnosticReceivedEventArgs-cardinal-">doOnDiagnosticReceivedEvent</a></strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>; aMonitorID: cardinal); virtual;</code></td>
 </tr>
 <tr class="list2 visibility-public">
 <td class="visibility"><span class="badge vis-public">Public</span></td>
@@ -3444,6 +3456,10 @@ body { margin: 0.5em; }
 <tr class="list2 visibility-public">
 <td class="visibility"><span class="badge vis-public">Public</span></td>
 <td class="itemcode"><code>property <strong><a href="uWVBrowserBase.TWVBrowserBase.html#OnSharedWorkerDestroying">OnSharedWorkerDestroying</a></strong>                       : <a href="uWVEvents.html#TOnSharedWorkerDestroyingEvent">TOnSharedWorkerDestroyingEvent</a>                         read <a href="uWVBrowserBase.TWVBrowserBase.html#FOnSharedWorkerDestroying">FOnSharedWorkerDestroying</a>                        write <a href="uWVBrowserBase.TWVBrowserBase.html#FOnSharedWorkerDestroying">FOnSharedWorkerDestroying</a>;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVBrowserBase.TWVBrowserBase.html#OnDiagnosticReceived">OnDiagnosticReceived</a></strong>                           : <a href="uWVEvents.html#TOnDiagnosticReceivedEvent">TOnDiagnosticReceivedEvent</a>                             read <a href="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">FOnDiagnosticReceived</a>                            write <a href="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">FOnDiagnosticReceived</a>;</code></td>
 </tr>
 </table>
 <h2 class="description">Description</h2>
@@ -4830,6 +4846,14 @@ Fields used to create the environment</p>
 <tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><span id="FOnSharedWorkerDestroying"></span><code><strong>FOnSharedWorkerDestroying</strong>: <a href="uWVEvents.html#TOnSharedWorkerDestroyingEvent">TOnSharedWorkerDestroyingEvent</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="FOnDiagnosticReceived"></span><code><strong>FOnDiagnosticReceived</strong>: <a href="uWVEvents.html#TOnDiagnosticReceivedEvent">TOnDiagnosticReceivedEvent</a>;</code></td>
 </tr>
 <tr><td colspan="2">
 <p class="nodescription">This item has no description.</p></td></tr>
@@ -6974,6 +6998,16 @@ ICoreWebView2SharedWorkerDestroyingEventHandler</p>
 <table class="detail visibility-protected wide_list">
 <tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="DiagnosticReceivedEventHandler_Invoke-ICoreWebView2DiagnosticMonitor-ICoreWebView2DiagnosticReceivedEventArgs-cardinal-"></span><code>function <strong>DiagnosticReceivedEventHandler_Invoke</strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>; aMonitorID: cardinal): HRESULT;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="inheritdescription">This item has no description. Showing description inherited from <a class="normal" href="uWVInterfaces.IWVBrowserEvents.html#DiagnosticReceivedEventHandler_Invoke-ICoreWebView2DiagnosticMonitor-ICoreWebView2DiagnosticReceivedEventArgs-cardinal-">IWVBrowserEvents.DiagnosticReceivedEventHandler_Invoke</a>.</p><p>
+ICoreWebView2DiagnosticReceivedEventHandler</p>
+</td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><span id="doOnInitializationError-HRESULT-wvstring-"></span><code>procedure <strong>doOnInitializationError</strong>(aErrorCode: HRESULT; const aErrorMessage: <a href="uWVTypes.html#wvstring">wvstring</a>); virtual;</code></td>
 </tr>
 <tr><td colspan="2">
@@ -7895,6 +7929,14 @@ ICoreWebView2SharedWorkerDestroyingEventHandler</p>
 <tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><span id="doOnSharedWorkerDestroyingEvent-ICoreWebView2SharedWorker-IUnknown-cardinal-"></span><code>procedure <strong>doOnSharedWorkerDestroyingEvent</strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2SharedWorker.html">ICoreWebView2SharedWorker</a>; const args: IUnknown; aWorkerID: cardinal); virtual;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="doOnDiagnosticReceivedEvent-ICoreWebView2DiagnosticMonitor-ICoreWebView2DiagnosticReceivedEventArgs-cardinal-"></span><code>procedure <strong>doOnDiagnosticReceivedEvent</strong>(const sender: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>; const args: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>; aMonitorID: cardinal); virtual;</code></td>
 </tr>
 <tr><td colspan="2">
 <p class="nodescription">This item has no description.</p></td></tr>
@@ -13615,6 +13657,26 @@ Unresponsiveness | The process indicated by the event args has become unresponsi
 
 
 <p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2sharedworker#add_destroying">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2sharedworker#add_destroying</a>&quot;&gt;See the ICoreWebView2SharedWorker article.)</p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="OnDiagnosticReceived"></span><code>property <strong>OnDiagnosticReceived</strong>                           : <a href="uWVEvents.html#TOnDiagnosticReceivedEvent">TOnDiagnosticReceivedEvent</a>                             read <a href="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">FOnDiagnosticReceived</a>                            write <a href="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">FOnDiagnosticReceived</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>Adds an event handler for the `DiagnosticReceived` event. Subscribes to diagnostic events on this monitor. The handler is invoked on the thread that created the environment. It fires every time a diagnostic signal passes a filter set with `SetDiagnosticFilter`.
+
+<p>Multiple handlers can be registered. They are invoked in registration order.
+
+<p></p>
+<p>
+
+
+<p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticmonitor?view=webview2-1.0.4438-prerelease#add_diagnosticreceived">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticmonitor?view=webview2-1.0.4438-prerelease#add_diagnosticreceived</a>&quot;&gt;See the ICoreWebView2DiagnosticMonitor article.)</p>
 </td></tr>
 </table>
 <hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 1.0.5.snapshot</a>. </em>

@@ -260,6 +260,74 @@ body { margin: 0.5em; }
 <td class="itemdesc"><p> Top-right corner of the WebView. </p></td>
 </tr>
 <tr class="list">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p>
+
+<p>Network request lifecycle signal. Fires once per network request issued by any `CoreWebView2` created from this environment, after the request completes - including top-level navigations, sub-resource loads, `fetch`/`XHR`, dedicated and shared worker requests, and service-worker requests associated with one of those WebViews. Does not include requests from other host applications sharing the same user data folder, nor CSP violation reports.
+
+<p>**Filter schema** (accepted by `SetDiagnosticFilter`): Each key maps to an array of accepted values. An event passes if it matches any value in each specified field (OR within a field, AND across fields). `uriPattern` supports `*` and `?` wildcards.
+
+<p></p>
+
+<pre class="preformatted">
+ {
+   &quot;errorCode&quot;:  [-105, -7],
+   &quot;statusCode&quot;: [404, 500],
+   &quot;uriPattern&quot;: [&quot;https://*.contoso.com/*&quot;],
+   &quot;httpMethod&quot;: [&quot;GET&quot;, &quot;POST&quot;]
+ }</pre>
+
+<p>
+
+<p>**Details schema** (returned by `DetailsAsJson`):
+
+<p></p>
+
+<pre class="preformatted">
+ {
+   &quot;errorCode&quot;:   -105,
+   &quot;statusCode&quot;:  404,
+   &quot;httpMethod&quot;:  &quot;GET&quot;,
+   &quot;elapsedTime&quot;: 1234,
+   &quot;scheme&quot;:      &quot;https&quot;,
+   &quot;uri&quot;:         &quot;https://www.contoso.com/api/data&quot;
+ }</pre>
+
+<p>
+
+<p>`errorCode` is the Chromium net error code (`0` = success, non-zero = failure). The complete, authoritative list of values is defined in [net_error_list.h](<a href="https://source.chromium.org/chromium/chromium/src/">https://source.chromium.org/chromium/chromium/src/</a>+/main:net/base/net_error_list.h). Values are stable across releases; new error codes may be added over time, so consumers should treat unknown codes as generic failures.
+
+<p>`statusCode` is the HTTP response status code (0 if no response was received).
+
+<p>`httpMethod` is the HTTP method string.
+
+<p>`elapsedTime` is the request duration in milliseconds.
+
+<p>`scheme` is the URI scheme (for example, &quot;https&quot;).
+
+<p>`uri` is the request URI.
+
+<p>The runtime may include additional key-value pairs beyond those listed above. Consumers should ignore unknown keys.
+
+<p></p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT">COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p> The diagnostic signal originated from the environment (for example, a browser-wide event that affects all WebViews). </p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE">COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p> The diagnostic signal originated from a profile but is not tied to a specific WebView. </p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW">COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p> The diagnostic signal originated from a specific WebView instance. </p></td>
+</tr>
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_DOWNLOAD_PROCESS_CRASHED">COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_DOWNLOAD_PROCESS_CRASHED</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p> WebView crashed. </p></td>
@@ -1898,77 +1966,97 @@ body { margin: 0.5em; }
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
 <tr class="list">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticMonitor">IID_ICoreWebView2DiagnosticMonitor</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p>&nbsp;</p></td>
+</tr>
+<tr class="list2">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticReceivedEventArgs">IID_ICoreWebView2DiagnosticReceivedEventArgs</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p>&nbsp;</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticReceivedEventHandler">IID_ICoreWebView2DiagnosticReceivedEventHandler</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p>&nbsp;</p></td>
+</tr>
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DocumentTitleChangedEventHandler">IID_ICoreWebView2DocumentTitleChangedEventHandler</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DOMContentLoadedEventArgs">IID_ICoreWebView2DOMContentLoadedEventArgs</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DOMContentLoadedEventHandler">IID_ICoreWebView2DOMContentLoadedEventHandler</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DownloadOperation">IID_ICoreWebView2DownloadOperation</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DownloadStartingEventArgs">IID_ICoreWebView2DownloadStartingEventArgs</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DownloadStartingEventHandler">IID_ICoreWebView2DownloadStartingEventHandler</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DragStartingEventArgs">IID_ICoreWebView2DragStartingEventArgs</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2DragStartingEventHandler">IID_ICoreWebView2DragStartingEventHandler</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment">IID_ICoreWebView2Environment</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment10">IID_ICoreWebView2Environment10</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment11">IID_ICoreWebView2Environment11</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment12">IID_ICoreWebView2Environment12</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment13">IID_ICoreWebView2Environment13</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment14">IID_ICoreWebView2Environment14</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment15">IID_ICoreWebView2Environment15</a></td>
+<td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
+<td class="itemdesc"><p>&nbsp;</p></td>
+</tr>
+<tr class="list">
+<td class="itemname"><a class="bold" href="uWVTypeLibrary.html#IID_ICoreWebView2Environment16">IID_ICoreWebView2Environment16</a></td>
 <td class="itemunit"><a class="bold" href="uWVTypeLibrary.html">uWVTypeLibrary</a></td>
 <td class="itemdesc"><p>&nbsp;</p></td>
 </tr>

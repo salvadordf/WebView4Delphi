@@ -198,6 +198,12 @@ body { margin: 0.5em; }
 <td class="itemcode"><code><strong><a href="uWVTypes.html#TWVSaveAsUIResult">TWVSaveAsUIResult</a></strong> = type <a href="uWVTypeLibrary.html#COREWEBVIEW2_SAVE_AS_UI_RESULT">COREWEBVIEW2_SAVE_AS_UI_RESULT</a>;</code></td>
 </tr>
 <tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a></strong> = type <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY">COREWEBVIEW2_DIAGNOSTIC_CATEGORY</a>;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypes.html#TWVDiagnosticScope">TWVDiagnosticScope</a></strong> = type <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE">COREWEBVIEW2_DIAGNOSTIC_SCOPE</a>;</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypes.html#TWV2LoaderStatus">TWV2LoaderStatus</a></strong> = (...);</code></td>
 </tr>
 <tr class="list visibility-published">
@@ -929,6 +935,32 @@ body { margin: 0.5em; }
 
 
 <p>Renamed COREWEBVIEW2_SAVE_AS_UI_RESULT type.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="TWVDiagnosticCategory"></span><code><strong>TWVDiagnosticCategory</strong> = type <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY">COREWEBVIEW2_DIAGNOSTIC_CATEGORY</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ Specifies the category of diagnostic event. Each value defines its own JSON schemas for the filter accepted by `ICoreWebView2DiagnosticMonitor.SetDiagnosticFilter` and for the details returned by `ICoreWebView2DiagnosticReceivedEventArgs.DetailsAsJson`. </p>
+<p>
+
+
+<p>Renamed COREWEBVIEW2_DIAGNOSTIC_CATEGORY type.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="TWVDiagnosticScope"></span><code><strong>TWVDiagnosticScope</strong> = type <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE">COREWEBVIEW2_DIAGNOSTIC_SCOPE</a>;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ Specifies the scope that originated a diagnostic event. </p>
+<p>
+
+
+<p>Renamed COREWEBVIEW2_DIAGNOSTIC_SCOPE type.</p>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">

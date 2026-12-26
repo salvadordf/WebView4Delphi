@@ -124,6 +124,7 @@ type
   TOnSharedWorkerCreatedEvent                              = procedure(Sender: TObject; const aSharedWorkerManager: ICoreWebView2SharedWorkerManager; const aArgs: ICoreWebView2SharedWorkerCreatedEventArgs) of object;
   TOnGetSharedWorkersCompletedEvent                        = procedure(Sender: TObject; errorCode: HResult; const result_: ICoreWebView2SharedWorkerCollectionView) of object;
   TOnSharedWorkerDestroyingEvent                           = procedure(Sender: TObject; const aSharedWorker: ICoreWebView2SharedWorker; const aArgs: IUnknown; aWorkerID: cardinal) of object;
+  TOnDiagnosticReceivedEvent                               = procedure(Sender: TObject; const aDiagnosticMonitor: ICoreWebView2DiagnosticMonitor; const aArgs: ICoreWebView2DiagnosticReceivedEventArgs; aMonitorID: cardinal) of object;
 
   // Custom events
   TOnCompMsgEvent                                          = procedure(Sender: TObject; var aMessage: TMessage; var aHandled: Boolean) of object;

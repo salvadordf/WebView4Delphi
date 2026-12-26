@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>WebView4Delphi: uWVCoreWebView2DiagnosticMonitor: Class TCoreWebView2DiagnosticMonitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 1.0.5.snapshot">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="bootstrap.min.css">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+<style type="text/css">
+body { margin: 0.5em; }
+.badge { padding: 0.1em 0.5em; color: white; }
+</style></head>
+<body>
+<span id="TCoreWebView2DiagnosticMonitor"></span><h1 class="cio">Class TCoreWebView2DiagnosticMonitor</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="uWVCoreWebView2DiagnosticMonitor.html">uWVCoreWebView2DiagnosticMonitor</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TCoreWebView2DiagnosticMonitor = class(TObject)</code></p>
+<h2 class="description">Description</h2>
+<p>
+
+
+<p>A diagnostic monitor that receives diagnostic signals from all layers - WebView, Profile, and Environment.
+
+<p>Created via `ICoreWebView2Environment16.CreateDiagnosticMonitor`. Each monitor has its own filters and event handlers, allowing multiple independent consumers (for example, one for telemetry, one for a debug panel).
+
+<p>The monitor is active from creation until it is released. Releasing the monitor automatically stops all events and clears all filters.
+
+<p>All members of this interface must be called on the same thread that created the `ICoreWebView2Environment`. Calling from a different thread returns `RPC_E_WRONG_THREAD`. Handlers must not block this thread.
+
+<p></p>
+<p>
+
+
+<p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticmonitor?view=webview2-1.0.4438-prerelease">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticmonitor?view=webview2-1.0.4438-prerelease</a>&quot;&gt;See the ICoreWebView2DiagnosticMonitor article.)</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="thisitem">TCoreWebView2DiagnosticMonitor</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FBaseIntf">FBaseIntf</a></strong>: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>;</code></td>
+</tr>
+<tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FDiagnosticReceivedToken">FDiagnosticReceivedToken</a></strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
+</tr>
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FMonitorID">FMonitorID</a></strong>: cardinal;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#GetInitialized">GetInitialized</a></strong>: boolean;</code></td>
+</tr>
+<tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>procedure <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#InitializeFields">InitializeFields</a></strong>;</code></td>
+</tr>
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>procedure <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#InitializeTokens">InitializeTokens</a></strong>;</code></td>
+</tr>
+<tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>procedure <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#RemoveAllEvents">RemoveAllEvents</a></strong>;</code></td>
+</tr>
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#AddDiagnosticReceivedEvent-TComponent-">AddDiagnosticReceivedEvent</a></strong>(const aBrowserComponent : TComponent) : boolean;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>constructor <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Create-ICoreWebView2DiagnosticMonitor-">Create</a></strong>(const aBaseIntf : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>); reintroduce;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>destructor <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Destroy">Destroy</a></strong>; override;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#AddAllBrowserEvents-TComponent-">AddAllBrowserEvents</a></strong>(const aBrowserComponent : TComponent) : boolean;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#SetDiagnosticFilter-TWVDiagnosticCategory-wvstring-">SetDiagnosticFilter</a></strong>(Category: <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a> = <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</a>; const jsonFilter: <a href="uWVTypes.html#wvstring">wvstring</a> = '{}'): boolean;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#RemoveDiagnosticFilter-TWVDiagnosticCategory-">RemoveDiagnosticFilter</a></strong>(Category: <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a> = <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</a>): boolean;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Close">Close</a></strong>: boolean;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Initialized">Initialized</a></strong>                     : boolean                        read <a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#GetInitialized">GetInitialized</a>;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#BaseIntf">BaseIntf</a></strong>                        : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a> read <a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FBaseIntf">FBaseIntf</a>;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#MonitorID">MonitorID</a></strong>                       : cardinal                       read <a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FMonitorID">FMonitorID</a>;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="FBaseIntf"></span><code><strong>FBaseIntf</strong>: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="FDiagnosticReceivedToken"></span><code><strong>FDiagnosticReceivedToken</strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="FMonitorID"></span><code><strong>FMonitorID</strong>: cardinal;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="GetInitialized"></span><code>function <strong>GetInitialized</strong>: boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="InitializeFields"></span><code>procedure <strong>InitializeFields</strong>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="InitializeTokens"></span><code>procedure <strong>InitializeTokens</strong>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="RemoveAllEvents"></span><code>procedure <strong>RemoveAllEvents</strong>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="AddDiagnosticReceivedEvent-TComponent-"></span><code>function <strong>AddDiagnosticReceivedEvent</strong>(const aBrowserComponent : TComponent) : boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Create-ICoreWebView2DiagnosticMonitor-"></span><code>constructor <strong>Create</strong>(const aBaseIntf : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>); reintroduce;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Destroy"></span><code>destructor <strong>Destroy</strong>; override;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="AddAllBrowserEvents-TComponent-"></span><code>function <strong>AddAllBrowserEvents</strong>(const aBrowserComponent : TComponent) : boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ Adds all the events of this class to an existing TWVBrowserBase instance. </p>
+<p>
+ </p>
+<h6 class="description_section">Parameters</h6>
+<dl class="parameters">
+<dt>aBrowserComponent</dt>
+<dd>The TWVBrowserBase instance.</dd>
+</dl>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="SetDiagnosticFilter-TWVDiagnosticCategory-wvstring-"></span><code>function <strong>SetDiagnosticFilter</strong>(Category: <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a> = <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</a>; const jsonFilter: <a href="uWVTypes.html#wvstring">wvstring</a> = '{}'): boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>Sets a diagnostic filter for the specified category. After this call, `DiagnosticReceived` will fire for events in this category that match the JSON criteria.
+
+<p>The filter JSON schema is category-specific and is documented on the corresponding `COREWEBVIEW2_DIAGNOSTIC_CATEGORY` enum value.
+
+<p>Pass `&quot;{}&quot;` as `jsonFilter` to receive all events in the category without field-level filtering.
+
+<p>Calling this method again for the same category replaces the previous filter for that category.
+
+<p>Returns `E_INVALIDARG` if `jsonFilter` is an empty string, is malformed JSON, or does not match the category's filter schema. On failure, the filter state is unchanged.
+
+<p></p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="RemoveDiagnosticFilter-TWVDiagnosticCategory-"></span><code>function <strong>RemoveDiagnosticFilter</strong>(Category: <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a> = <a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</a>): boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>Removes the diagnostic filter for the specified category. After this call, `DiagnosticReceived` will no longer fire for events in this category.
+
+<p>If no filter was previously set for the category, this method is a no-op and returns True.
+
+<p></p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Close"></span><code>function <strong>Close</strong>: boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>Release the diagnostic subscription and any registered handlers. The application should call this API when no access to the monitor is needed any more, to ensure that the underlying resources are released timely even if the monitor object itself is not released due to some leaked reference.
+
+<p></p>
+</td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Initialized"></span><code>property <strong>Initialized</strong>                     : boolean                        read <a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#GetInitialized">GetInitialized</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ Returns true when the interface implemented by this class is fully initialized. </p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="BaseIntf"></span><code>property <strong>BaseIntf</strong>                        : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a> read <a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FBaseIntf">FBaseIntf</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ Returns the interface implemented by this class. </p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="MonitorID"></span><code>property <strong>MonitorID</strong>                       : cardinal                       read <a href="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FMonitorID">FMonitorID</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ Custom unique identifier of the current diagnostic monitor. </p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 1.0.5.snapshot</a>. </em>
+</span>
+</body></html>

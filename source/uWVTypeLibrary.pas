@@ -218,6 +218,9 @@ const
   IID_ICoreWebView2CrashReport: TGUID = '{74128FE8-5080-5F46-941D-FB747B0BCD62}';
   IID_ICoreWebView2CustomSchemeRegistration: TGUID = '{D60AC92C-37A6-4B26-A39E-95CFE59047BB}';
   IID_ICoreWebView2DevToolsProtocolEventReceivedEventArgs2: TGUID = '{2DC4959D-1494-4393-95BA-BEA4CB9EBD1B}';
+  IID_ICoreWebView2DiagnosticMonitor: TGUID = '{E6FD529F-71FC-5743-88F5-56E67DB1A9A2}';
+  IID_ICoreWebView2DiagnosticReceivedEventHandler: TGUID = '{4088716F-83B5-57B2-A935-477929391C8E}';
+  IID_ICoreWebView2DiagnosticReceivedEventArgs: TGUID = '{54A956D5-AE14-5BD9-9994-E1E43F167CA1}';
   IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler: TGUID = '{4E8A3389-C9D8-4BD2-B6B5-124FEE6CC14D}';
   IID_ICoreWebView2Environment2: TGUID = '{41F3632B-5EF4-404F-AD82-2D606C5A9A21}';
   IID_ICoreWebView2Environment3: TGUID = '{80A22AE3-BE7C-4CE2-AFE1-5A50056CDEEB}';
@@ -245,6 +248,7 @@ const
   IID_ICoreWebView2FileSystemHandle: TGUID = '{C65100AC-0DE2-5551-A362-23D9BD1D0E1F}';
   IID_ICoreWebView2ObjectCollection: TGUID = '{5CFEC11C-25BD-4E8D-9E1A-7ACDAEEEC047}';
   IID_ICoreWebView2Environment15: TGUID = '{2AC5EBFB-E654-5961-A667-7971885C7B27}';
+  IID_ICoreWebView2Environment16: TGUID = '{76894681-4815-5862-BC52-6CCA274C7FD9}';
   IID_ICoreWebView2EnvironmentOptions: TGUID = '{2FDE08A8-1E9A-4766-8C05-95A9CEB9D1C5}';
   IID_ICoreWebView2EnvironmentOptions2: TGUID = '{FF85C98A-1BA7-4A6B-90C8-2B752C89E9E2}';
   IID_ICoreWebView2EnvironmentOptions3: TGUID = '{4A5C436E-A9E3-4A2E-89C3-910D3513F5CC}';
@@ -2231,6 +2235,114 @@ const
 
 type
   /// <summary>
+  /// Specifies the category of diagnostic event. Each value
+  /// defines its own JSON schemas for the filter accepted by
+  /// `ICoreWebView2DiagnosticMonitor.SetDiagnosticFilter`
+  /// and for the details returned by
+  /// `ICoreWebView2DiagnosticReceivedEventArgs.DetailsAsJson`.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4438-prerelease#corewebview2_diagnostic_category">See the Globals article.</see></para>
+  /// </remarks>
+  COREWEBVIEW2_DIAGNOSTIC_CATEGORY = TOleEnum;
+const
+  /// <summary>
+  /// <para>Network request lifecycle signal. Fires once per
+  /// network request issued by any `CoreWebView2` created
+  /// from this environment, after the request completes -
+  /// including top-level navigations, sub-resource loads,
+  /// `fetch`/`XHR`, dedicated and shared worker requests,
+  /// and service-worker requests associated with one of
+  /// those WebViews. Does not include requests from other
+  /// host applications sharing the same user data folder,
+  /// nor CSP violation reports.</para>
+  ///
+  /// <para>**Filter schema** (accepted by `SetDiagnosticFilter`):
+  /// Each key maps to an array of accepted values. An event
+  /// passes if it matches any value in each specified field
+  /// (OR within a field, AND across fields). `uriPattern`
+  /// supports `*` and `?` wildcards.</para>
+  /// <code>
+  /// {
+  ///   "errorCode":  [-105, -7],
+  ///   "statusCode": [404, 500],
+  ///   "uriPattern": ["https://*.contoso.com/*"],
+  ///   "httpMethod": ["GET", "POST"]
+  /// }
+  /// </code>
+  ///
+  /// <para>**Details schema** (returned by `DetailsAsJson`):</para>
+  /// <code>
+  /// {
+  ///   "errorCode":   -105,
+  ///   "statusCode":  404,
+  ///   "httpMethod":  "GET",
+  ///   "elapsedTime": 1234,
+  ///   "scheme":      "https",
+  ///   "uri":         "https://www.contoso.com/api/data"
+  /// }
+  /// </code>
+  /// <para>`errorCode` is the Chromium net error code (`0` =
+  /// success, non-zero = failure). The complete,
+  /// authoritative list of values is defined in
+  /// [net_error_list.h](https://source.chromium.org/chromium/chromium/src/+/main:net/base/net_error_list.h).
+  /// Values are stable across releases; new error codes may
+  /// be added over time, so consumers should treat unknown
+  /// codes as generic failures.</para>
+  /// <para>`statusCode` is the HTTP response status code (0 if
+  /// no response was received).</para>
+  /// <para>`httpMethod` is the HTTP method string.</para>
+  /// <para>`elapsedTime` is the request duration in milliseconds.</para>
+  /// <para>`scheme` is the URI scheme (for example, "https").</para>
+  /// <para>`uri` is the request URI.</para>
+  ///
+  /// <para>The runtime may include additional key-value pairs
+  /// beyond those listed above. Consumers should ignore
+  /// unknown keys.</para>
+  /// </summary>
+  /// <remarks>
+  /// <para>This is one of the COREWEBVIEW2_DIAGNOSTIC_CATEGORY values.</para>
+  /// </remarks>
+  COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST = $00000000;
+
+type
+  /// <summary>
+  /// Specifies the scope that originated a diagnostic event.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4438-prerelease#corewebview2_diagnostic_scope">See the Globals article.</see></para>
+  /// </remarks>
+  COREWEBVIEW2_DIAGNOSTIC_SCOPE = TOleEnum;
+const
+  /// <summary>
+  /// The diagnostic signal originated from a specific
+  /// WebView instance.
+  /// </summary>
+  /// <remarks>
+  /// <para>This is one of the COREWEBVIEW2_DIAGNOSTIC_SCOPE values.</para>
+  /// </remarks>
+  COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW = $00000000;
+  /// <summary>
+  /// The diagnostic signal originated from a profile
+  /// but is not tied to a specific WebView.
+  /// </summary>
+  /// <remarks>
+  /// <para>This is one of the COREWEBVIEW2_DIAGNOSTIC_SCOPE values.</para>
+  /// </remarks>
+  COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE = $00000001;
+  /// <summary>
+  /// The diagnostic signal originated from the environment
+  /// (for example, a browser-wide event that affects all
+  /// WebViews).
+  /// </summary>
+  /// <remarks>
+  /// <para>This is one of the COREWEBVIEW2_DIAGNOSTIC_SCOPE values.</para>
+  /// </remarks>
+  COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT = $00000002;
+
+
+type
+  /// <summary>
   /// Indicates the process type used in the ICoreWebView2ProcessInfo interface.
   /// </summary>
   /// <remarks>
@@ -3397,6 +3509,9 @@ type
   ICoreWebView2CrashReport = interface;
   ICoreWebView2CustomSchemeRegistration = interface;
   ICoreWebView2DevToolsProtocolEventReceivedEventArgs2 = interface;
+  ICoreWebView2DiagnosticMonitor = interface;
+  ICoreWebView2DiagnosticReceivedEventHandler = interface;
+  ICoreWebView2DiagnosticReceivedEventArgs = interface;
   ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler = interface;
   ICoreWebView2Environment2 = interface;
   ICoreWebView2Environment3 = interface;
@@ -3424,6 +3539,7 @@ type
   ICoreWebView2FileSystemHandle = interface;
   ICoreWebView2ObjectCollection = interface;
   ICoreWebView2Environment15 = interface;
+  ICoreWebView2Environment16 = interface;
   ICoreWebView2EnvironmentOptions = interface;
   ICoreWebView2EnvironmentOptions2 = interface;
   ICoreWebView2EnvironmentOptions3 = interface;
@@ -11913,6 +12029,148 @@ type
   end;
 
   /// <summary>
+  /// <para>A diagnostic monitor that receives diagnostic signals
+  /// from all layers - WebView, Profile, and Environment.</para>
+  ///
+  /// <para>Created via
+  /// `ICoreWebView2Environment16::CreateDiagnosticMonitor`.
+  /// Each monitor has its own filters and event handlers,
+  /// allowing multiple independent consumers (for example,
+  /// one for telemetry, one for a debug panel).</para>
+  ///
+  /// <para>The monitor is active from creation until it is
+  /// released. Releasing the monitor automatically stops all
+  /// events and clears all filters.</para>
+  ///
+  /// <para>All members of this interface must be called on the
+  /// same thread that created the
+  /// `ICoreWebView2Environment`. Calling from a different
+  /// thread returns `RPC_E_WRONG_THREAD`. Handlers must
+  /// not block this thread.</para>
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticmonitor?view=webview2-1.0.4438-prerelease">See the ICoreWebView2DiagnosticMonitor article.</see></para>
+  /// </remarks>
+  ICoreWebView2DiagnosticMonitor = interface(IUnknown)
+    ['{E6FD529F-71FC-5743-88F5-56E67DB1A9A2}']
+    /// <summary>
+    /// <para>Adds an event handler for the `DiagnosticReceived` event.
+    /// Subscribes to diagnostic events on this monitor.
+    /// The handler is invoked on the thread that created
+    /// the environment. It fires every time a diagnostic
+    /// signal passes a filter set with
+    /// `SetDiagnosticFilter`.</para>
+    ///
+    /// <para>Multiple handlers can be registered. They are
+    /// invoked in registration order.</para>
+    /// </summary>
+    function add_DiagnosticReceived(const eventHandler: ICoreWebView2DiagnosticReceivedEventHandler;
+                                    out token: EventRegistrationToken): HResult; stdcall;
+    /// <summary>
+    /// Removes an event handler previously added with `add_DiagnosticReceived`.
+    /// </summary>
+    function remove_DiagnosticReceived(token: EventRegistrationToken): HResult; stdcall;
+    /// <summary>
+    /// <para>Sets a diagnostic filter for the specified category.
+    /// After this call, `DiagnosticReceived` will fire for
+    /// events in this category that match the JSON criteria.</para>
+    ///
+    /// <para>The filter JSON schema is category-specific and is
+    /// documented on the corresponding
+    /// `COREWEBVIEW2_DIAGNOSTIC_CATEGORY` enum value.</para>
+    ///
+    /// <para>Pass `"{}"` as `jsonFilter` to receive all events
+    /// in the category without field-level filtering.</para>
+    ///
+    /// <para>Calling this method again for the same category
+    /// replaces the previous filter for that category.</para>
+    ///
+    /// <para>Returns `E_INVALIDARG` if `jsonFilter` is an empty
+    /// string, is malformed JSON, or does not match the
+    /// category's filter schema. On failure, the filter
+    /// state is unchanged.</para>
+    /// </summary>
+    function SetDiagnosticFilter(Category: COREWEBVIEW2_DIAGNOSTIC_CATEGORY; jsonFilter: PWideChar): HResult; stdcall;
+    /// <summary>
+    /// <para>Removes the diagnostic filter for the specified
+    /// category. After this call, `DiagnosticReceived`
+    /// will no longer fire for events in this category.</para>
+    ///
+    /// <para>If no filter was previously set for the category,
+    /// this method is a no-op and returns `S_OK`.</para>
+    /// </summary>
+    function RemoveDiagnosticFilter(Category: COREWEBVIEW2_DIAGNOSTIC_CATEGORY): HResult; stdcall;
+    /// <summary>
+    /// <para>Release the diagnostic subscription and any registered
+    /// handlers. The application should call this API when no
+    /// access to the monitor is needed any more, to ensure
+    /// that the underlying resources are released timely even
+    /// if the monitor object itself is not released due to
+    /// some leaked reference.</para>
+    /// </summary>
+    function Close: HResult; stdcall;
+  end;
+
+  /// <summary>
+  /// Receives `DiagnosticReceived` events.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticreceivedeventhandler?view=webview2-1.0.4438-prerelease">See the ICoreWebView2DiagnosticReceivedEventHandler article.</see></para>
+  /// </remarks>
+  ICoreWebView2DiagnosticReceivedEventHandler = interface(IUnknown)
+    ['{4088716F-83B5-57B2-A935-477929391C8E}']
+    /// <summary>
+    /// Provides the event args for the corresponding event.
+    /// </summary>
+    function Invoke(const sender: ICoreWebView2DiagnosticMonitor;
+                    const args: ICoreWebView2DiagnosticReceivedEventArgs): HResult; stdcall;
+  end;
+
+  /// <summary>
+  /// Event args for the `DiagnosticReceived` event on
+  /// `ICoreWebView2DiagnosticMonitor`. Each instance
+  /// represents a single diagnostic signal.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticreceivedeventargs?view=webview2-1.0.4438-prerelease">See the ICoreWebView2DiagnosticReceivedEventArgs article.</see></para>
+  /// </remarks>
+  ICoreWebView2DiagnosticReceivedEventArgs = interface(IUnknown)
+    ['{54A956D5-AE14-5BD9-9994-E1E43F167CA1}']
+    /// <summary>
+    /// The diagnostic category that this event belongs to.
+    /// </summary>
+    function Get_Category(out value: COREWEBVIEW2_DIAGNOSTIC_CATEGORY): HResult; stdcall;
+    /// <summary>
+    /// <para>Returns category-specific diagnostic data as a JSON
+    /// string. The schema for each category is documented on
+    /// the corresponding `COREWEBVIEW2_DIAGNOSTIC_CATEGORY`
+    /// enum value.</para>
+    ///
+    /// <para>The runtime may include additional key-value pairs
+    /// beyond the documented fields. Consumers should ignore
+    /// unknown keys.</para>
+    ///
+    /// <para>The caller must free the returned string with `CoTaskMemFree`.  See
+    /// [API Conventions](/microsoft-edge/webview2/concepts/win32-api-conventions#strings).</para>
+    /// </summary>
+    function Get_DetailsAsJson(out value: PWideChar): HResult; stdcall;
+    /// <summary>
+    /// The scope that originated this diagnostic signal.
+    /// </summary>
+    function Get_Scope(out value: COREWEBVIEW2_DIAGNOSTIC_SCOPE): HResult; stdcall;
+    /// <summary>
+    /// <para>The wall-clock time at which the runtime observed this
+    /// diagnostic event, as the number of milliseconds since
+    /// the UNIX epoch (1970-01-01T00:00:00Z, UTC). Use this
+    /// value to correlate diagnostic events with other
+    /// timestamped telemetry. The value is derived from the
+    /// system clock and may be affected by clock adjustments
+    /// (for example, NTP).</para>
+    /// </summary>
+    function Get_Timestamp(out value: Int64): HResult; stdcall;
+  end;
+
+  /// <summary>
   /// A continuation of the ICoreWebView2Environment interface.
   /// </summary>
   /// <remarks>
@@ -15718,6 +15976,35 @@ type
     /// Returns the newly created 'ICoreWebView2FindOptions' object.
     /// </summary>
     function CreateFindOptions(out value: ICoreWebView2FindOptions): HResult; stdcall;
+  end;
+
+  /// <summary>
+  /// This is the ICoreWebView2Environment interface for creating a diagnostic monitor.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment16?view=webview2-1.0.4438-prerelease">See the ICoreWebView2Environment16 article.</see></para>
+  /// </remarks>
+  ICoreWebView2Environment16 = interface(ICoreWebView2Environment15)
+    ['{76894681-4815-5862-BC52-6CCA274C7FD9}']
+    /// <summary>
+    /// <para>Creates a new diagnostic monitor. The monitor
+    /// receives diagnostic signals from all layers -
+    /// WebView, Profile, and Environment - that match its
+    /// filters.</para>
+    ///
+    /// <para>Multiple monitors can coexist, each with its own
+    /// filters and event handlers. This enables independent
+    /// consumers such as a telemetry pipeline and a debug
+    /// panel to operate without interfering with each other.</para>
+    ///
+    /// <para>The monitor is active immediately, but no events fire
+    /// until a filter is set via
+    /// `SetDiagnosticFilter`.</para>
+    ///
+    /// <para>Release the monitor to stop receiving events and
+    /// free resources.</para>
+    /// </summary>
+    function CreateDiagnosticMonitor(out value: ICoreWebView2DiagnosticMonitor): HResult; stdcall;
   end;
 
   /// <summary>

@@ -206,6 +206,7 @@ type
       FOnSharedWorkerCreated                          : TOnSharedWorkerCreatedEvent;
       FOnGetSharedWorkersCompleted                    : TOnGetSharedWorkersCompletedEvent;
       FOnSharedWorkerDestroying                       : TOnSharedWorkerDestroyingEvent;
+      FOnDiagnosticReceived                           : TOnDiagnosticReceivedEvent;
 
       function  GetBrowserProcessID : cardinal;
       function  GetBrowserVersionInfo : wvstring;
@@ -455,6 +456,7 @@ type
       function SharedWorkerCreatedEventHandler_Invoke(const sender: ICoreWebView2SharedWorkerManager; const args: ICoreWebView2SharedWorkerCreatedEventArgs): HRESULT;
       function GetSharedWorkersCompletedHandler_Invoke(errorCode: HResult; const result_: ICoreWebView2SharedWorkerCollectionView): HRESULT;
       function SharedWorkerDestroyingEventHandler_Invoke(const sender: ICoreWebView2SharedWorker; const args: IUnknown; aWorkerID: cardinal): HRESULT;
+      function DiagnosticReceivedEventHandler_Invoke(const sender: ICoreWebView2DiagnosticMonitor; const args: ICoreWebView2DiagnosticReceivedEventArgs; aMonitorID: cardinal): HRESULT;
 
       procedure doOnInitializationError(aErrorCode: HRESULT; const aErrorMessage: wvstring); virtual;
       procedure doOnEnvironmentCompleted; virtual;
@@ -572,6 +574,7 @@ type
       procedure doOnSharedWorkerCreatedEvent(const sender: ICoreWebView2SharedWorkerManager; const args: ICoreWebView2SharedWorkerCreatedEventArgs); virtual;
       procedure doOnGetSharedWorkersCompletedEvent(errorCode: HResult; const result_: ICoreWebView2SharedWorkerCollectionView); virtual;
       procedure doOnSharedWorkerDestroyingEvent(const sender: ICoreWebView2SharedWorker; const args: IUnknown; aWorkerID: cardinal); virtual;
+      procedure doOnDiagnosticReceivedEvent(const sender: ICoreWebView2DiagnosticMonitor; const args: ICoreWebView2DiagnosticReceivedEventArgs; aMonitorID: cardinal); virtual;
 
     public
       constructor Create(AOwner: TComponent); override;
@@ -4424,6 +4427,21 @@ type
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2sharedworker#add_destroying">See the ICoreWebView2SharedWorker article.</see></para>
       /// </remarks>
       property OnSharedWorkerDestroying                       : TOnSharedWorkerDestroyingEvent                         read FOnSharedWorkerDestroying                        write FOnSharedWorkerDestroying;
+      /// <summary>
+      /// <para>Adds an event handler for the `DiagnosticReceived` event.
+      /// Subscribes to diagnostic events on this monitor.
+      /// The handler is invoked on the thread that created
+      /// the environment. It fires every time a diagnostic
+      /// signal passes a filter set with
+      /// `SetDiagnosticFilter`.</para>
+      ///
+      /// <para>Multiple handlers can be registered. They are
+      /// invoked in registration order.</para>
+      /// </summary>
+      /// <remarks>
+      /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticmonitor?view=webview2-1.0.4438-prerelease#add_diagnosticreceived">See the ICoreWebView2DiagnosticMonitor article.</see></para>
+      /// </remarks>
+      property OnDiagnosticReceived                           : TOnDiagnosticReceivedEvent                             read FOnDiagnosticReceived                            write FOnDiagnosticReceived;
   end;
 
 implementation
@@ -4611,6 +4629,7 @@ begin
   FOnSharedWorkerCreated                           := nil;
   FOnGetSharedWorkersCompleted                     := nil;
   FOnSharedWorkerDestroying                        := nil;
+  FOnDiagnosticReceived                            := nil;
 end;
 
 destructor TWVBrowserBase.Destroy;
@@ -5932,6 +5951,12 @@ begin
     FOnSharedWorkerDestroying(self, sender, args, aWorkerID);
 end;
 
+procedure TWVBrowserBase.doOnDiagnosticReceivedEvent(const sender: ICoreWebView2DiagnosticMonitor; const args: ICoreWebView2DiagnosticReceivedEventArgs; aMonitorID: cardinal);
+begin
+  if assigned(FOnDiagnosticReceived) then
+    FOnDiagnosticReceived(self, sender, args, aMonitorID);
+end;
+
 procedure TWVBrowserBase.doOnRetrieveMHTMLCompleted(      aErrorCode          : HRESULT;
                                                     const aReturnObjectAsJson : wvstring);
 var
@@ -6476,10 +6501,20 @@ begin
   doOnGetSharedWorkersCompletedEvent(errorCode, result_);
 end;
 
-function TWVBrowserBase.SharedWorkerDestroyingEventHandler_Invoke(const sender: ICoreWebView2SharedWorker; const args: IUnknown; aWorkerID: cardinal): HRESULT;
+function TWVBrowserBase.SharedWorkerDestroyingEventHandler_Invoke(const sender    : ICoreWebView2SharedWorker;
+                                                                  const args      : IUnknown;
+                                                                        aWorkerID : cardinal): HRESULT;
 begin
   Result := S_OK;
   doOnSharedWorkerDestroyingEvent(sender, args, aWorkerID);
+end;
+
+function TWVBrowserBase.DiagnosticReceivedEventHandler_Invoke(const sender     : ICoreWebView2DiagnosticMonitor;
+                                                              const args       : ICoreWebView2DiagnosticReceivedEventArgs;
+                                                                    aMonitorID : cardinal): HRESULT;
+begin
+  Result := S_OK;
+  doOnDiagnosticReceivedEvent(sender, args, aMonitorID);
 end;
 
 function TWVBrowserBase.ExecuteScriptCompletedHandler_Invoke(errorCode    : HRESULT;

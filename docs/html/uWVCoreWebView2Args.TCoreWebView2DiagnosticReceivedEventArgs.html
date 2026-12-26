@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>WebView4Delphi: uWVCoreWebView2Args: Class TCoreWebView2DiagnosticReceivedEventArgs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PasDoc 1.0.5.snapshot">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<link rel="StyleSheet" type="text/css" href="bootstrap.min.css">
+<link rel="StyleSheet" type="text/css" href="pasdoc.css">
+<style type="text/css">
+body { margin: 0.5em; }
+.badge { padding: 0.1em 0.5em; color: white; }
+</style></head>
+<body>
+<span id="TCoreWebView2DiagnosticReceivedEventArgs"></span><h1 class="cio">Class TCoreWebView2DiagnosticReceivedEventArgs</h1>
+<div class="sections">
+<div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Hierarchy">Hierarchy</a></div><div class="one_section"><a class="section" href="#PasDoc-Fields">Fields</a></div><div class="one_section"><a class="section" href="#PasDoc-Methods">Methods</a></div><div class="one_section"><a class="section" href="#PasDoc-Properties">Properties</a></div></div>
+<span id="PasDoc-Description"></span><h2 class="unit">Unit</h2>
+<p class="unitlink">
+<a href="uWVCoreWebView2Args.html">uWVCoreWebView2Args</a></p>
+<h2 class="declaration">Declaration</h2>
+<p class="declaration">
+<code>type TCoreWebView2DiagnosticReceivedEventArgs = class(TObject)</code></p>
+<h2 class="description">Description</h2>
+<p>
+ Event args for the `DiagnosticReceived` event on `ICoreWebView2DiagnosticMonitor`. Each instance represents a single diagnostic signal. </p>
+<p>
+
+
+<p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticreceivedeventargs?view=webview2-1.0.4438-prerelease">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticreceivedeventargs?view=webview2-1.0.4438-prerelease</a>&quot;&gt;See the ICoreWebView2DiagnosticReceivedEventArgs article.)</p>
+<span id="PasDoc-Hierarchy"></span><h2 class="hierarchy">Hierarchy</h2>
+<ul class="hierarchy"><li class="ancestor">TObject</li>
+<li class="thisitem">TCoreWebView2DiagnosticReceivedEventArgs</li></ul><h2 class="overview">Overview</h2>
+<span id="PasDoc-Fields"></span><h3 class="summary">Fields</h3>
+<table class="summary wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#FBaseIntf">FBaseIntf</a></strong>: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Methods"></span><h3 class="summary">Methods</h3>
+<table class="summary wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetInitialized">GetInitialized</a></strong>: boolean;</code></td>
+</tr>
+<tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetCategory">GetCategory</a></strong>: <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a>;</code></td>
+</tr>
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetDetailsAsJson">GetDetailsAsJson</a></strong>: <a href="uWVTypes.html#wvstring">wvstring</a>;</code></td>
+</tr>
+<tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetScope">GetScope</a></strong>: <a href="uWVTypes.html#TWVDiagnosticScope">TWVDiagnosticScope</a>;</code></td>
+</tr>
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetTimestamp">GetTimestamp</a></strong>: TDateTime;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>constructor <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Create-ICoreWebView2DiagnosticReceivedEventArgs-">Create</a></strong>(const aArgs: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>); reintroduce;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>destructor <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Destroy">Destroy</a></strong>; override;</code></td>
+</tr>
+</table>
+<span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
+<table class="summary wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Initialized">Initialized</a></strong>                   : boolean                                           read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetInitialized">GetInitialized</a>;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#BaseIntf">BaseIntf</a></strong>                      : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>          read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#FBaseIntf">FBaseIntf</a>;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Category">Category</a></strong>                      : <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a>                             read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetCategory">GetCategory</a>;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#DetailsAsJson">DetailsAsJson</a></strong>                 : <a href="uWVTypes.html#wvstring">wvstring</a>                                          read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetDetailsAsJson">GetDetailsAsJson</a>;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Scope">Scope</a></strong>                         : <a href="uWVTypes.html#TWVDiagnosticScope">TWVDiagnosticScope</a>                                read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetScope">GetScope</a>;</code></td>
+</tr>
+<tr class="list2 visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>property <strong><a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Timestamp">Timestamp</a></strong>                     : TDateTime                                         read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetTimestamp">GetTimestamp</a>;</code></td>
+</tr>
+</table>
+<h2 class="description">Description</h2>
+<h3 class="detail">Fields</h3>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="FBaseIntf"></span><code><strong>FBaseIntf</strong>: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<h3 class="detail">Methods</h3>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="GetInitialized"></span><code>function <strong>GetInitialized</strong>: boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="GetCategory"></span><code>function <strong>GetCategory</strong>: <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="GetDetailsAsJson"></span><code>function <strong>GetDetailsAsJson</strong>: <a href="uWVTypes.html#wvstring">wvstring</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="GetScope"></span><code>function <strong>GetScope</strong>: <a href="uWVTypes.html#TWVDiagnosticScope">TWVDiagnosticScope</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="GetTimestamp"></span><code>function <strong>GetTimestamp</strong>: TDateTime;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Create-ICoreWebView2DiagnosticReceivedEventArgs-"></span><code>constructor <strong>Create</strong>(const aArgs: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>); reintroduce;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Destroy"></span><code>destructor <strong>Destroy</strong>; override;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<h3 class="detail">Properties</h3>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Initialized"></span><code>property <strong>Initialized</strong>                   : boolean                                           read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetInitialized">GetInitialized</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ Returns true when the interface implemented by this class is fully initialized. </p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="BaseIntf"></span><code>property <strong>BaseIntf</strong>                      : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>          read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#FBaseIntf">FBaseIntf</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ Returns the interface implemented by this class. </p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Category"></span><code>property <strong>Category</strong>                      : <a href="uWVTypes.html#TWVDiagnosticCategory">TWVDiagnosticCategory</a>                             read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetCategory">GetCategory</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ The diagnostic category that this event belongs to. </p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="DetailsAsJson"></span><code>property <strong>DetailsAsJson</strong>                 : <a href="uWVTypes.html#wvstring">wvstring</a>                                          read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetDetailsAsJson">GetDetailsAsJson</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>Returns category-specific diagnostic data as a JSON string. The schema for each category is documented on the corresponding `COREWEBVIEW2_DIAGNOSTIC_CATEGORY` enum value.
+
+<p>The runtime may include additional key-value pairs beyond the documented fields. Consumers should ignore unknown keys.
+
+<p></p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Scope"></span><code>property <strong>Scope</strong>                         : <a href="uWVTypes.html#TWVDiagnosticScope">TWVDiagnosticScope</a>                                read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetScope">GetScope</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+ The scope that originated this diagnostic signal. </p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="Timestamp"></span><code>property <strong>Timestamp</strong>                     : TDateTime                                         read <a href="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetTimestamp">GetTimestamp</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>The wall-clock time at which the runtime observed this diagnostic event. Use this value to correlate diagnostic events with other timestamped telemetry. The value is derived from the system clock and may be affected by clock adjustments (for example, NTP).
+
+<p></p>
+</td></tr>
+</table>
+<hr><span class="appinfo"><em>Generated by <a href="https://pasdoc.github.io/">PasDoc 1.0.5.snapshot</a>. </em>
+</span>
+</body></html>

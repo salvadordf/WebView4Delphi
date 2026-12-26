@@ -780,464 +780,490 @@ body { margin: 0.5em; }
 <td class="itemdesc"> This is a continuation of the ICoreWebView2DevToolsProtocolEventReceivedEventArgs interface that provides the session ID of the target where the event originates from. </td>
 </tr>
 <tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html"><code>ICoreWebView2DiagnosticMonitor</code></a></td>
+<td class="itemdesc">
+
+<p>A diagnostic monitor that receives diagnostic signals from all layers - WebView, Profile, and Environment.
+
+<p>Created via `ICoreWebView2Environment16::CreateDiagnosticMonitor`. Each monitor has its own filters and event handlers, allowing multiple independent consumers (for example, one for telemetry, one for a debug panel).
+
+<p>The monitor is active from creation until it is released. Releasing the monitor automatically stops all events and clears all filters.
+
+<p>All members of this interface must be called on the same thread that created the `ICoreWebView2Environment`. Calling from a different thread returns `RPC_E_WRONG_THREAD`. Handlers must not block this thread.
+
+<p></td>
+</tr>
+<tr class="list2">
+<td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html"><code>ICoreWebView2DiagnosticReceivedEventHandler</code></a></td>
+<td class="itemdesc"> Receives `DiagnosticReceived` events. </td>
+</tr>
+<tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html"><code>ICoreWebView2DiagnosticReceivedEventArgs</code></a></td>
+<td class="itemdesc"> Event args for the `DiagnosticReceived` event on `ICoreWebView2DiagnosticMonitor`. Each instance represents a single diagnostic signal. </td>
+</tr>
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment2.html"><code>ICoreWebView2Environment2</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment interface. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment3.html"><code>ICoreWebView2Environment3</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment2 interface. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment4.html"><code>ICoreWebView2Environment4</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment3 interface. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment5.html"><code>ICoreWebView2Environment5</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment4 interface that supports the BrowserProcessExited event. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment6.html"><code>ICoreWebView2Environment6</code></a></td>
 <td class="itemdesc"> This interface is an extension of the ICoreWebView2Environment that supports creating print settings for printing to PDF. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment7.html"><code>ICoreWebView2Environment7</code></a></td>
 <td class="itemdesc"> This interface is an extension of the ICoreWebView2Environment. An object implementing the ICoreWebView2Environment7 interface will also implement ICoreWebView2Environment. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment8.html"><code>ICoreWebView2Environment8</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment7 interface that supports the ProcessInfosChanged event. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessInfosChangedEventHandler.html"><code>ICoreWebView2ProcessInfosChangedEventHandler</code></a></td>
 <td class="itemdesc"> eceives 'ProcessInfosChanged' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessInfoCollection.html"><code>ICoreWebView2ProcessInfoCollection</code></a></td>
 <td class="itemdesc"> A collection of ICoreWebView2ProcessInfo. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessInfo.html"><code>ICoreWebView2ProcessInfo</code></a></td>
 <td class="itemdesc"> Provides a set of properties for a process in the ICoreWebView2Environment. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment9.html"><code>ICoreWebView2Environment9</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment interface for creating CoreWebView2 ContextMenuItem objects. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment10.html"><code>ICoreWebView2Environment10</code></a></td>
 <td class="itemdesc"> This interface is used to create ICoreWebView2ControllerOptions object, which can be passed as a parameter in CreateCoreWebView2ControllerWithOptions and CreateCoreWebView2CompositionControllerWithOptions function for multiple profiles support. The profile will be created on disk or opened when calling CreateCoreWebView2ControllerWithOptions or CreateCoreWebView2CompositionControllerWithOptions no matter InPrivate mode is enabled or not, and it will be released in memory when the corresponding controller is closed but still remain on disk. If you create a WebView2Controller with {ProfileName=&quot;name&quot;, InPrivate=false} and then later create another one with {ProfileName=&quot;name&quot;, InPrivate=true}, these two controllers using the same profile would be allowed to run at the same time. As WebView2 is built on top of Edge browser, it follows Edge's behavior pattern. To create an InPrivate WebView, we get an off-the-record profile (an InPrivate profile) from a regular profile, then create the WebView with the off-the-record profile. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment11.html"><code>ICoreWebView2Environment11</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment interface for getting the crash dump folder path. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment12.html"><code>ICoreWebView2Environment12</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment interface for creating shared buffer object. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment13.html"><code>ICoreWebView2Environment13</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Environment interface for getting process with associated information. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2GetProcessExtendedInfosCompletedHandler.html"><code>ICoreWebView2GetProcessExtendedInfosCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'GetProcessExtendedInfos' method. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessExtendedInfoCollection.html"><code>ICoreWebView2ProcessExtendedInfoCollection</code></a></td>
 <td class="itemdesc"> A collection of ICoreWebView2ProcessExtendedInfo. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessExtendedInfo.html"><code>ICoreWebView2ProcessExtendedInfo</code></a></td>
 <td class="itemdesc"> Provides process with associated extended information in the 'ICoreWebView2Environment'. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameInfoCollection.html"><code>ICoreWebView2FrameInfoCollection</code></a></td>
 <td class="itemdesc"> Collection of FrameInfos (name and source). Used to list the affected frames' info when a frame-only render process failure occurs in the ICoreWebView2. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameInfoCollectionIterator.html"><code>ICoreWebView2FrameInfoCollectionIterator</code></a></td>
 <td class="itemdesc"> Iterator for a collection of FrameInfos. For more info, see ICoreWebView2ProcessFailedEventArgs2 and ICoreWebView2FrameInfoCollection. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment14.html"><code>ICoreWebView2Environment14</code></a></td>
 <td class="itemdesc"> This is ICoreWebView2Environment14 that exposes new methods to create Filesystem access related DOM objects. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FileSystemHandle.html"><code>ICoreWebView2FileSystemHandle</code></a></td>
 <td class="itemdesc"> Representation of a DOM [FileSystemHandle](<a href="https://developer.mozilla.org/docs/Web/API/FileSystemHandle">https://developer.mozilla.org/docs/Web/API/FileSystemHandle</a>) object. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions.html"><code>ICoreWebView2EnvironmentOptions</code></a></td>
 <td class="itemdesc"> Options used to create WebView2 Environment. A default implementation is provided in WebView2EnvironmentOptions.h. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions2.html"><code>ICoreWebView2EnvironmentOptions2</code></a></td>
 <td class="itemdesc"> Additional options used to create WebView2 Environment. A default implementation is provided in WebView2EnvironmentOptions.h. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions3.html"><code>ICoreWebView2EnvironmentOptions3</code></a></td>
 <td class="itemdesc"> Additional options used to create WebView2 Environment to manage crash reporting. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions4.html"><code>ICoreWebView2EnvironmentOptions4</code></a></td>
 <td class="itemdesc"> Additional options used to create WebView2 Environment that manages custom scheme registration. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions5.html"><code>ICoreWebView2EnvironmentOptions5</code></a></td>
 <td class="itemdesc"> Additional options used to create WebView2 Environment to manage tracking prevention. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions6.html"><code>ICoreWebView2EnvironmentOptions6</code></a></td>
 <td class="itemdesc"> Additional options used to create WebView2 Environment to manage browser extensions. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions7.html"><code>ICoreWebView2EnvironmentOptions7</code></a></td>
 <td class="itemdesc"> Additional options used to create the WebView2 Environment that support specifying the 'ReleaseChannels' and 'ChannelSearchKind'. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2EnvironmentOptions8.html"><code>ICoreWebView2EnvironmentOptions8</code></a></td>
 <td class="itemdesc"> Additional options used to create WebView2 Environment. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame2.html"><code>ICoreWebView2Frame2</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Frame interface with navigation events, executing script and posting web messages. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameNavigationStartingEventHandler.html"><code>ICoreWebView2FrameNavigationStartingEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'NavigationStarting' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameContentLoadingEventHandler.html"><code>ICoreWebView2FrameContentLoadingEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'ContentLoading' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameNavigationCompletedEventHandler.html"><code>ICoreWebView2FrameNavigationCompletedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'NavigationCompleted' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameDOMContentLoadedEventHandler.html"><code>ICoreWebView2FrameDOMContentLoadedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'DOMContentLoaded' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameWebMessageReceivedEventHandler.html"><code>ICoreWebView2FrameWebMessageReceivedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'WebMessageReceived' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame3.html"><code>ICoreWebView2Frame3</code></a></td>
 <td class="itemdesc"> This is an extension of the ICoreWebView2Frame interface that supports PermissionRequested </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FramePermissionRequestedEventHandler.html"><code>ICoreWebView2FramePermissionRequestedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'PermissionRequested' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2PermissionRequestedEventArgs2.html"><code>ICoreWebView2PermissionRequestedEventArgs2</code></a></td>
 <td class="itemdesc"> This is a continuation of the ICoreWebView2PermissionRequestedEventArgs interface. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame4.html"><code>ICoreWebView2Frame4</code></a></td>
 <td class="itemdesc"> This is an extension of the ICoreWebView2Frame interface that supports shared buffer based on file mapping. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame5.html"><code>ICoreWebView2Frame5</code></a></td>
 <td class="itemdesc"> This is an extension of the ICoreWebView2Frame interface that provides the 'FrameId' property. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame6.html"><code>ICoreWebView2Frame6</code></a></td>
 <td class="itemdesc"> This is an extension of the ICoreWebView2Frame interface that supports ScreenCaptureStarting. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameScreenCaptureStartingEventHandler.html"><code>ICoreWebView2FrameScreenCaptureStartingEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'ScreenCaptureStarting' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame7.html"><code>ICoreWebView2Frame7</code></a></td>
 <td class="itemdesc"> This is the 'ICoreWebView2Frame' interface to support tracking of nested iframes. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameChildFrameCreatedEventHandler.html"><code>ICoreWebView2FrameChildFrameCreatedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'FrameCreated' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Frame8.html"><code>ICoreWebView2Frame8</code></a></td>
 <td class="itemdesc"> A continuation of the 'ICoreWebView2Frame' interface to manage dedicated workers. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameDedicatedWorkerCreatedEventHandler.html"><code>ICoreWebView2FrameDedicatedWorkerCreatedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'DedicatedWorkerCreated' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2FrameInfo2.html"><code>ICoreWebView2FrameInfo2</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2FrameInfo interface that provides 'ParentFrameInfo', 'FrameId' and 'FrameKind' properties. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2GetNonDefaultPermissionSettingsCompletedHandler.html"><code>ICoreWebView2GetNonDefaultPermissionSettingsCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'GetNonDefaultPermissionSettings' method. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2PermissionSettingCollectionView.html"><code>ICoreWebView2PermissionSettingCollectionView</code></a></td>
 <td class="itemdesc"> Read-only collection of PermissionSettings (origin, kind, and state). Used to list the nondefault permission settings on the profile that are persisted across sessions. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2PermissionSetting.html"><code>ICoreWebView2PermissionSetting</code></a></td>
 <td class="itemdesc"> Provides a set of properties for a permission setting. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NavigationCompletedEventArgs2.html"><code>ICoreWebView2NavigationCompletedEventArgs2</code></a></td>
 <td class="itemdesc"> This is an interface for the HttpStatusCode property of ICoreWebView2NavigationCompletedEventArgs </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs2.html"><code>ICoreWebView2NavigationStartingEventArgs2</code></a></td>
 <td class="itemdesc"> The AdditionalAllowedFrameAncestors API that enables developers to provide additional allowed frame ancestors. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NavigationStartingEventArgs3.html"><code>ICoreWebView2NavigationStartingEventArgs3</code></a></td>
 <td class="itemdesc"> The NavigationKind API that enables developers to get more information about navigation type. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NewWindowRequestedEventArgs2.html"><code>ICoreWebView2NewWindowRequestedEventArgs2</code></a></td>
 <td class="itemdesc"> This is a continuation of the ICoreWebView2NewWindowRequestedEventArgs interface. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NewWindowRequestedEventArgs3.html"><code>ICoreWebView2NewWindowRequestedEventArgs3</code></a></td>
 <td class="itemdesc"> This is a continuation of the ICoreWebView2NewWindowRequestedEventArgs interface. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2PermissionRequestedEventArgs3.html"><code>ICoreWebView2PermissionRequestedEventArgs3</code></a></td>
 <td class="itemdesc"> This is a continuation of the ICoreWebView2PermissionRequestedEventArgs interface. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2PrintSettings2.html"><code>ICoreWebView2PrintSettings2</code></a></td>
 <td class="itemdesc"> Settings used by the Print method. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessFailedEventArgs2.html"><code>ICoreWebView2ProcessFailedEventArgs2</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2ProcessFailedEventArgs interface. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessFailedEventArgs3.html"><code>ICoreWebView2ProcessFailedEventArgs3</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2ProcessFailedEventArgs2 interface for getting blocked file for code integrity process failures. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProcessFailedEventArgs4.html"><code>ICoreWebView2ProcessFailedEventArgs4</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2ProcessFailedEventArgs3 interface for getting the crash report associated with the process failure. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile2.html"><code>ICoreWebView2Profile2</code></a></td>
 <td class="itemdesc"> Profile2 interface. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile3.html"><code>ICoreWebView2Profile3</code></a></td>
 <td class="itemdesc"> This is an extension of the ICoreWebView2Profile interface to control levels of tracking prevention. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile4.html"><code>ICoreWebView2Profile4</code></a></td>
 <td class="itemdesc"> This is the ICoreWebView2Profile interface for the permission management APIs. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SetPermissionStateCompletedHandler.html"><code>ICoreWebView2SetPermissionStateCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'SetPermissionState' method. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile5.html"><code>ICoreWebView2Profile5</code></a></td>
 <td class="itemdesc"> This is the ICoreWebView2Profile interface for cookie manager. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile6.html"><code>ICoreWebView2Profile6</code></a></td>
 <td class="itemdesc"> Interfaces in profile for managing password-autosave and general-autofill. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile7.html"><code>ICoreWebView2Profile7</code></a></td>
 <td class="itemdesc"> Interfaces in profile for managing browser extensions. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProfileAddBrowserExtensionCompletedHandler.html"><code>ICoreWebView2ProfileAddBrowserExtensionCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'AddBrowserExtension' method. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2BrowserExtension.html"><code>ICoreWebView2BrowserExtension</code></a></td>
 <td class="itemdesc"> Provides a set of properties for managing an Extension, which includes an ID, name, and whether it is enabled or not, and the ability to Remove the Extension, and enable or disable it. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2BrowserExtensionRemoveCompletedHandler.html"><code>ICoreWebView2BrowserExtensionRemoveCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'Remove' method. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2BrowserExtensionEnableCompletedHandler.html"><code>ICoreWebView2BrowserExtensionEnableCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'Enable' method. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProfileGetBrowserExtensionsCompletedHandler.html"><code>ICoreWebView2ProfileGetBrowserExtensionsCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'GetBrowserExtensions' method. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2BrowserExtensionList.html"><code>ICoreWebView2BrowserExtensionList</code></a></td>
 <td class="itemdesc"> A collection of ICoreWebView2BrowserExtension. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile8.html"><code>ICoreWebView2Profile8</code></a></td>
 <td class="itemdesc"> This is the profile interface that manages profile deletion. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ProfileDeletedEventHandler.html"><code>ICoreWebView2ProfileDeletedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'Deleted' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Profile9.html"><code>ICoreWebView2Profile9</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Profile interface to manage service workers, shared workers, and service worker script API settings. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerManager.html"><code>ICoreWebView2ServiceWorkerManager</code></a></td>
 <td class="itemdesc"> This interface manages registrations for service workers in WebView2. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegisteredEventHandler.html"><code>ICoreWebView2ServiceWorkerRegisteredEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'ServiceWorkerRegistered' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegisteredEventArgs.html"><code>ICoreWebView2ServiceWorkerRegisteredEventArgs</code></a></td>
 <td class="itemdesc"> Event args for the 'ServiceWorkerRegistered' event. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegistration.html"><code>ICoreWebView2ServiceWorkerRegistration</code></a></td>
 <td class="itemdesc"> This interface represents a service worker registration in WebView2 and provides methods and properties for interacting with it, such as getting the scope uri, active service worker, listening for service worker activation, unregistering events etc. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorker.html"><code>ICoreWebView2ServiceWorker</code></a></td>
 <td class="itemdesc"> This interface represents a service worker in WebView2 and provides methods and properties for interacting with it, such as getting the script uri, posting messages to it etc. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerDestroyingEventHandler.html"><code>ICoreWebView2ServiceWorkerDestroyingEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'Destroying' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerWebMessageReceivedEventHandler.html"><code>ICoreWebView2ServiceWorkerWebMessageReceivedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'WebMessageReceived' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerActivatedEventHandler.html"><code>ICoreWebView2ServiceWorkerActivatedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'ServiceWorkerActivated' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerActivatedEventArgs.html"><code>ICoreWebView2ServiceWorkerActivatedEventArgs</code></a></td>
 <td class="itemdesc"> Event args for the 'ServiceWorkerActivated' event. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegistrationUnregisteringEventHandler.html"><code>ICoreWebView2ServiceWorkerRegistrationUnregisteringEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'Unregistering' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler.html"><code>ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'GetServiceWorkerRegistrations' method. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ServiceWorkerRegistrationCollectionView.html"><code>ICoreWebView2ServiceWorkerRegistrationCollectionView</code></a></td>
 <td class="itemdesc"> A collection of ICoreWebView2ServiceWorkerRegistration. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SharedWorkerManager.html"><code>ICoreWebView2SharedWorkerManager</code></a></td>
 <td class="itemdesc"> This interface manages shared workers in WebView2. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SharedWorkerCreatedEventHandler.html"><code>ICoreWebView2SharedWorkerCreatedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'SharedWorkerCreated' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SharedWorkerCreatedEventArgs.html"><code>ICoreWebView2SharedWorkerCreatedEventArgs</code></a></td>
 <td class="itemdesc"> Event args for the 'SharedWorkerCreated' event. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SharedWorker.html"><code>ICoreWebView2SharedWorker</code></a></td>
 <td class="itemdesc"> This interface represents a shared worker in WebView2 and provides methods and properties for interacting with it, such as listening to destroying events, getting the script URI, origin, and top-level origin of the worker etc. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SharedWorkerDestroyingEventHandler.html"><code>ICoreWebView2SharedWorkerDestroyingEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'Destroying' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2GetSharedWorkersCompletedHandler.html"><code>ICoreWebView2GetSharedWorkersCompletedHandler</code></a></td>
 <td class="itemdesc"> Receives the result of the 'GetSharedWorkers' method. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2SharedWorkerCollectionView.html"><code>ICoreWebView2SharedWorkerCollectionView</code></a></td>
 <td class="itemdesc"> A collection of ICoreWebView2SharedWorker. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings2.html"><code>ICoreWebView2Settings2</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface that manages the user agent. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings3.html"><code>ICoreWebView2Settings3</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface that manages whether browser accelerator keys are enabled. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings4.html"><code>ICoreWebView2Settings4</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage autofill. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings5.html"><code>ICoreWebView2Settings5</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage pinch zoom. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings6.html"><code>ICoreWebView2Settings6</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage swipe navigation. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings7.html"><code>ICoreWebView2Settings7</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to hide Pdf toolbar items. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings8.html"><code>ICoreWebView2Settings8</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage smartscreen. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Settings9.html"><code>ICoreWebView2Settings9</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2Settings interface to manage non-client region support. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2WebResourceRequestedEventArgs2.html"><code>ICoreWebView2WebResourceRequestedEventArgs2</code></a></td>
 <td class="itemdesc"> Event args for the 'WebResourceRequested' event. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NonClientRegionChangedEventHandler.html"><code>ICoreWebView2NonClientRegionChangedEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'NonClientRegionChanged' events. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2NonClientRegionChangedEventArgs.html"><code>ICoreWebView2NonClientRegionChangedEventArgs</code></a></td>
 <td class="itemdesc"> This is the Interface for non-client region change event args. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2CompositionController5.html"><code>ICoreWebView2CompositionController5</code></a></td>
 <td class="itemdesc"> A continuation of the ICoreWebView2CompositionController4 interface. This interface includes an API which exposes the DragStarting event. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DragStartingEventHandler.html"><code>ICoreWebView2DragStartingEventHandler</code></a></td>
 <td class="itemdesc"> Receives 'DragStarting' events. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2DragStartingEventArgs.html"><code>ICoreWebView2DragStartingEventArgs</code></a></td>
 <td class="itemdesc"> Event args for the 'DragStarting' event. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2RegionRectCollectionView.html"><code>ICoreWebView2RegionRectCollectionView</code></a></td>
 <td class="itemdesc"> A collection of RECT. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2File.html"><code>ICoreWebView2File</code></a></td>
 <td class="itemdesc"> Representation of a DOM [File](<a href="https://developer.mozilla.org/docs/Web/API/File">https://developer.mozilla.org/docs/Web/API/File</a>) object passed via WebMessage. You can use this object to obtain the path of a File dropped on WebView2. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ObjectCollectionView.html"><code>ICoreWebView2ObjectCollectionView</code></a></td>
 <td class="itemdesc"> A collection of objects. </td>
 </tr>
-<tr class="list2">
+<tr class="list">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2ObjectCollection.html"><code>ICoreWebView2ObjectCollection</code></a></td>
 <td class="itemdesc"> Represents a collection of generic objects. Used to get, remove and add objects at the specified index. </td>
 </tr>
-<tr class="list">
+<tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment15.html"><code>ICoreWebView2Environment15</code></a></td>
 <td class="itemdesc"> Interface that provides methods related to the environment settings of 'ICoreWebView2'. This interface allows for the creation of new 'ICoreWebView2FindOptions' objects. </td>
+</tr>
+<tr class="list">
+<td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2Environment16.html"><code>ICoreWebView2Environment16</code></a></td>
+<td class="itemdesc"> This is the ICoreWebView2Environment interface for creating a diagnostic monitor. </td>
 </tr>
 <tr class="list2">
 <td class="itemname">Interface&nbsp;<a class="bold" href="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs2.html"><code>ICoreWebView2WebMessageReceivedEventArgs2</code></a></td>
@@ -1341,6 +1367,12 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_BOUNDS_MODE">COREWEBVIEW2_BOUNDS_MODE</a></strong> = TOleEnum;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY">COREWEBVIEW2_DIAGNOSTIC_CATEGORY</a></strong> = TOleEnum;</code></td>
+</tr>
+<tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE">COREWEBVIEW2_DIAGNOSTIC_SCOPE</a></strong> = TOleEnum;</code></td>
 </tr>
 <tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_PROCESS_KIND">COREWEBVIEW2_PROCESS_KIND</a></strong> = TOleEnum;</code></td>
@@ -1982,85 +2014,97 @@ body { margin: 0.5em; }
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2DevToolsProtocolEventReceivedEventArgs2">IID_ICoreWebView2DevToolsProtocolEventReceivedEventArgs2</a></strong>: TGUID = '{2DC4959D-1494-4393-95BA-BEA4CB9EBD1B}';</code></td>
 </tr>
 <tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticMonitor">IID_ICoreWebView2DiagnosticMonitor</a></strong>: TGUID = '{E6FD529F-71FC-5743-88F5-56E67DB1A9A2}';</code></td>
+</tr>
+<tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticReceivedEventHandler">IID_ICoreWebView2DiagnosticReceivedEventHandler</a></strong>: TGUID = '{4088716F-83B5-57B2-A935-477929391C8E}';</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticReceivedEventArgs">IID_ICoreWebView2DiagnosticReceivedEventArgs</a></strong>: TGUID = '{54A956D5-AE14-5BD9-9994-E1E43F167CA1}';</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler">IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler</a></strong>: TGUID = '{4E8A3389-C9D8-4BD2-B6B5-124FEE6CC14D}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment2">IID_ICoreWebView2Environment2</a></strong>: TGUID = '{41F3632B-5EF4-404F-AD82-2D606C5A9A21}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment3">IID_ICoreWebView2Environment3</a></strong>: TGUID = '{80A22AE3-BE7C-4CE2-AFE1-5A50056CDEEB}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler">IID_ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler</a></strong>: TGUID = '{02FAB84B-1428-4FB7-AD45-1B2E64736184}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment4">IID_ICoreWebView2Environment4</a></strong>: TGUID = '{20944379-6DCF-41D6-A0A0-ABC0FC50DE0D}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment5">IID_ICoreWebView2Environment5</a></strong>: TGUID = '{319E423D-E0D7-4B8D-9254-AE9475DE9B17}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2BrowserProcessExitedEventHandler">IID_ICoreWebView2BrowserProcessExitedEventHandler</a></strong>: TGUID = '{FA504257-A216-4911-A860-FE8825712861}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment6">IID_ICoreWebView2Environment6</a></strong>: TGUID = '{E59EE362-ACBD-4857-9A8E-D3644D9459A9}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment7">IID_ICoreWebView2Environment7</a></strong>: TGUID = '{43C22296-3BBD-43A4-9C00-5C0DF6DD29A2}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment8">IID_ICoreWebView2Environment8</a></strong>: TGUID = '{D6EB91DD-C3D2-45E5-BD29-6DC2BC4DE9CF}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2ProcessInfosChangedEventHandler">IID_ICoreWebView2ProcessInfosChangedEventHandler</a></strong>: TGUID = '{F4AF0C39-44B9-40E9-8B11-0484CFB9E0A1}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2ProcessInfoCollection">IID_ICoreWebView2ProcessInfoCollection</a></strong>: TGUID = '{402B99CD-A0CC-4FA5-B7A5-51D86A1D2339}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2ProcessInfo">IID_ICoreWebView2ProcessInfo</a></strong>: TGUID = '{84FA7612-3F3D-4FBF-889D-FAD000492D72}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment9">IID_ICoreWebView2Environment9</a></strong>: TGUID = '{F06F41BF-4B5A-49D8-B9F6-FA16CD29F274}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment10">IID_ICoreWebView2Environment10</a></strong>: TGUID = '{EE0EB9DF-6F12-46CE-B53F-3F47B9C928E0}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment11">IID_ICoreWebView2Environment11</a></strong>: TGUID = '{F0913DC6-A0EC-42EF-9805-91DFF3A2966A}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment12">IID_ICoreWebView2Environment12</a></strong>: TGUID = '{F503DB9B-739F-48DD-B151-FDFCF253F54E}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment13">IID_ICoreWebView2Environment13</a></strong>: TGUID = '{AF641F58-72B2-11EE-B962-0242AC120002}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2GetProcessExtendedInfosCompletedHandler">IID_ICoreWebView2GetProcessExtendedInfosCompletedHandler</a></strong>: TGUID = '{F45E55AA-3BC2-11EE-BE56-0242AC120002}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2ProcessExtendedInfoCollection">IID_ICoreWebView2ProcessExtendedInfoCollection</a></strong>: TGUID = '{32EFA696-407A-11EE-BE56-0242AC120002}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2ProcessExtendedInfo">IID_ICoreWebView2ProcessExtendedInfo</a></strong>: TGUID = '{AF4C4C2E-45DB-11EE-BE56-0242AC120002}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2FrameInfoCollection">IID_ICoreWebView2FrameInfoCollection</a></strong>: TGUID = '{8F834154-D38E-4D90-AFFB-6800A7272839}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2FrameInfoCollectionIterator">IID_ICoreWebView2FrameInfoCollectionIterator</a></strong>: TGUID = '{1BF89E2D-1B2B-4629-B28F-05099B41BB03}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment14">IID_ICoreWebView2Environment14</a></strong>: TGUID = '{A5E9FAD9-C875-59DA-9BD7-473AA5CA1CEF}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2FileSystemHandle">IID_ICoreWebView2FileSystemHandle</a></strong>: TGUID = '{C65100AC-0DE2-5551-A362-23D9BD1D0E1F}';</code></td>
 </tr>
-<tr class="list2 visibility-published">
+<tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2ObjectCollection">IID_ICoreWebView2ObjectCollection</a></strong>: TGUID = '{5CFEC11C-25BD-4E8D-9E1A-7ACDAEEEC047}';</code></td>
 </tr>
-<tr class="list visibility-published">
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment15">IID_ICoreWebView2Environment15</a></strong>: TGUID = '{2AC5EBFB-E654-5961-A667-7971885C7B27}';</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2Environment16">IID_ICoreWebView2Environment16</a></strong>: TGUID = '{76894681-4815-5862-BC52-6CCA274C7FD9}';</code></td>
 </tr>
 <tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#IID_ICoreWebView2EnvironmentOptions">IID_ICoreWebView2EnvironmentOptions</a></strong>: TGUID = '{2FDE08A8-1E9A-4766-8C05-95A9CEB9D1C5}';</code></td>
@@ -2909,6 +2953,18 @@ body { margin: 0.5em; }
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_BOUNDS_MODE_USE_RASTERIZATION_SCALE">COREWEBVIEW2_BOUNDS_MODE_USE_RASTERIZATION_SCALE</a></strong> = $00000001;</code></td>
 </tr>
 <tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</a></strong> = $00000000;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW">COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW</a></strong> = $00000000;</code></td>
+</tr>
+<tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE">COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE</a></strong> = $00000001;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT">COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT</a></strong> = $00000002;</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVTypeLibrary.html#COREWEBVIEW2_PROCESS_KIND_BROWSER">COREWEBVIEW2_PROCESS_KIND_BROWSER</a></strong> = $00000000;</code></td>
 </tr>
 <tr class="list visibility-published">
@@ -3622,6 +3678,32 @@ body { margin: 0.5em; }
 
 
 <p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl#corewebview2_bounds_mode">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl#corewebview2_bounds_mode</a>&quot;&gt;See the Globals article.)</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_DIAGNOSTIC_CATEGORY"></span><code><strong>COREWEBVIEW2_DIAGNOSTIC_CATEGORY</strong> = TOleEnum;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ Specifies the category of diagnostic event. Each value defines its own JSON schemas for the filter accepted by `ICoreWebView2DiagnosticMonitor.SetDiagnosticFilter` and for the details returned by `ICoreWebView2DiagnosticReceivedEventArgs.DetailsAsJson`. </p>
+<p>
+
+
+<p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4438-prerelease#corewebview2_diagnostic_category">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4438-prerelease#corewebview2_diagnostic_category</a>&quot;&gt;See the Globals article.)</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_DIAGNOSTIC_SCOPE"></span><code><strong>COREWEBVIEW2_DIAGNOSTIC_SCOPE</strong> = TOleEnum;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ Specifies the scope that originated a diagnostic event. </p>
+<p>
+
+
+<p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4438-prerelease#corewebview2_diagnostic_scope">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4438-prerelease#corewebview2_diagnostic_scope</a>&quot;&gt;See the Globals article.)</p>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -5247,6 +5329,27 @@ body { margin: 0.5em; }
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
+<td class="itemcode"><span id="IID_ICoreWebView2DiagnosticMonitor"></span><code><strong>IID_ICoreWebView2DiagnosticMonitor</strong>: TGUID = '{E6FD529F-71FC-5743-88F5-56E67DB1A9A2}';</code></td>
+</tr>
+<tr><td colspan="1">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="IID_ICoreWebView2DiagnosticReceivedEventHandler"></span><code><strong>IID_ICoreWebView2DiagnosticReceivedEventHandler</strong>: TGUID = '{4088716F-83B5-57B2-A935-477929391C8E}';</code></td>
+</tr>
+<tr><td colspan="1">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="IID_ICoreWebView2DiagnosticReceivedEventArgs"></span><code><strong>IID_ICoreWebView2DiagnosticReceivedEventArgs</strong>: TGUID = '{54A956D5-AE14-5BD9-9994-E1E43F167CA1}';</code></td>
+</tr>
+<tr><td colspan="1">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
 <td class="itemcode"><span id="IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler"></span><code><strong>IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler</strong>: TGUID = '{4E8A3389-C9D8-4BD2-B6B5-124FEE6CC14D}';</code></td>
 </tr>
 <tr><td colspan="1">
@@ -5430,6 +5533,13 @@ body { margin: 0.5em; }
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
 <td class="itemcode"><span id="IID_ICoreWebView2Environment15"></span><code><strong>IID_ICoreWebView2Environment15</strong>: TGUID = '{2AC5EBFB-E654-5961-A667-7971885C7B27}';</code></td>
+</tr>
+<tr><td colspan="1">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="IID_ICoreWebView2Environment16"></span><code><strong>IID_ICoreWebView2Environment16</strong>: TGUID = '{76894681-4815-5862-BC52-6CCA274C7FD9}';</code></td>
 </tr>
 <tr><td colspan="1">
 <p class="nodescription">This item has no description.</p></td></tr>
@@ -8616,6 +8726,106 @@ body { margin: 0.5em; }
 
 
 <p>This is one of the COREWEBVIEW2_BOUNDS_MODE values.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST"></span><code><strong>COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST</strong> = $00000000;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+
+
+<p>Network request lifecycle signal. Fires once per network request issued by any `CoreWebView2` created from this environment, after the request completes - including top-level navigations, sub-resource loads, `fetch`/`XHR`, dedicated and shared worker requests, and service-worker requests associated with one of those WebViews. Does not include requests from other host applications sharing the same user data folder, nor CSP violation reports.
+
+<p>**Filter schema** (accepted by `SetDiagnosticFilter`): Each key maps to an array of accepted values. An event passes if it matches any value in each specified field (OR within a field, AND across fields). `uriPattern` supports `*` and `?` wildcards.
+
+<p></p>
+
+<pre class="preformatted">
+ {
+   &quot;errorCode&quot;:  [-105, -7],
+   &quot;statusCode&quot;: [404, 500],
+   &quot;uriPattern&quot;: [&quot;https://*.contoso.com/*&quot;],
+   &quot;httpMethod&quot;: [&quot;GET&quot;, &quot;POST&quot;]
+ }</pre>
+
+<p>
+
+<p>**Details schema** (returned by `DetailsAsJson`):
+
+<p></p>
+
+<pre class="preformatted">
+ {
+   &quot;errorCode&quot;:   -105,
+   &quot;statusCode&quot;:  404,
+   &quot;httpMethod&quot;:  &quot;GET&quot;,
+   &quot;elapsedTime&quot;: 1234,
+   &quot;scheme&quot;:      &quot;https&quot;,
+   &quot;uri&quot;:         &quot;https://www.contoso.com/api/data&quot;
+ }</pre>
+
+<p>
+
+<p>`errorCode` is the Chromium net error code (`0` = success, non-zero = failure). The complete, authoritative list of values is defined in [net_error_list.h](<a href="https://source.chromium.org/chromium/chromium/src/">https://source.chromium.org/chromium/chromium/src/</a>+/main:net/base/net_error_list.h). Values are stable across releases; new error codes may be added over time, so consumers should treat unknown codes as generic failures.
+
+<p>`statusCode` is the HTTP response status code (0 if no response was received).
+
+<p>`httpMethod` is the HTTP method string.
+
+<p>`elapsedTime` is the request duration in milliseconds.
+
+<p>`scheme` is the URI scheme (for example, &quot;https&quot;).
+
+<p>`uri` is the request URI.
+
+<p>The runtime may include additional key-value pairs beyond those listed above. Consumers should ignore unknown keys.
+
+<p></p>
+<p>
+
+
+<p>This is one of the COREWEBVIEW2_DIAGNOSTIC_CATEGORY values.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW"></span><code><strong>COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW</strong> = $00000000;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ The diagnostic signal originated from a specific WebView instance. </p>
+<p>
+
+
+<p>This is one of the COREWEBVIEW2_DIAGNOSTIC_SCOPE values.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE"></span><code><strong>COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE</strong> = $00000001;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ The diagnostic signal originated from a profile but is not tied to a specific WebView. </p>
+<p>
+
+
+<p>This is one of the COREWEBVIEW2_DIAGNOSTIC_SCOPE values.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT"></span><code><strong>COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT</strong> = $00000002;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+ The diagnostic signal originated from the environment (for example, a browser-wide event that affects all WebViews). </p>
+<p>
+
+
+<p>This is one of the COREWEBVIEW2_DIAGNOSTIC_SCOPE values.</p>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">

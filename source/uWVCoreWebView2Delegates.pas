@@ -1899,6 +1899,24 @@ type
       destructor  Destroy; override;
   end;
 
+  /// <summary>
+  /// Receives `DiagnosticReceived` events.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticreceivedeventhandler?view=webview2-1.0.4438-prerelease">See the ICoreWebView2DiagnosticReceivedEventHandler article.</see></para>
+  /// </remarks>
+  TCoreWebView2DiagnosticReceivedEventHandler = class(TInterfacedObject, ICoreWebView2DiagnosticReceivedEventHandler)
+    protected
+      FEvents    : Pointer;
+      FMonitorID : cardinal;
+
+      function Invoke(const sender: ICoreWebView2DiagnosticMonitor; const args: ICoreWebView2DiagnosticReceivedEventArgs): HResult; stdcall;
+
+    public
+      constructor Create(const aEvents: IWVBrowserEvents; aMonitorID : cardinal); reintroduce;
+      destructor  Destroy; override;
+  end;
+
 
 implementation
 
@@ -4623,6 +4641,32 @@ function TCoreWebView2SharedWorkerDestroyingEventHandler.Invoke(const sender: IC
 begin
   if (FEvents <> nil) then
     Result := IWVBrowserEvents(FEvents).SharedWorkerDestroyingEventHandler_Invoke(sender, args, FWorkerID)
+   else
+    Result := E_FAIL;
+end;
+
+
+// TCoreWebView2DiagnosticReceivedEventHandler
+
+constructor TCoreWebView2DiagnosticReceivedEventHandler.Create(const aEvents: IWVBrowserEvents; aMonitorID : cardinal);
+begin
+  inherited Create;
+
+  FEvents    := Pointer(aEvents);
+  FMonitorID := aMonitorID;
+end;
+
+destructor TCoreWebView2DiagnosticReceivedEventHandler.Destroy;
+begin
+  FEvents := nil;
+
+  inherited Destroy;
+end;
+
+function TCoreWebView2DiagnosticReceivedEventHandler.Invoke(const sender: ICoreWebView2DiagnosticMonitor; const args: ICoreWebView2DiagnosticReceivedEventArgs): HResult; stdcall;
+begin
+  if (FEvents <> nil) then
+    Result := IWVBrowserEvents(FEvents).DiagnosticReceivedEventHandler_Invoke(sender, args, FMonitorID)
    else
     Result := E_FAIL;
 end;

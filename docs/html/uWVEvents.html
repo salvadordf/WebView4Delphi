@@ -338,6 +338,9 @@ body { margin: 0.5em; }
 <td class="itemcode"><code><strong><a href="uWVEvents.html#TOnSharedWorkerDestroyingEvent">TOnSharedWorkerDestroyingEvent</a></strong> = procedure(Sender: TObject; const aSharedWorker: <a href="uWVTypeLibrary.ICoreWebView2SharedWorker.html">ICoreWebView2SharedWorker</a>; const aArgs: IUnknown; aWorkerID: cardinal) of object;</code></td>
 </tr>
 <tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="uWVEvents.html#TOnDiagnosticReceivedEvent">TOnDiagnosticReceivedEvent</a></strong> = procedure(Sender: TObject; const aDiagnosticMonitor: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>; const aArgs: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>; aMonitorID: cardinal) of object;</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="uWVEvents.html#TOnCompMsgEvent">TOnCompMsgEvent</a></strong> = procedure(Sender: TObject; var aMessage: TMessage; var aHandled: Boolean) of object;</code></td>
 </tr>
 </table>
@@ -1085,6 +1088,13 @@ Browser events</p>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
 <td class="itemcode"><span id="TOnSharedWorkerDestroyingEvent"></span><code><strong>TOnSharedWorkerDestroyingEvent</strong> = procedure(Sender: TObject; const aSharedWorker: <a href="uWVTypeLibrary.ICoreWebView2SharedWorker.html">ICoreWebView2SharedWorker</a>; const aArgs: IUnknown; aWorkerID: cardinal) of object;</code></td>
+</tr>
+<tr><td colspan="1">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="TOnDiagnosticReceivedEvent"></span><code><strong>TOnDiagnosticReceivedEvent</strong> = procedure(Sender: TObject; const aDiagnosticMonitor: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>; const aArgs: <a href="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">ICoreWebView2DiagnosticReceivedEventArgs</a>; aMonitorID: cardinal) of object;</code></td>
 </tr>
 <tr><td colspan="1">
 <p class="nodescription">This item has no description.</p></td></tr>

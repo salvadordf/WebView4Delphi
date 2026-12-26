@@ -110,6 +110,7 @@ contains
   uWVCoreWebView2SharedWorkerManager in '..\source\uWVCoreWebView2SharedWorkerManager.pas',
   uWVCoreWebView2SharedWorkerCollectionView in '..\source\uWVCoreWebView2SharedWorkerCollectionView.pas',
   uWVCoreWebView2SharedWorker in '..\source\uWVCoreWebView2SharedWorker.pas',
-  uWVCoreWebView2CrashReport in '..\source\uWVCoreWebView2CrashReport.pas';
+  uWVCoreWebView2CrashReport in '..\source\uWVCoreWebView2CrashReport.pas',
+  uWVCoreWebView2DiagnosticMonitor in '..\source\uWVCoreWebView2DiagnosticMonitor.pas';
 
 end.

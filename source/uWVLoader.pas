@@ -46,7 +46,8 @@ type
       FLoaderDllPath                          : wvstring;
       FUseInternalLoader                      : boolean;
       FAllowOldRuntime                        : boolean;
-      FWorkerIDGen                  : cardinal;
+      FWorkerIDGen                            : cardinal;
+      FMonitorIDGen                           : cardinal;
 
       // Fields used to create the environment
       FAdditionalBrowserArguments             : wvstring;
@@ -190,6 +191,10 @@ type
       /// Custom ID generator for the web workers.
       /// </summary>
       function    NextWorkerID: cardinal;
+      /// <summary>
+      /// Custom ID generator for the diagnostic monitors.
+      /// </summary>
+      function    NextMonitorID: cardinal;
 
       /// <summary>
       /// Represents the global WebView2 Environment.
@@ -898,7 +903,8 @@ begin
   FOnGetCustomSchemes                     := nil;
   FStatus                                 := wvlsCreated;
   FSyncObj                                := nil;
-  FWorkerIDGen                  := 0;
+  FWorkerIDGen                            := 0;
+  FMonitorIDGen                           := 0;
   FLibHandle                              := 0;
   FError                                  := 0;
   FBrowserExecPath                        := '';
@@ -2123,6 +2129,23 @@ begin
         FWorkerIDGen := 1;
 
       Result := FWorkerIDGen;
+    finally
+      UnLock;
+    end;
+end;
+
+function TWVLoader.NextMonitorID: cardinal;
+begin
+  Result := 0;
+
+  if Lock then
+    try
+      if (FMonitorIDGen < pred(high(cardinal))) then
+        inc(FMonitorIDGen)
+       else
+        FMonitorIDGen := 1;
+
+      Result := FMonitorIDGen;
     finally
       UnLock;
     end;

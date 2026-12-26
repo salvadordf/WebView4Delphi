@@ -2450,9 +2450,75 @@ type
       property Worker                        : ICoreWebView2SharedWorker                         read GetWorker;
   end;
 
+  /// <summary>
+  /// Event args for the `DiagnosticReceived` event on
+  /// `ICoreWebView2DiagnosticMonitor`. Each instance
+  /// represents a single diagnostic signal.
+  /// </summary>
+  /// <remarks>
+  /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2diagnosticreceivedeventargs?view=webview2-1.0.4438-prerelease">See the ICoreWebView2DiagnosticReceivedEventArgs article.</see></para>
+  /// </remarks>
+  TCoreWebView2DiagnosticReceivedEventArgs = class
+    protected
+      FBaseIntf : ICoreWebView2DiagnosticReceivedEventArgs;
+
+      function  GetInitialized : boolean;
+      function  GetCategory : TWVDiagnosticCategory;
+      function  GetDetailsAsJson : wvstring;
+      function  GetScope : TWVDiagnosticScope;
+      function  GetTimestamp : TDateTime;
+
+    public
+      constructor Create(const aArgs: ICoreWebView2DiagnosticReceivedEventArgs); reintroduce;
+      destructor  Destroy; override;
+
+      /// <summary>
+      /// Returns true when the interface implemented by this class is fully initialized.
+      /// </summary>
+      property Initialized                   : boolean                                           read GetInitialized;
+      /// <summary>
+      /// Returns the interface implemented by this class.
+      /// </summary>
+      property BaseIntf                      : ICoreWebView2DiagnosticReceivedEventArgs          read FBaseIntf;
+      /// <summary>
+      /// The diagnostic category that this event belongs to.
+      /// </summary>
+      property Category                      : TWVDiagnosticCategory                             read GetCategory;
+      /// <summary>
+      /// <para>Returns category-specific diagnostic data as a JSON
+      /// string. The schema for each category is documented on
+      /// the corresponding `COREWEBVIEW2_DIAGNOSTIC_CATEGORY`
+      /// enum value.</para>
+      ///
+      /// <para>The runtime may include additional key-value pairs
+      /// beyond the documented fields. Consumers should ignore
+      /// unknown keys.</para>
+      /// </summary>
+      property DetailsAsJson                 : wvstring                                          read GetDetailsAsJson;
+      /// <summary>
+      /// The scope that originated this diagnostic signal.
+      /// </summary>
+      property Scope                         : TWVDiagnosticScope                                read GetScope;
+      /// <summary>
+      /// <para>The wall-clock time at which the runtime observed this
+      /// diagnostic event. Use this
+      /// value to correlate diagnostic events with other
+      /// timestamped telemetry. The value is derived from the
+      /// system clock and may be affected by clock adjustments
+      /// (for example, NTP).</para>
+      /// </summary>
+      property Timestamp                     : TDateTime                                         read GetTimestamp;
+  end;
+
+
 implementation
 
 uses
+  {$IFDEF DELPHI16_UP}
+  System.DateUtils,
+  {$ELSE}
+  DateUtils,
+  {$ENDIF}
   uWVMiscFunctions;
 
 // TCoreWebView2AcceleratorKeyPressedEventArgs
@@ -5192,5 +5258,72 @@ begin
 end;
 
 
+// TCoreWebView2DiagnosticReceivedEventArgs
+
+constructor TCoreWebView2DiagnosticReceivedEventArgs.Create(const aArgs: ICoreWebView2DiagnosticReceivedEventArgs);
+begin
+  inherited Create;
+
+  FBaseIntf := aArgs;
+end;
+
+destructor TCoreWebView2DiagnosticReceivedEventArgs.Destroy;
+begin
+  FBaseIntf := nil;
+
+  inherited Destroy;
+end;
+
+function TCoreWebView2DiagnosticReceivedEventArgs.GetInitialized : boolean;
+begin
+  Result := assigned(FBaseIntf);
+end;
+
+function TCoreWebView2DiagnosticReceivedEventArgs.GetCategory : TWVDiagnosticCategory;
+var
+  TempResult : COREWEBVIEW2_DIAGNOSTIC_CATEGORY;
+begin
+  if Initialized and
+     succeeded(FBaseIntf.Get_Category(TempResult)) then
+    Result := TempResult
+   else
+    Result := 0;
+end;
+
+function TCoreWebView2DiagnosticReceivedEventArgs.GetDetailsAsJson : wvstring;
+var
+  TempString : PWideChar;
+begin
+  Result := '';
+
+  if assigned(FBaseIntf) and
+     succeeded(FBaseIntf.Get_DetailsAsJson(TempString)) then
+    begin
+      Result := TempString;
+      CoTaskMemFree(TempString);
+    end;
+end;
+
+function TCoreWebView2DiagnosticReceivedEventArgs.GetScope : TWVDiagnosticScope;
+var
+  TempResult : COREWEBVIEW2_DIAGNOSTIC_SCOPE;
+begin
+  if Initialized and
+     succeeded(FBaseIntf.Get_Scope(TempResult)) then
+    Result := TempResult
+   else
+    Result := 0;
+end;
+
+function TCoreWebView2DiagnosticReceivedEventArgs.GetTimestamp : TDateTime;
+var
+  TempResult : Int64;
+begin
+  if Initialized and
+     succeeded(FBaseIntf.Get_Timestamp(TempResult)) then
+    Result := UnixToDateTime(TempResult{$IFDEF DELPHI20_UP}, False{$ENDIF})
+   else
+    Result := 0;
+end;
 
 end.

@@ -2,9 +2,9 @@
   "UpdateLazPackages" : [
     {
       "ForceNotify" : true,
-      "InternalVersion" : 69,
+      "InternalVersion" : 70,
       "Name" : "webview4delphi.lpk",
-      "Version" : "1.0.4402.50"
+      "Version" : "1.0.4443.33"
     }
   ],
   "UpdatePackageData" : {

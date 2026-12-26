@@ -95,13 +95,17 @@ body { margin: 0.5em; }
 </tr>
 <tr class="list2 visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
-<td class="itemcode"><code><strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FNewBrowserVersionAvailableEventToken">FNewBrowserVersionAvailableEventToken</a></strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBaseIntf16">FBaseIntf16</a></strong>: <a href="uWVTypeLibrary.ICoreWebView2Environment16.html">ICoreWebView2Environment16</a>;</code></td>
 </tr>
 <tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
-<td class="itemcode"><code><strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBrowserProcessExitedEventToken">FBrowserProcessExitedEventToken</a></strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FNewBrowserVersionAvailableEventToken">FNewBrowserVersionAvailableEventToken</a></strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
 </tr>
 <tr class="list2 visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><code><strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBrowserProcessExitedEventToken">FBrowserProcessExitedEventToken</a></strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
+</tr>
+<tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><code><strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FProcessInfosChangedEventToken">FProcessInfosChangedEventToken</a></strong>: <a href="uWVTypeLibrary.EventRegistrationToken.html">EventRegistrationToken</a>;</code></td>
 </tr>
@@ -251,6 +255,10 @@ body { margin: 0.5em; }
 <tr class="list2 visibility-public">
 <td class="visibility"><span class="badge vis-public">Public</span></td>
 <td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#CreateFindOptions-ICoreWebView2FindOptions-">CreateFindOptions</a></strong>(var aFindOptions : <a href="uWVTypeLibrary.ICoreWebView2FindOptions.html">ICoreWebView2FindOptions</a>): boolean;</code></td>
+</tr>
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><code>function <strong><a href="uWVCoreWebView2Environment.TCoreWebView2Environment.html#CreateDiagnosticMonitor-ICoreWebView2DiagnosticMonitor-">CreateDiagnosticMonitor</a></strong>(var aDiagnosticMonitor : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>): boolean;</code></td>
 </tr>
 </table>
 <span id="PasDoc-Properties"></span><h3 class="summary">Properties</h3>
@@ -406,6 +414,14 @@ body { margin: 0.5em; }
 <tr class="list visibility-protected">
 <td class="visibility"><span class="badge vis-protected">Protected</span></td>
 <td class="itemcode"><span id="FBaseIntf15"></span><code><strong>FBaseIntf15</strong>: <a href="uWVTypeLibrary.ICoreWebView2Environment15.html">ICoreWebView2Environment15</a>;</code></td>
+</tr>
+<tr><td colspan="2">
+<p class="nodescription">This item has no description.</p></td></tr>
+</table>
+<table class="detail visibility-protected wide_list">
+<tr class="list visibility-protected">
+<td class="visibility"><span class="badge vis-protected">Protected</span></td>
+<td class="itemcode"><span id="FBaseIntf16"></span><code><strong>FBaseIntf16</strong>: <a href="uWVTypeLibrary.ICoreWebView2Environment16.html">ICoreWebView2Environment16</a>;</code></td>
 </tr>
 <tr><td colspan="2">
 <p class="nodescription">This item has no description.</p></td></tr>
@@ -1147,6 +1163,30 @@ body { margin: 0.5em; }
 
 
 <p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment15#createfindoptions">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment15#createfindoptions</a>&quot;&gt;See the ICoreWebView2Environment15 article.)</p>
+</td></tr>
+</table>
+<table class="detail visibility-public wide_list">
+<tr class="list visibility-public">
+<td class="visibility"><span class="badge vis-public">Public</span></td>
+<td class="itemcode"><span id="CreateDiagnosticMonitor-ICoreWebView2DiagnosticMonitor-"></span><code>function <strong>CreateDiagnosticMonitor</strong>(var aDiagnosticMonitor : <a href="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">ICoreWebView2DiagnosticMonitor</a>): boolean;</code></td>
+</tr>
+<tr><td colspan="2">
+<p>
+
+
+<p>Creates a new diagnostic monitor. The monitor receives diagnostic signals from all layers - WebView, Profile, and Environment - that match its filters.
+
+<p>Multiple monitors can coexist, each with its own filters and event handlers. This enables independent consumers such as a telemetry pipeline and a debug panel to operate without interfering with each other.
+
+<p>The monitor is active immediately, but no events fire until a filter is set via `SetDiagnosticFilter`.
+
+<p>Release the monitor to stop receiving events and free resources.
+
+<p></p>
+<p>
+
+
+<p>&lt;see href=&quot;<a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment16?view=webview2-1.0.4438-prerelease">https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment16?view=webview2-1.0.4438-prerelease</a>&quot;&gt;See the ICoreWebView2Environment16 article.)</p>
 </td></tr>
 </table>
 <h3 class="detail">Properties</h3>

@@ -345,6 +345,9 @@ type
 
     // ICoreWebView2SharedWorkerDestroyingEventHandler
     function SharedWorkerDestroyingEventHandler_Invoke(const sender: ICoreWebView2SharedWorker; const args: IUnknown; aWorkerID: cardinal): HResult;
+
+    // ICoreWebView2DiagnosticReceivedEventHandler
+    function DiagnosticReceivedEventHandler_Invoke(const sender: ICoreWebView2DiagnosticMonitor; const args: ICoreWebView2DiagnosticReceivedEventArgs; aMonitorID: cardinal): HResult;
   end;
 
 implementation

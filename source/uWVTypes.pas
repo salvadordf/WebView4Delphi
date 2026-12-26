@@ -453,6 +453,24 @@ type
   /// <para>Renamed COREWEBVIEW2_SAVE_AS_UI_RESULT type.</para>
   /// </remarks>
   TWVSaveAsUIResult                       = type COREWEBVIEW2_SAVE_AS_UI_RESULT;
+  /// <summary>
+  /// Specifies the category of diagnostic event. Each value
+  /// defines its own JSON schemas for the filter accepted by
+  /// `ICoreWebView2DiagnosticMonitor.SetDiagnosticFilter`
+  /// and for the details returned by
+  /// `ICoreWebView2DiagnosticReceivedEventArgs.DetailsAsJson`.
+  /// </summary>
+  /// <remarks>
+  /// <para>Renamed COREWEBVIEW2_DIAGNOSTIC_CATEGORY type.</para>
+  /// </remarks>
+  TWVDiagnosticCategory                   = type COREWEBVIEW2_DIAGNOSTIC_CATEGORY;
+  /// <summary>
+  /// Specifies the scope that originated a diagnostic event.
+  /// </summary>
+  /// <remarks>
+  /// <para>Renamed COREWEBVIEW2_DIAGNOSTIC_SCOPE type.</para>
+  /// </remarks>
+  TWVDiagnosticScope                      = type COREWEBVIEW2_DIAGNOSTIC_SCOPE;
 
   /// <summary>
   /// TWVLoader status values

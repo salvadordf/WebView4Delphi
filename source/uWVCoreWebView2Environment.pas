@@ -42,6 +42,7 @@ type
       FBaseIntf13                           : ICoreWebView2Environment13;
       FBaseIntf14                           : ICoreWebView2Environment14;
       FBaseIntf15                           : ICoreWebView2Environment15;
+      FBaseIntf16                           : ICoreWebView2Environment16;
       FNewBrowserVersionAvailableEventToken : EventRegistrationToken;
       FBrowserProcessExitedEventToken       : EventRegistrationToken;
       FProcessInfosChangedEventToken        : EventRegistrationToken;
@@ -409,6 +410,28 @@ type
       /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment15#createfindoptions">See the ICoreWebView2Environment15 article.</see></para>
       /// </remarks>
       function   CreateFindOptions(var aFindOptions : ICoreWebView2FindOptions): boolean;
+      /// <summary>
+      /// <para>Creates a new diagnostic monitor. The monitor
+      /// receives diagnostic signals from all layers -
+      /// WebView, Profile, and Environment - that match its
+      /// filters.</para>
+      ///
+      /// <para>Multiple monitors can coexist, each with its own
+      /// filters and event handlers. This enables independent
+      /// consumers such as a telemetry pipeline and a debug
+      /// panel to operate without interfering with each other.</para>
+      ///
+      /// <para>The monitor is active immediately, but no events fire
+      /// until a filter is set via
+      /// `SetDiagnosticFilter`.</para>
+      ///
+      /// <para>Release the monitor to stop receiving events and
+      /// free resources.</para>
+      /// </summary>
+      /// <remarks>
+      /// <para><see href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2environment16?view=webview2-1.0.4438-prerelease">See the ICoreWebView2Environment16 article.</see></para>
+      /// </remarks>
+      function   CreateDiagnosticMonitor(var aDiagnosticMonitor : ICoreWebView2DiagnosticMonitor): boolean;
 
       /// <summary>
       /// Returns true when the interface implemented by this class is fully initialized.
@@ -504,8 +527,9 @@ begin
      LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment11, FBaseIntf11) and
      LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment12, FBaseIntf12) and
      LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment13, FBaseIntf13) and
-     LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment14, FBaseIntf14) then
-    LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment15, FBaseIntf15);
+     LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment14, FBaseIntf14) and
+     LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment15, FBaseIntf15) then
+    LoggedQueryInterface(FBaseIntf, IID_ICoreWebView2Environment16, FBaseIntf16);
 end;
 
 destructor TCoreWebView2Environment.Destroy;
@@ -535,6 +559,7 @@ begin
   FBaseIntf13 := nil;
   FBaseIntf14 := nil;
   FBaseIntf15 := nil;
+  FBaseIntf16 := nil;
 
   InitializeTokens;
 end;
@@ -908,6 +933,13 @@ begin
   Result := assigned(FBaseIntf15) and
             succeeded(FBaseIntf15.CreateFindOptions(aFindOptions)) and
             assigned(aFindOptions);
+end;
+
+function TCoreWebView2Environment.CreateDiagnosticMonitor(var aDiagnosticMonitor : ICoreWebView2DiagnosticMonitor): boolean;
+begin
+  Result := assigned(FBaseIntf16) and
+            succeeded(FBaseIntf16.CreateDiagnosticMonitor(aDiagnosticMonitor)) and
+            assigned(aDiagnosticMonitor);
 end;
 
 function TCoreWebView2Environment.GetUserDataFolder : wvstring;

@@ -1297,6 +1297,10 @@
 <param name="Name" value="FOnSharedWorkerDestroying">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#FOnSharedWorkerDestroying">
 </object>
+<li><object type="text/sitemap">
+<param name="Name" value="FOnDiagnosticReceived">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">
+</object>
 </ul>
 <li><object type="text/sitemap">
 <param name="Name" value="Properties">
@@ -2174,6 +2178,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="OnSharedWorkerDestroying">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#OnSharedWorkerDestroying">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="OnDiagnosticReceived">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#OnDiagnosticReceived">
 </object>
 </ul>
 <li><object type="text/sitemap">
@@ -3146,6 +3154,10 @@
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#SharedWorkerDestroyingEventHandler_Invoke">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="DiagnosticReceivedEventHandler_Invoke">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#DiagnosticReceivedEventHandler_Invoke">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="doOnInitializationError">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#doOnInitializationError">
 </object>
@@ -3608,6 +3620,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="doOnSharedWorkerDestroyingEvent">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#doOnSharedWorkerDestroyingEvent">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="doOnDiagnosticReceivedEvent">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#doOnDiagnosticReceivedEvent">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="Create">
@@ -8082,6 +8098,86 @@
 <li><object type="text/sitemap">
 <param name="Name" value="Destroy">
 <param name="Local" value="uWVCoreWebView2Args.TCoreWebView2SharedWorkerCreatedEventArgs.html#Destroy">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="TCoreWebView2DiagnosticReceivedEventArgs">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Fields">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#@Fields">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="FBaseIntf">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#FBaseIntf">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Properties">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#@Properties">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Initialized">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Initialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="BaseIntf">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#BaseIntf">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Category">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Category">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="DetailsAsJson">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#DetailsAsJson">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Scope">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Scope">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Timestamp">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Timestamp">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="GetInitialized">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetInitialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetCategory">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetCategory">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetDetailsAsJson">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetDetailsAsJson">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetScope">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetScope">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetTimestamp">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetTimestamp">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Create">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Create">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Destroy">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Destroy">
 </object>
 </ul>
 </ul>
@@ -14129,6 +14225,148 @@
 </object>
 </ul>
 </ul>
+<li><object type="text/sitemap">
+<param name="Name" value="TCoreWebView2DiagnosticReceivedEventHandler">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Fields">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#@Fields">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="FEvents">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#FEvents">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FMonitorID">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#FMonitorID">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Invoke">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#Invoke">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Create">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#Create">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Destroy">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#Destroy">
+</object>
+</ul>
+</ul>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="uWVCoreWebView2DiagnosticMonitor">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Classes">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.html#@Classes">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="TCoreWebView2DiagnosticMonitor">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Fields">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#@Fields">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="FBaseIntf">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FBaseIntf">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FDiagnosticReceivedToken">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FDiagnosticReceivedToken">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FMonitorID">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FMonitorID">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Properties">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#@Properties">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Initialized">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Initialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="BaseIntf">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#BaseIntf">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="MonitorID">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#MonitorID">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="GetInitialized">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#GetInitialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="InitializeFields">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#InitializeFields">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="InitializeTokens">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#InitializeTokens">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="RemoveAllEvents">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#RemoveAllEvents">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="AddDiagnosticReceivedEvent">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#AddDiagnosticReceivedEvent">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Create">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Create">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Destroy">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Destroy">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="AddAllBrowserEvents">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#AddAllBrowserEvents">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="SetDiagnosticFilter">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#SetDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="RemoveDiagnosticFilter">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#RemoveDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Close">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Close">
+</object>
+</ul>
+</ul>
 </ul>
 </ul>
 <li><object type="text/sitemap">
@@ -14412,6 +14650,10 @@
 <param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBaseIntf15">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="FBaseIntf16">
+<param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBaseIntf16">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="FNewBrowserVersionAvailableEventToken">
 <param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FNewBrowserVersionAvailableEventToken">
 </object>
@@ -14610,6 +14852,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="CreateFindOptions">
 <param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#CreateFindOptions">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="CreateDiagnosticMonitor">
+<param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#CreateDiagnosticMonitor">
 </object>
 </ul>
 </ul>
@@ -20108,6 +20354,10 @@
 <param name="Local" value="uWVEvents.html#TOnSharedWorkerDestroyingEvent">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="TOnDiagnosticReceivedEvent">
+<param name="Local" value="uWVEvents.html#TOnDiagnosticReceivedEvent">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="TOnCompMsgEvent">
 <param name="Local" value="uWVEvents.html#TOnCompMsgEvent">
 </object>
@@ -21247,6 +21497,10 @@
 <param name="Name" value="SharedWorkerDestroyingEventHandler_Invoke">
 <param name="Local" value="uWVInterfaces.IWVBrowserEvents.html#SharedWorkerDestroyingEventHandler_Invoke">
 </object>
+<li><object type="text/sitemap">
+<param name="Name" value="DiagnosticReceivedEventHandler_Invoke">
+<param name="Local" value="uWVInterfaces.IWVBrowserEvents.html#DiagnosticReceivedEventHandler_Invoke">
+</object>
 </ul>
 </ul>
 </ul>
@@ -21386,6 +21640,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="FWorkerIDGen">
 <param name="Local" value="uWVLoader.TWVLoader.html#FWorkerIDGen">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FMonitorIDGen">
+<param name="Local" value="uWVLoader.TWVLoader.html#FMonitorIDGen">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="FAdditionalBrowserArguments">
@@ -22098,6 +22356,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="NextWorkerID">
 <param name="Local" value="uWVLoader.TWVLoader.html#NextWorkerID">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="NextMonitorID">
+<param name="Local" value="uWVLoader.TWVLoader.html#NextMonitorID">
 </object>
 </ul>
 </ul>
@@ -27678,6 +27940,82 @@
 </ul>
 </ul>
 <li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2DiagnosticMonitor">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="add_DiagnosticReceived">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#add_DiagnosticReceived">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="remove_DiagnosticReceived">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#remove_DiagnosticReceived">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="SetDiagnosticFilter">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#SetDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="RemoveDiagnosticFilter">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#RemoveDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Close">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#Close">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2DiagnosticReceivedEventHandler">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Invoke">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html#Invoke">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2DiagnosticReceivedEventArgs">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_Category">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_Category">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_DetailsAsJson">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_DetailsAsJson">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_Scope">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_Scope">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_Timestamp">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_Timestamp">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
 <param name="Name" value="ICoreWebView2Environment2">
 <param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment2.html">
 </object>
@@ -30058,6 +30396,22 @@
 </ul>
 </ul>
 <li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2Environment16">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment16.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment16.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="CreateDiagnosticMonitor">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment16.html#CreateDiagnosticMonitor">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
 <param name="Name" value="ICoreWebView2WebMessageReceivedEventArgs2">
 <param name="Local" value="uWVTypeLibrary.ICoreWebView2WebMessageReceivedEventArgs2.html">
 </object>
@@ -30206,6 +30560,14 @@
 <li><object type="text/sitemap">
 <param name="Name" value="COREWEBVIEW2_BOUNDS_MODE">
 <param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_BOUNDS_MODE">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="COREWEBVIEW2_DIAGNOSTIC_CATEGORY">
+<param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="COREWEBVIEW2_DIAGNOSTIC_SCOPE">
+<param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="COREWEBVIEW2_PROCESS_KIND">
@@ -31062,6 +31424,18 @@
 <param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2DevToolsProtocolEventReceivedEventArgs2">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="IID_ICoreWebView2DiagnosticMonitor">
+<param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticMonitor">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="IID_ICoreWebView2DiagnosticReceivedEventHandler">
+<param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticReceivedEventHandler">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="IID_ICoreWebView2DiagnosticReceivedEventArgs">
+<param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2DiagnosticReceivedEventArgs">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler">
 <param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler">
 </object>
@@ -31168,6 +31542,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="IID_ICoreWebView2Environment15">
 <param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2Environment15">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="IID_ICoreWebView2Environment16">
+<param name="Local" value="uWVTypeLibrary.html#IID_ICoreWebView2Environment16">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="IID_ICoreWebView2EnvironmentOptions">
@@ -32298,6 +32676,22 @@
 <param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_BOUNDS_MODE_USE_RASTERIZATION_SCALE">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">
+<param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW">
+<param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_WEBVIEW">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE">
+<param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_PROFILE">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT">
+<param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_DIAGNOSTIC_SCOPE_ENVIRONMENT">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="COREWEBVIEW2_PROCESS_KIND_BROWSER">
 <param name="Local" value="uWVTypeLibrary.html#COREWEBVIEW2_PROCESS_KIND_BROWSER">
 </object>
@@ -33022,6 +33416,14 @@
 <li><object type="text/sitemap">
 <param name="Name" value="TWVSaveAsUIResult">
 <param name="Local" value="uWVTypes.html#TWVSaveAsUIResult">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="TWVDiagnosticCategory">
+<param name="Local" value="uWVTypes.html#TWVDiagnosticCategory">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="TWVDiagnosticScope">
+<param name="Local" value="uWVTypes.html#TWVDiagnosticScope">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="TWV2LoaderStatus">
@@ -35368,6 +35770,82 @@
 </ul>
 </ul>
 <li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2DiagnosticMonitor">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="add_DiagnosticReceived">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#add_DiagnosticReceived">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Close">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#Close">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="RemoveDiagnosticFilter">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#RemoveDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="remove_DiagnosticReceived">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#remove_DiagnosticReceived">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="SetDiagnosticFilter">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticMonitor.html#SetDiagnosticFilter">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2DiagnosticReceivedEventArgs">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_Category">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_Category">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_DetailsAsJson">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_DetailsAsJson">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_Scope">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_Scope">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Get_Timestamp">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventArgs.html#Get_Timestamp">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2DiagnosticReceivedEventHandler">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Invoke">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2DiagnosticReceivedEventHandler.html#Invoke">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
 <param name="Name" value="ICoreWebView2DocumentTitleChangedEventHandler">
 <param name="Local" value="uWVTypeLibrary.ICoreWebView2DocumentTitleChangedEventHandler.html">
 </object>
@@ -35756,6 +36234,22 @@
 <li><object type="text/sitemap">
 <param name="Name" value="CreateFindOptions">
 <param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment15.html#CreateFindOptions">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="ICoreWebView2Environment16">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment16.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment16.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="CreateDiagnosticMonitor">
+<param name="Local" value="uWVTypeLibrary.ICoreWebView2Environment16.html#CreateDiagnosticMonitor">
 </object>
 </ul>
 </ul>
@@ -41062,6 +41556,10 @@
 <param name="Local" value="uWVInterfaces.IWVBrowserEvents.html#DevToolsProtocolEventReceivedEventHandler_Invoke">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="DiagnosticReceivedEventHandler_Invoke">
+<param name="Local" value="uWVInterfaces.IWVBrowserEvents.html#DiagnosticReceivedEventHandler_Invoke">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="DocumentTitleChangedEventHandler_Invoke">
 <param name="Local" value="uWVInterfaces.IWVBrowserEvents.html#DocumentTitleChangedEventHandler_Invoke">
 </object>
@@ -45924,6 +46422,216 @@
 </ul>
 </ul>
 <li><object type="text/sitemap">
+<param name="Name" value="TCoreWebView2DiagnosticMonitor">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Fields">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#@Fields">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="FBaseIntf">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FBaseIntf">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FDiagnosticReceivedToken">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FDiagnosticReceivedToken">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FMonitorID">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#FMonitorID">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Properties">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#@Properties">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="BaseIntf">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#BaseIntf">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Initialized">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Initialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="MonitorID">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#MonitorID">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Create">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Create">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Destroy">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Destroy">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="AddAllBrowserEvents">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#AddAllBrowserEvents">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Close">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#Close">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="RemoveDiagnosticFilter">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#RemoveDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="SetDiagnosticFilter">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#SetDiagnosticFilter">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="AddDiagnosticReceivedEvent">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#AddDiagnosticReceivedEvent">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetInitialized">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#GetInitialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="InitializeFields">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#InitializeFields">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="InitializeTokens">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#InitializeTokens">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="RemoveAllEvents">
+<param name="Local" value="uWVCoreWebView2DiagnosticMonitor.TCoreWebView2DiagnosticMonitor.html#RemoveAllEvents">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="TCoreWebView2DiagnosticReceivedEventArgs">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Fields">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#@Fields">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="FBaseIntf">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#FBaseIntf">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Properties">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#@Properties">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="BaseIntf">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#BaseIntf">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Category">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Category">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="DetailsAsJson">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#DetailsAsJson">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Initialized">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Initialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Scope">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Scope">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Timestamp">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Timestamp">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Create">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Create">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Destroy">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#Destroy">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetCategory">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetCategory">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetDetailsAsJson">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetDetailsAsJson">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetInitialized">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetInitialized">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetScope">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetScope">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="GetTimestamp">
+<param name="Local" value="uWVCoreWebView2Args.TCoreWebView2DiagnosticReceivedEventArgs.html#GetTimestamp">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="TCoreWebView2DiagnosticReceivedEventHandler">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Fields">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#@Fields">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="FEvents">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#FEvents">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="FMonitorID">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#FMonitorID">
+</object>
+</ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Methods">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#@Methods">
+</object>
+<ul>
+<li><object type="text/sitemap">
+<param name="Name" value="Create">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#Create">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Destroy">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#Destroy">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="Invoke">
+<param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DiagnosticReceivedEventHandler.html#Invoke">
+</object>
+</ul>
+</ul>
+<li><object type="text/sitemap">
 <param name="Name" value="TCoreWebView2DocumentTitleChangedEventHandler">
 <param name="Local" value="uWVCoreWebView2Delegates.TCoreWebView2DocumentTitleChangedEventHandler.html">
 </object>
@@ -46534,6 +47242,10 @@
 <param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBaseIntf15">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="FBaseIntf16">
+<param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBaseIntf16">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="FBaseIntf2">
 <param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#FBaseIntf2">
 </object>
@@ -46664,6 +47376,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="CreateCoreWebView2PointerInfo">
 <param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#CreateCoreWebView2PointerInfo">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="CreateDiagnosticMonitor">
+<param name="Local" value="uWVCoreWebView2Environment.TCoreWebView2Environment.html#CreateDiagnosticMonitor">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="CreateFindOptions">
@@ -56828,6 +57544,10 @@
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#FOnDevToolsProtocolEventReceived">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="FOnDiagnosticReceived">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#FOnDiagnosticReceived">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="FOnDocumentTitleChanged">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#FOnDocumentTitleChanged">
 </object>
@@ -57644,6 +58364,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="OnDevToolsProtocolEventReceived">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#OnDevToolsProtocolEventReceived">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="OnDiagnosticReceived">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#OnDiagnosticReceived">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="OnDocumentTitleChanged">
@@ -58644,6 +59368,10 @@
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#DevToolsProtocolEventReceivedEventHandler_Invoke">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="DiagnosticReceivedEventHandler_Invoke">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#DiagnosticReceivedEventHandler_Invoke">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="DocumentTitleChangedEventHandler_Invoke">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#DocumentTitleChangedEventHandler_Invoke">
 </object>
@@ -59438,6 +60166,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="doOnDevToolsProtocolEventReceived">
 <param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#doOnDevToolsProtocolEventReceived">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="doOnDiagnosticReceivedEvent">
+<param name="Local" value="uWVBrowserBase.TWVBrowserBase.html#doOnDiagnosticReceivedEvent">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="doOnDocumentTitleChanged">
@@ -60866,6 +61598,10 @@
 <param name="Local" value="uWVLoader.TWVLoader.html#FMicrosoftSignIn">
 </object>
 <li><object type="text/sitemap">
+<param name="Name" value="FMonitorIDGen">
+<param name="Local" value="uWVLoader.TWVLoader.html#FMonitorIDGen">
+</object>
+<li><object type="text/sitemap">
 <param name="Name" value="FMuteAudio">
 <param name="Local" value="uWVLoader.TWVLoader.html#FMuteAudio">
 </object>
@@ -61308,6 +62044,10 @@
 <li><object type="text/sitemap">
 <param name="Name" value="CompareVersions">
 <param name="Local" value="uWVLoader.TWVLoader.html#CompareVersions">
+</object>
+<li><object type="text/sitemap">
+<param name="Name" value="NextMonitorID">
+<param name="Local" value="uWVLoader.TWVLoader.html#NextMonitorID">
 </object>
 <li><object type="text/sitemap">
 <param name="Name" value="NextWorkerID">
