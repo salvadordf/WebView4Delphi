@@ -1420,7 +1420,8 @@ begin
                 ShowErrorMessageDlg(ErrorMessage);
               end;
 
-          WV2_IMAGE_FILE_MACHINE_AMD64 :
+          WV2_IMAGE_FILE_MACHINE_AMD64,
+          WV2_IMAGE_FILE_MACHINE_ARM64 :
             if not(Is32BitProcess) then
               Result := True
              else
